@@ -1,0 +1,52 @@
+# Where the demo's alarms are told, and when (docs/alarms.md#notifications).
+# Rules live in the database (Alarms page, or `POST /api/alarm-rules`); this file
+# holds the channels, with their addresses and secrets (`${VARIABLE}`s come from
+# the environment), and the escalation of alarms nobody acknowledges.
+#
+# Watch the control room's channel:
+#   docker compose exec mosquitto mosquitto_sub -v -t 'floormesh/demo-plant/alarms/#'
+channels:
+  - id: control-room
+    type: mqtt
+    broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+    topic: "floormesh/demo-plant/alarms/{alarm.priority}/{alarm.rule}/{alarm.subject}"
+    qos: 1
+  - id: shift-lead
+    # Told too once an alarm has waited two minutes, then every ten, until someone
+    # acknowledges it: `mosquitto_sub -v -t 'floormesh/demo-plant/shift-lead/#'`.
+    type: mqtt
+    broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+    topic: "floormesh/demo-plant/shift-lead/{alarm.priority}"
+    payload:
+      text: "{alarm.title}: {alarm.message} (level {level})"
+      alarm: "{alarm.id}"
+      notification: "{notification}"
+  # A webhook, for a chat or a ticketing system:
+  # - id: maintenance
+  #   type: webhook
+  #   url: "${MAINTENANCE_WEBHOOK_URL}"
+  #   headers: { authorization: "Bearer ${MAINTENANCE_WEBHOOK_TOKEN}" }
+  #   body: { text: "{alarm.title}: {alarm.message}" }
+  # E-mail through an SMTP server:
+  # - id: shift-lead-mail
+  #   type: email
+  #   host: smtp.example.com
+  #   username: floormesh
+  #   password: "${SMTP_PASSWORD}"
+  #   sender: floormesh@example.com
+  #   to: [shift-lead@example.com]
+escalation:
+  - priorities: [urgent, high]
+    levels:
+      - { after: 0s, notify: [control-room] }
+      - { after: 2m, notify: [control-room, shift-lead], repeat: 10m }
+  - priorities: [medium]
+    levels:
+      - { after: 0s, notify: [control-room] }
+# Alarms sound the sirens of their place (the nearest, from the alarm's subject up, that
+# has sirens) with their priority's tone, until acknowledged, returned, shelved or
+# silenced. A siren that does not answer (SIR-02) is an alarm: "A siren does not answer".
+sirens:
+  tones: { urgent: continuous, high: intermittent }
+  answer_within: 10s
+  retry_after: 1m

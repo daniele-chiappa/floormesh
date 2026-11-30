@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloorMesh engine lab</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+      }
+      .panel {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        padding: 6px 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      #status {
+        top: 8px;
+        left: 8px;
+      }
+      #picked {
+        top: 8px;
+        right: 8px;
+        max-width: 320px;
+        white-space: pre-wrap;
+        display: none;
+      }
+      #login {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+      }
+      #login input {
+        display: block;
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="status" class="panel">Loading…</div>
+    <div id="picked" class="panel"></div>
+    <form id="login" class="panel">
+      <strong>Sign in</strong>
+      <input name="identifier" placeholder="username" autocomplete="username" />
+      <input
+        name="password"
+        type="password"
+        placeholder="password"
+        autocomplete="current-password"
+      />
+      <button type="submit">Sign in</button>
+    </form>
+    <!-- Development page for the scene engine (not part of the build): see src/lab/engine-lab.ts -->
+    <script type="module" src="/src/lab/engine-lab.ts"></script>
+  </body>
+</html>

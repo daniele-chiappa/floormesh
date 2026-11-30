@@ -1,0 +1,40 @@
+# The demo's halls drawn in CAD, floor C1 (iteration 15, ADR-0057): a plan in millimetres,
+# as a site hands it over (written by ../tools/generate_cad.py), imported with rules that
+# leave out what CAD hides, the annotations, the forklifts and the far-off title block,
+# its racks the footprints of their block; and a sketch traced over it in the editor: the
+# floors, the walls on the centre lines of the plan's double lines, the dock doors, the
+# link's gates and the zones. North is 25° off the drawing's up (ADR-0059).
+site: demo-cad
+title: Demo CAD halls
+north: 25
+floors:
+  - id: C1
+    name: Halls A and B
+    elevation: 0.0
+    sources:
+      - file: maps/c1-plan.dxf
+        units: mm
+        skip_hidden: true # FURNITURE is off and OLD-LAYOUT frozen, in CAD
+        layers:
+          exclude: ["(?i)^a-anno", "(?i)^a-dims$"]
+        blocks:
+          - { match: "(?i)^rack-", action: footprint }
+          - { match: "(?i)^forklift$", action: drop }
+        crop: [[-5000, -5000], [135000, 45000]] # the title block stays out
+      - file: maps/c1-sketch.geojson
+
+layer_rules:
+  - match: "(?i)^a-cols$"
+    generator: wall
+    params: { height: 8.0, mode: solid, kind: column, color: "#4a515b" }
+  - match: "(?i)^racks$"
+    generator: rack
+    params: { levels: 5, level_height: 1.5, depth: 1.1 }
+  - match: "(?i)^zone[:_-](?P<type>\\w+)$" # ZONE-LOADING (the plan's hatch), zone:… (sketch)
+    generator: zone
+    params: { opacity: 0.3 }
+  - match: "(?i)^a-(wall|door)$" # the plan's lines, under what is traced over them
+    generator: passthrough
+    params: { color: "#9aa0a6" }
+  - match: ".*"
+    generator: passthrough

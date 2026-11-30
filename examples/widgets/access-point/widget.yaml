@@ -1,0 +1,21 @@
+# A WiFi access point. People place and move it by hand (planning coverage, or
+# where it really is): AGVs of the simulator associate with it where it is now.
+id: access-point
+version: 0.1.0
+name: WiFi access point
+match: { kind: access_point }
+attributes_schema: { channel: number, band: string, note: string }
+parts: [body, signal]
+base:
+  view2d: { icon: icon.svg, size: [0.8, 0.8], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: access_point, parts: { ring: signal } } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: offline
+    priority: 100
+    when: "status == 'offline'"
+    parts: { signal: { color: "#8a8f98" }, body: { color: "#e24b4a" } }
+interaction:
+  draggable: true
+  snap: 0.5
+  create: true

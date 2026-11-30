@@ -1,0 +1,27 @@
+{
+  "new": [
+    { "preset": "walls", "properties": { "layer": "walls", "generator": "wall", "height": 3, "thickness": 0.2 } },
+    { "preset": "zone:walkway", "properties": { "layer": "zone:walkway", "generator": "zone", "type": "walkway" } },
+    { "preset": "doors", "properties": { "layer": "openings", "generator": "door" } },
+    { "preset": "trays", "properties": { "layer": "trays", "generator": "tray", "width": 0.3, "base_z": 3 } }
+  ],
+  "drawn_as": [
+    {
+      "about": "what the wall's generator read goes; the id and the name stay",
+      "preset": "racks",
+      "properties": { "id": "cad-3", "name": "Row A", "layer": "walls", "generator": "wall", "thickness": 0.2, "height": 3 },
+      "drawn": { "id": "cad-3", "name": "Row A", "layer": "racks", "generator": "rack", "levels": 1 }
+    },
+    {
+      "about": "an empty name is no name",
+      "preset": "zone:storage",
+      "properties": { "id": "z-1", "name": "", "layer": "zone:picking", "generator": "zone", "type": "picking" },
+      "drawn": { "id": "z-1", "layer": "zone:storage", "generator": "zone", "type": "storage" }
+    },
+    {
+      "preset": "markings",
+      "properties": { "id": "w-2", "layer": "walls", "generator": "wall", "height": 4 },
+      "drawn": { "id": "w-2", "layer": "markings", "generator": "passthrough" }
+    }
+  ]
+}

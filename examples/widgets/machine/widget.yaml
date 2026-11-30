@@ -1,0 +1,84 @@
+# A machine as OPC 40001-1 Machinery has it, read by an `opcua` instance with
+# `machinery` (ADR-0054, docs/opcua.md): its status is its MachineryItemState
+# (executing, not_executing, out_of_service, not_available), its `phase` its
+# MachineryOperationMode (processing, setup, maintenance, none), its nameplate its
+# attributes, `asset_id` its Asset Administration Shell's.
+id: machine
+version: 0.1.0
+name: Machine (OPC UA Machinery)
+match: { kind: machine }
+attributes_schema:
+  phase: string
+  asset_id: string
+  manufacturer: string
+  model: string
+  serial_number: string
+  year_of_construction: number
+  pieces: number
+  scrap: number
+  reason: string
+  cycle: number
+parts: [body, light]
+base:
+  view2d: { icon: icon.svg, size: [2.4, 1.6], rotate: true, trail: 0s }
+  view3d: { fallback: { generator: box, params: { size: [2.4, 1.6, 2.2] } } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+# Heard of every 30 s while its server is connected (ADR-0054): silent for 2 minutes, the
+# connection is lost, and it is offline (ADR-0037).
+presence: { offline_after: 2m, expected: always }
+states:
+  - id: offline
+    priority: 100
+    when: "status == 'offline' or status == 'not_available'"
+    severity: warning
+    parts: { light: { color: "#5d6773" } }
+  - id: out_of_service
+    priority: 70
+    when: "status == 'out_of_service'"
+    severity: critical
+    parts: { light: { color: "#e24b4a", effect: blink } }
+  - id: setup
+    priority: 50
+    when: "attributes.phase == 'setup' or attributes.phase == 'maintenance'"
+    parts: { light: { color: "#378add" } }
+  - id: stopped
+    priority: 40
+    when: "status == 'not_executing' and attributes.reason != null and attributes.reason != ''"
+    severity: warning
+    parts: { light: { color: "#ef9f27" } }
+  - id: executing
+    priority: 10
+    when: "status == 'executing'"
+    parts: { light: { color: "#2f9e6e" } }
+aas: { export: true } # served by views as an Asset Administration Shell (ADR-0049)
+metrics:
+  - { id: rate, kind: rate, of: attributes.pieces, window: 15m, productive: true }
+  - { id: executing, kind: time_in, when: "status == 'executing'", window: 1h, productive: true }
+totals:
+  - { id: pieces, of: attributes.pieces, unit: pieces }
+  - { id: scrap, of: attributes.scrap, unit: pieces }
+# Its time in each state, by the hour, and its OEE (ADR-0055, docs/oee.md): set up in
+# Machinery's Setup mode; stopped whenever it does not execute, for the reason it says.
+oee:
+  running: "status == 'executing'"
+  setup: "attributes.phase == 'setup'"
+  stopped: "status == 'not_executing' or status == 'out_of_service'"
+  reason: attributes.reason
+  pieces: pieces
+  scrap: scrap
+  cycle: 20s
+  cycle_of: attributes.cycle
+  reasons:
+    - { id: material, label: Material, category: material }
+    - { id: tooling, label: Tooling, category: tooling }
+    - { id: quality, label: Quality, category: quality }
+    - { id: breakdown, label: Breakdown, category: breakdown }
+    - { id: other, label: Other, category: other }
+
+# Through its `opcua` instance, when the instance declares a `reset` command (a method
+# such as the emulator's ResetCounters, docs/opcua.md#commands): nothing else is called.
+actions:
+  - id: reset
+    label: Reset the counters
+    command: { name: reset }
+    confirm: Set the counters back to zero?

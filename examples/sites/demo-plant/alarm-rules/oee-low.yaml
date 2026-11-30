@@ -1,0 +1,14 @@
+# A machine whose shift's OEE stays under 60 % (ADR-0055): a quarter of an hour under it, so
+# that a slow start of the shift does not ring. Machines only: the demo's benches run a
+# compressed day (40-minute shifts, a break every 12 minutes), their operators away much of
+# it, and their live OEE is always low; their slowness has its own rule (slow-bench).
+id: oee-low
+title: The shift's OEE under 60%
+priority: medium
+scope: entity
+kinds: [machine]
+when: "metrics.oee != null and metrics.oee < 0.6"
+delay: 15m
+clear_delay: 5m
+in_shift: true
+message: "{id}: the shift's OEE is {metrics.oee:.0%}"

@@ -1,0 +1,46 @@
+# A WiFi survey robot: it drives the whole hall and measures the signal of the
+# access point it is on (`ap`, `ap_rssi`), for the RSSI and dead-zone heatmaps
+# (ADR-0023). Its antenna shows how good the signal is where it stands.
+id: survey-robot
+version: 0.1.0
+name: WiFi survey robot
+match: { kind: survey_robot }
+attributes_schema:
+  { battery: number, load: boolean, lift_height: number, ap: string, ap_rssi: number, ap_candidates: array }
+
+parts: [body, antenna]
+
+# Its signal is kept every second (numbers are every 10 s unless said): at
+# 1.5 m/s, a heatmap cell of a metre or two gets its own readings.
+history: { numbers_every: 1s }
+
+relations:
+  - id: ap
+    to: attributes.ap
+    max: 1
+
+base:
+  view2d: { icon: icon.svg, size: [0.8, 0.6], rotate: true, trail: 60s }
+  view3d: { fallback: { generator: agv_box, params: { size: [0.8, 0.6, 0.5] } } }
+  parts:
+    antenna: { color: "#1a9641" }
+  templates:
+    tooltip: tooltip.html
+    popup: popup.html
+
+states:
+  - id: no-signal
+    priority: 100
+    when: "attributes.ap == null"
+    parts:
+      antenna: { color: "#5d6773", effect: blink }
+  - id: dead-zone
+    priority: 50
+    when: "attributes.ap_rssi < -75"
+    parts:
+      antenna: { color: "#d7191c" }
+  - id: weak-signal
+    priority: 10
+    when: "attributes.ap_rssi < -67"
+    parts:
+      antenna: { color: "#fdae61" }

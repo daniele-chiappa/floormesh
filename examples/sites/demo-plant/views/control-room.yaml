@@ -1,0 +1,21 @@
+# The control room's wall (iteration 9): the production hall with the alarms docked at the
+# right as tabs, with the roll call and the places, and the sirens' windows at the bottom.
+id: control-room
+title: Control room
+maps: [demo-production]
+floors: [P1]
+mode: 2d
+privacy:
+  persons: aggregated
+layout:
+  areas:
+    right: { mode: tabs, size: 380 }
+    bottom: { mode: column, size: 200 }
+  windows:
+    - { tool: alarms, dock: right, active: true }
+    - { tool: rollcall, dock: right }
+    - { tool: places, dock: right }
+    - { entity: SIR-ASM, dock: bottom }
+    - { entity: SIR-MAC, dock: bottom }
+    - { entity: SIR-SRV, dock: bottom }
+visibility: workspace

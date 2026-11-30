@@ -1,0 +1,807 @@
+{
+ "cases": [
+  {
+   "about": "a wall moved: its openings with it",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "w",
+      "layer": "walls",
+      "generator": "wall"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3,
+        0
+       ],
+       [
+        3.9,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        0.15
+       ],
+       [
+        7,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     },
+     "properties": {
+      "id": "o",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "elsewhere"
+     }
+    }
+   ],
+   "after": {
+    "w": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0,
+       5
+      ],
+      [
+       10,
+       5
+      ]
+     ]
+    }
+   },
+   "skip": [],
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3.0,
+        5.0
+       ],
+       [
+        3.9,
+        5.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        5.15
+       ],
+       [
+        7.0,
+        5.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "hosted": [
+    "d",
+    "b"
+   ]
+  },
+  {
+   "about": "a wall stretched at its end: they keep their distance from its start",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "w",
+      "layer": "walls",
+      "generator": "wall"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3,
+        0
+       ],
+       [
+        3.9,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        0.15
+       ],
+       [
+        7,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "after": {
+    "w": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       0
+      ]
+     ]
+    }
+   },
+   "skip": [],
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3.0,
+        0.0
+       ],
+       [
+        3.9,
+        0.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        0.15
+       ],
+       [
+        7.0,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "hosted": [
+    "d",
+    "b"
+   ]
+  },
+  {
+   "about": "a wall shortened: they stay within it",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "w",
+      "layer": "walls",
+      "generator": "wall"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3,
+        0
+       ],
+       [
+        3.9,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        0.15
+       ],
+       [
+        7,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "after": {
+    "w": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0,
+       0
+      ],
+      [
+       3.5,
+       0
+      ]
+     ]
+    }
+   },
+   "skip": [],
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        2.6,
+        0.0
+       ],
+       [
+        3.5,
+        0.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3.5,
+        0.15
+       ],
+       [
+        2.6,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "hosted": [
+    "d",
+    "b"
+   ]
+  },
+  {
+   "about": "a wall turned a quarter: they turn, on the same side",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "w",
+      "layer": "walls",
+      "generator": "wall"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3,
+        0
+       ],
+       [
+        3.9,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        0.15
+       ],
+       [
+        7,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "after": {
+    "w": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ]
+    }
+   },
+   "skip": [],
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        3.0
+       ],
+       [
+        0.0,
+        3.9
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        -0.15,
+        7.9
+       ],
+       [
+        -0.15,
+        7.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "hosted": [
+    "d",
+    "b"
+   ]
+  },
+  {
+   "about": "an outline's corner moved: the gate on its closing segment follows",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         8,
+         6
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "r",
+      "layer": "walls",
+      "generator": "wall",
+      "side": "inside",
+      "thickness": 0.3
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "properties": {
+      "id": "g",
+      "layer": "openings",
+      "generator": "gate",
+      "wall": "r"
+     }
+    }
+   ],
+   "after": {
+    "r": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        6
+       ],
+       [
+        0,
+        8
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "skip": [],
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        6.0
+       ],
+       [
+        0.0,
+        3.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "g",
+      "layer": "openings",
+      "generator": "gate",
+      "wall": "r"
+     }
+    }
+   ],
+   "hosted": [
+    "g"
+   ]
+  },
+  {
+   "about": "an opening moved with its wall already stays as it is",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "w",
+      "layer": "walls",
+      "generator": "wall"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3,
+        0
+       ],
+       [
+        3.9,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "d",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "w"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        0.15
+       ],
+       [
+        7,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "after": {
+    "w": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0,
+       5
+      ],
+      [
+       10,
+       5
+      ]
+     ]
+    }
+   },
+   "skip": [
+    "d"
+   ],
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        7.9,
+        5.15
+       ],
+       [
+        7.0,
+        5.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b",
+      "layer": "openings",
+      "generator": "window",
+      "wall": "w"
+     }
+    }
+   ],
+   "hosted": [
+    "d",
+    "b"
+   ]
+  }
+ ]
+}

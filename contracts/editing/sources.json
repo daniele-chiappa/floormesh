@@ -1,0 +1,403 @@
+{
+ "site": {
+  "id": "hall",
+  "title": "Hall"
+ },
+ "cases": [
+  {
+   "about": "a new manifest",
+   "manifest": null,
+   "floor": {
+    "id": "C1",
+    "name": "Ground"
+   },
+   "source": {
+    "file": "maps/plan.dxf",
+    "units": "mm",
+    "skip_hidden": true,
+    "layers": {
+     "exclude": [
+      "(?i)^a-anno"
+     ]
+    },
+    "blocks": [
+     {
+      "match": "(?i)^rack-",
+      "action": "footprint"
+     }
+    ]
+   },
+   "draw_every_layer": true,
+   "north": 25,
+   "written": {
+    "site": "hall",
+    "title": "Hall",
+    "north": 25,
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "sources": [
+       {
+        "file": "maps/plan.dxf",
+        "units": "mm",
+        "skip_hidden": true,
+        "layers": {
+         "exclude": [
+          "(?i)^a-anno"
+         ]
+        },
+        "blocks": [
+         {
+          "match": "(?i)^rack-",
+          "action": "footprint"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^(walls?|muri|a-wall)$",
+      "generator": "wall",
+      "params": {
+       "height": 4.5,
+       "thickness": 0.2
+      }
+     },
+     {
+      "match": "(?i)^racks?$",
+      "generator": "rack",
+      "params": {
+       "levels": 5,
+       "level_height": 1.2,
+       "depth": 1.1
+      }
+     },
+     {
+      "match": "(?i)^zone[:_-](?P<type>\\w+)$",
+      "generator": "zone",
+      "params": {
+       "opacity": 0.3
+      }
+     },
+     {
+      "match": "(?i)^floor$",
+      "generator": "floor"
+     },
+     {
+      "match": "(?i)^(anchors|a-anno)$",
+      "generator": "ignore"
+     },
+     {
+      "match": ".*",
+      "generator": "passthrough"
+     }
+    ]
+   }
+  },
+  {
+   "about": "the source of the same file replaced, what the assistant does not manage kept",
+   "manifest": {
+    "site": "hall",
+    "title": "Hall",
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "suppress": [
+       "x-1"
+      ],
+      "sources": [
+       {
+        "file": "maps/plan.dxf",
+        "units": "m",
+        "rotation": 12,
+        "blocks_as_points": [
+         "DOOR"
+        ]
+       },
+       {
+        "file": "sketch/C1.geojson"
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^walls?$",
+      "generator": "wall"
+     }
+    ]
+   },
+   "floor": {
+    "id": "C1"
+   },
+   "source": {
+    "file": "maps/plan.dxf",
+    "units": "mm",
+    "skip_hidden": true,
+    "layers": {
+     "exclude": [
+      "(?i)^a-anno"
+     ]
+    },
+    "blocks": [
+     {
+      "match": "(?i)^rack-",
+      "action": "footprint"
+     }
+    ]
+   },
+   "draw_every_layer": true,
+   "north": null,
+   "written": {
+    "site": "hall",
+    "title": "Hall",
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "suppress": [
+       "x-1"
+      ],
+      "sources": [
+       {
+        "blocks_as_points": [
+         "DOOR"
+        ],
+        "file": "maps/plan.dxf",
+        "units": "mm",
+        "skip_hidden": true,
+        "layers": {
+         "exclude": [
+          "(?i)^a-anno"
+         ]
+        },
+        "blocks": [
+         {
+          "match": "(?i)^rack-",
+          "action": "footprint"
+         }
+        ]
+       },
+       {
+        "file": "sketch/C1.geojson"
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^walls?$",
+      "generator": "wall"
+     },
+     {
+      "match": ".*",
+      "generator": "passthrough"
+     }
+    ]
+   }
+  },
+  {
+   "about": "no catch-all rule asked for",
+   "manifest": {
+    "site": "hall",
+    "title": "Hall",
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "suppress": [
+       "x-1"
+      ],
+      "sources": [
+       {
+        "file": "maps/plan.dxf",
+        "units": "m",
+        "rotation": 12,
+        "blocks_as_points": [
+         "DOOR"
+        ]
+       },
+       {
+        "file": "sketch/C1.geojson"
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^walls?$",
+      "generator": "wall"
+     }
+    ]
+   },
+   "floor": {
+    "id": "C1"
+   },
+   "source": {
+    "file": "maps/plan.dxf",
+    "units": "mm",
+    "skip_hidden": true,
+    "layers": {
+     "exclude": [
+      "(?i)^a-anno"
+     ]
+    },
+    "blocks": [
+     {
+      "match": "(?i)^rack-",
+      "action": "footprint"
+     }
+    ]
+   },
+   "draw_every_layer": false,
+   "north": -10.5,
+   "written": {
+    "site": "hall",
+    "title": "Hall",
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "suppress": [
+       "x-1"
+      ],
+      "sources": [
+       {
+        "blocks_as_points": [
+         "DOOR"
+        ],
+        "file": "maps/plan.dxf",
+        "units": "mm",
+        "skip_hidden": true,
+        "layers": {
+         "exclude": [
+          "(?i)^a-anno"
+         ]
+        },
+        "blocks": [
+         {
+          "match": "(?i)^rack-",
+          "action": "footprint"
+         }
+        ]
+       },
+       {
+        "file": "sketch/C1.geojson"
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^walls?$",
+      "generator": "wall"
+     }
+    ],
+    "north": -10.5
+   }
+  },
+  {
+   "about": "another floor",
+   "manifest": {
+    "site": "hall",
+    "title": "Hall",
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "suppress": [
+       "x-1"
+      ],
+      "sources": [
+       {
+        "file": "maps/plan.dxf",
+        "units": "m",
+        "rotation": 12,
+        "blocks_as_points": [
+         "DOOR"
+        ]
+       },
+       {
+        "file": "sketch/C1.geojson"
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^walls?$",
+      "generator": "wall"
+     }
+    ]
+   },
+   "floor": {
+    "id": "C2",
+    "name": "First"
+   },
+   "source": {
+    "file": "maps/first.dxf",
+    "units": "mm"
+   },
+   "draw_every_layer": true,
+   "north": null,
+   "written": {
+    "site": "hall",
+    "title": "Hall",
+    "floors": [
+     {
+      "id": "C1",
+      "name": "Ground",
+      "elevation": 0,
+      "suppress": [
+       "x-1"
+      ],
+      "sources": [
+       {
+        "file": "maps/plan.dxf",
+        "units": "m",
+        "rotation": 12,
+        "blocks_as_points": [
+         "DOOR"
+        ]
+       },
+       {
+        "file": "sketch/C1.geojson"
+       }
+      ]
+     },
+     {
+      "id": "C2",
+      "name": "First",
+      "elevation": 0,
+      "sources": [
+       {
+        "file": "maps/first.dxf",
+        "units": "mm"
+       }
+      ]
+     }
+    ],
+    "layer_rules": [
+     {
+      "match": "(?i)^walls?$",
+      "generator": "wall"
+     },
+     {
+      "match": ".*",
+      "generator": "passthrough"
+     }
+    ]
+   }
+  }
+ ]
+}

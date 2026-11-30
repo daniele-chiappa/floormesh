@@ -1,0 +1,145 @@
+# Every gate a contributor runs (scripts/check.sh and the pre-commit hooks), in the
+# development containers, on the project's runner (label `floormesh`: a host executor
+# driving Docker Compose), then the whole acceptance suite. See CONTRIBUTING.md,
+# "Continuous integration", and ADR-0053.
+#
+# A push to main runs both, on a runner with a machine of its own; a newer push to main
+# cancels the run of the one before (Gitea), so the latest commit is the one tested.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 1 * * *" # each night on main
+
+env:
+  COMPOSE_FILES: -f deploy/docker-compose.yml -f deploy/ci/compose.yaml
+
+jobs:
+  checks:
+    runs-on: floormesh
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hand the checkout to the containers' user
+        run: chown -R 1000:1000 .
+
+      - name: Build the development image
+        run: docker compose -p floormesh-ci $COMPOSE_FILES build tools
+
+      - name: Every gate (scripts/check.sh)
+        env:
+          # The machine's queue of performance tests (scripts/perf-slot.sh), if it has one.
+          PERF_SLOT_URL: ${{ vars.PERF_SLOT_URL }}
+          PERF_SLOT_TOKEN: ${{ secrets.PERF_SLOT_TOKEN }}
+        run: >-
+          docker compose -p floormesh-ci $COMPOSE_FILES run --rm -T
+          -e PERF_SLOT_URL -e PERF_SLOT_TOKEN tools scripts/check.sh
+
+      - name: The pre-commit hooks
+        run: >-
+          docker compose -p floormesh-ci $COMPOSE_FILES run --rm -T tools
+          pre-commit run --all-files --show-diff-on-failure
+
+      - name: Stop the services
+        if: always()
+        run: docker compose -p floormesh-ci $COMPOSE_FILES down --remove-orphans
+
+  e2e:
+    # The whole acceptance suite after the gates, on a fresh stack of its own that signs
+    # in through Keycloak, with a browser next to it: on each push to main, each night and
+    # on demand, never for a pull request. A release needs it green on its commit
+    # (release.yml).
+    needs: checks
+    if: github.event_name != 'pull_request'
+    runs-on: floormesh
+    timeout-minutes: 110
+    env:
+      FLOORMESH_COMPOSE: docker compose -p floormesh-e2e -f deploy/docker-compose.yml -f deploy/ci/compose.yaml
+      FLOORMESH_DEV_HOST: keycloak # as the browser and the backend both reach it
+      FLOORMESH_KEYCLOAK_PORT: "8080"
+      # The token service and its example intranet, on FloorMesh's site (deploy/ci/site.conf).
+      FLOORMESH_TOKEN_SERVICE_HOST: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hand the checkout to the containers' user
+        run: |
+          chown -R 1000:1000 .
+          version=$(node -p "require('./frontend/package-lock.json').packages['node_modules/@playwright/test'].version")
+          echo "FLOORMESH_PLAYWRIGHT_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Forget a stack that a run cut short left behind
+        run: |
+          docker ps -aq --filter label=com.docker.compose.project=floormesh-e2e | xargs -r docker rm -f
+          $FLOORMESH_COMPOSE --profile sso --profile jwt --profile agent --profile e2e down -v --remove-orphans
+
+      - name: A fresh stack, signing in through Keycloak and an intranet's tokens
+        run: |
+          $FLOORMESH_COMPOSE build tools
+          # The token service first: dev-sso.sh then starts the backend once, trusting both.
+          # Started again, the backend would start its simulator again, its AGVs jumping
+          # back in the history the suite reads.
+          $FLOORMESH_COMPOSE --profile jwt up -d --wait token-service
+          scripts/dev-sso.sh
+          # The editor's agent, playing the suite's script (frontend/e2e/fixtures/agent.yaml).
+          $FLOORMESH_COMPOSE --profile agent build agent
+          $FLOORMESH_COMPOSE --profile agent up -d --wait --no-deps agent
+          $FLOORMESH_COMPOSE --profile e2e up -d --wait playwright site
+
+      - name: The acceptance suite
+        run: |
+          $FLOORMESH_COMPOSE run --rm -T -e CI \
+            -e PW_TEST_CONNECT_WS_ENDPOINT=ws://playwright:4000/ \
+            -e FLOORMESH_E2E_BASE_URL=http://frontend:5173 \
+            -e FLOORMESH_E2E_SITE_URL=http://site:5173 \
+            -e FLOORMESH_E2E_INTRANET_URL=http://site:8190 \
+            -e FLOORMESH_E2E_ELSEWHERE_URL=http://site:8191 \
+            tools scripts/acceptance.sh
+
+      - name: Keep the stack's logs
+        if: always()
+        run: |
+          mkdir -p frontend/e2e-results
+          $FLOORMESH_COMPOSE --profile sso --profile jwt --profile agent --profile e2e logs --no-color --timestamps > frontend/e2e-results/stack.log 2>&1 || true
+
+      - name: Keep the logs
+        if: always()
+        # Small, first: the stack's log and what tests kept of what they saw (looks.json),
+        # which a report cut short on its way up would lose with it.
+        continue-on-error: true
+        uses: https://github.com/christopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7 # v4
+        with:
+          name: e2e-logs
+          path: |
+            frontend/e2e-results/stack.log
+            frontend/e2e-results/**/looks.json
+          retention-days: 14
+
+      - name: Keep the report
+        if: always()
+        # The report is kept when it can be: an upload cut short (a proxy's timeout on a
+        # large report, the one a failed test's traces make) says so in the log, and the job
+        # stands or falls by its tests alone.
+        continue-on-error: true
+        # upload-artifact v4 without its check for GitHub Enterprise Server, which Gitea
+        # fails: Gitea's API lists and downloads v4 artifacts only (CONTRIBUTING.md). Pinned:
+        # it runs on the runner's machine.
+        uses: https://github.com/christopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7 # v4
+        with:
+          name: e2e-report
+          path: |
+            frontend/e2e-report
+            frontend/e2e-results
+          retention-days: 14
+
+      - name: Stop and forget the stack
+        if: always()
+        # A container of `compose run` cut short can outlive `down`: it goes by its label.
+        run: |
+          docker ps -aq --filter label=com.docker.compose.project=floormesh-e2e | xargs -r docker rm -f
+          $FLOORMESH_COMPOSE --profile sso --profile jwt --profile agent --profile e2e down -v --remove-orphans

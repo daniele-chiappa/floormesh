@@ -1,0 +1,61 @@
+# The demo plant's energy indicators (ADR-0048, docs/energy.md): energy per piece made,
+# by department. Live, the meters' energy in the shift over the pieces made in it; over
+# the past, their hourly totals.
+indicators:
+  - id: assembly-kwh-per-piece
+    name: Energy per piece
+    place: assembly
+    energy: { carrier: electricity }
+    per: { kinds: [workbench], metric: made, total: pieces }
+    unit: kWh/piece
+  - id: machining-kwh-per-piece
+    name: Energy per piece
+    place: machining
+    energy: { carrier: electricity }
+    per: { kinds: [workbench], metric: made, total: pieces }
+    unit: kWh/piece
+  - id: machining-air-per-piece
+    name: Air per piece
+    place: machining
+    energy: { carrier: compressed_air }
+    per: { kinds: [workbench], metric: made, total: pieces }
+    unit: Nm3/piece
+  # Per good piece (ADR-0055): the scrap's energy is lost with it.
+  - id: assembly-kwh-per-good-piece
+    name: Energy per good piece
+    place: assembly
+    energy: { carrier: electricity }
+    per:
+      kinds: [workbench]
+      metric: made
+      total: pieces
+      less: { metric: scrapped, total: scrap }
+    unit: kWh/piece
+
+# Baselines (ISO 50006): the year before machines were switched off between shifts. In
+# the demo's past (`floormesh energy backfill`, 396 days) that is the past's first 366
+# days: the intervention comes 30 days before its end, and the simulators draw it live
+# from then on. Days after the first of the meters' totals rather than dates or days
+# ago, so that the reference stays where the past put it, however long the stack runs
+# (ADR-0051).
+baselines:
+  - id: assembly-before-switch-off
+    name: Assembly, before switching off between shifts
+    indicator: assembly-kwh-per-piece
+    from: first
+    to: first+366d
+    model: regression
+  - id: machining-before-switch-off
+    name: Machining, before switching off between shifts
+    indicator: machining-kwh-per-piece
+    from: first
+    to: first+366d
+    model: regression
+
+# Conversion factors (docs/energy.md): FloorMesh ships none, a site sets its own with
+# their source. Electricity's primary energy for Italy; a CO2e factor (`co2e`, kg a
+# kWh) goes here too, with its source and year.
+factors:
+  - carrier: electricity
+    toe: 0.000187 # 0.187 toe a MWh
+    source: "Italy, primary energy of electricity: 0.187 toe/MWh (AEEG deliberation EEN 3/08)"

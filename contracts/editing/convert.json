@@ -1,0 +1,2804 @@
+{
+ "cases": [
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "thickness": 0.2,
+    "side": "right",
+    "height": 4
+   },
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       -0.1
+      ],
+      [
+       10.0,
+       -0.1
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "walls",
+     "generator": "wall",
+     "thickness": 0.2,
+     "height": 4
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {},
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       10.0,
+       0.0
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "walls",
+     "generator": "wall",
+     "thickness": 0.2,
+     "height": 3
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "left",
+    "thickness": 0.3
+   },
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.15
+      ],
+      [
+       10.0,
+       0.15
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "walls",
+     "generator": "wall",
+     "thickness": 0.3,
+     "height": 3
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "inside"
+   },
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "door",
+   "options": {},
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       10.0,
+       0.0
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "openings",
+     "generator": "door"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "zone",
+   "options": {},
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-4",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      6.0
+     ],
+     [
+      14.5,
+      9.25
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "left",
+    "thickness": 0.24
+   },
+   "feature": {
+    "id": "cad-4",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.12
+      ],
+      [
+       9.88,
+       0.12
+      ],
+      [
+       9.88,
+       6.0614
+      ],
+      [
+       14.4297,
+       9.3473
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-4",
+     "layer": "walls",
+     "generator": "wall",
+     "thickness": 0.24,
+     "height": 3
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-4",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      6.0
+     ],
+     [
+      14.5,
+      9.25
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "door",
+   "options": {},
+   "feature": {
+    "id": "cad-4",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       14.5,
+       9.25
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-4",
+     "layer": "openings",
+     "generator": "door"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "inside",
+    "thickness": 0.2
+   },
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.1,
+        0.1
+       ],
+       [
+        9.9,
+        0.1
+       ],
+       [
+        9.9,
+        4.9
+       ],
+       [
+        0.1,
+        4.9
+       ],
+       [
+        0.1,
+        0.1
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "walls",
+     "name": "Hall A",
+     "generator": "wall",
+     "thickness": 0.2,
+     "height": 3,
+     "mode": "outline"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "outside",
+    "thickness": 0.2
+   },
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -0.1,
+        -0.1
+       ],
+       [
+        10.1,
+        -0.1
+       ],
+       [
+        10.1,
+        5.1
+       ],
+       [
+        -0.1,
+        5.1
+       ],
+       [
+        -0.1,
+        -0.1
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "walls",
+     "name": "Hall A",
+     "generator": "wall",
+     "thickness": 0.2,
+     "height": 3,
+     "mode": "outline"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "axis"
+   },
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        5.0
+       ],
+       [
+        0.0,
+        5.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "walls",
+     "name": "Hall A",
+     "generator": "wall",
+     "thickness": 0.2,
+     "height": 3,
+     "mode": "outline"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "wall",
+   "options": {
+    "side": "left"
+   },
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "zone",
+   "options": {
+    "zone_type": "storage"
+   },
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        5.0
+       ],
+       [
+        0.0,
+        5.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "zone:storage",
+     "name": "Hall A",
+     "generator": "zone",
+     "type": "storage"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "floor",
+   "options": {},
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        5.0
+       ],
+       [
+        0.0,
+        5.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "floor",
+     "name": "Hall A",
+     "generator": "floor"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "rack",
+   "options": {},
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        5.0
+       ],
+       [
+        0.0,
+        5.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "racks",
+     "name": "Hall A",
+     "generator": "rack",
+     "levels": 1
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "location",
+   "options": {},
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        5.0
+       ],
+       [
+        0.0,
+        5.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "locations",
+     "name": "Hall A",
+     "generator": "location"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-5",
+    "floor": "C1",
+    "layer": "A-ROOM",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      8.0
+     ],
+     [
+      12.0,
+      8.0
+     ],
+     [
+      12.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "wall",
+   "options": {
+    "side": "inside",
+    "thickness": 0.3
+   },
+   "feature": {
+    "id": "cad-5",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.15,
+        0.15
+       ],
+       [
+        0.15,
+        7.85
+       ],
+       [
+        11.85,
+        7.85
+       ],
+       [
+        11.85,
+        0.15
+       ],
+       [
+        0.15,
+        0.15
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-5",
+     "layer": "walls",
+     "generator": "wall",
+     "thickness": 0.3,
+     "height": 3,
+     "mode": "outline"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-5",
+    "floor": "C1",
+    "layer": "A-ROOM",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      8.0
+     ],
+     [
+      12.0,
+      8.0
+     ],
+     [
+      12.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "zone",
+   "options": {},
+   "feature": {
+    "id": "cad-5",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        8.0
+       ],
+       [
+        12.0,
+        8.0
+       ],
+       [
+        12.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-5",
+     "layer": "zone:zone",
+     "generator": "zone",
+     "type": "zone"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-3",
+    "floor": "C1",
+    "layer": "RACKS",
+    "kind": "shape",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polygon",
+    "shape": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      2.7,
+      0.0
+     ],
+     [
+      2.7,
+      1.1
+     ],
+     [
+      0.0,
+      1.1
+     ]
+    ],
+    "holes": []
+   },
+   "target": "rack",
+   "options": {},
+   "feature": {
+    "id": "cad-3",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.7,
+        1.1
+       ],
+       [
+        0.0,
+        1.1
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-3",
+     "layer": "racks",
+     "generator": "rack",
+     "levels": 1
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-3",
+    "floor": "C1",
+    "layer": "RACKS",
+    "kind": "shape",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polygon",
+    "shape": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      2.7,
+      0.0
+     ],
+     [
+      2.7,
+      1.1
+     ],
+     [
+      0.0,
+      1.1
+     ]
+    ],
+    "holes": []
+   },
+   "target": "location",
+   "options": {},
+   "feature": {
+    "id": "cad-3",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.7,
+        1.1
+       ],
+       [
+        0.0,
+        1.1
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-3",
+     "layer": "locations",
+     "generator": "location"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-3",
+    "floor": "C1",
+    "layer": "RACKS",
+    "kind": "shape",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polygon",
+    "shape": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      2.7,
+      0.0
+     ],
+     [
+      2.7,
+      1.1
+     ],
+     [
+      0.0,
+      1.1
+     ]
+    ],
+    "holes": []
+   },
+   "target": "door",
+   "options": {},
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-6",
+    "floor": "C1",
+    "layer": "A-COLS",
+    "kind": "column",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "extrusion",
+    "shape": [
+     [
+      3.33333,
+      1.0
+     ],
+     [
+      3.73333,
+      1.0
+     ],
+     [
+      3.73333,
+      1.4
+     ],
+     [
+      3.33333,
+      1.4
+     ]
+    ],
+    "holes": [],
+    "base_z": 0.0,
+    "height": 4.0
+   },
+   "target": "wall",
+   "options": {
+    "side": "outside",
+    "thickness": 0.1
+   },
+   "feature": {
+    "id": "cad-6",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        3.2833,
+        0.95
+       ],
+       [
+        3.7833,
+        0.95
+       ],
+       [
+        3.7833,
+        1.45
+       ],
+       [
+        3.2833,
+        1.45
+       ],
+       [
+        3.2833,
+        0.95
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-6",
+     "layer": "walls",
+     "generator": "wall",
+     "thickness": 0.1,
+     "height": 3,
+     "mode": "outline"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-7",
+    "floor": "C1",
+    "layer": "A-DEV",
+    "kind": "device",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "model",
+    "ref": "sensor",
+    "transform": {
+     "translation": [
+      4.2,
+      7.3,
+      0.0
+     ],
+     "theta": 0.0,
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "target": "location",
+   "options": {},
+   "feature": {
+    "id": "cad-7",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      4.2,
+      7.3
+     ]
+    },
+    "properties": {
+     "id": "cad-7",
+     "layer": "locations",
+     "generator": "location"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-7",
+    "floor": "C1",
+    "layer": "A-DEV",
+    "kind": "device",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "model",
+    "ref": "sensor",
+    "transform": {
+     "translation": [
+      4.2,
+      7.3,
+      0.0
+     ],
+     "theta": 0.0,
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "target": "wall",
+   "options": {},
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-8",
+    "floor": "C1",
+    "layer": "TREES",
+    "kind": "tree",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "instances",
+    "ref": "tree",
+    "transforms": [
+     {
+      "translation": [
+       1.0,
+       1.0,
+       0.0
+      ],
+      "theta": 0.0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "target": "location",
+   "options": {},
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "stairs",
+   "options": {},
+   "feature": {
+    "id": "cad-9",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       2.0,
+       2.3
+      ],
+      [
+       7.5,
+       2.3
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-9",
+     "layer": "stairs",
+     "name": "Stairs B",
+     "generator": "stairs",
+     "width": 2.6
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "stairs",
+   "options": {
+    "shape": "U"
+   },
+   "feature": {
+    "id": "cad-9",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       2.0,
+       1.625
+      ],
+      [
+       6.875,
+       1.625
+      ],
+      [
+       6.875,
+       2.975
+      ],
+      [
+       2.0,
+       2.975
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-9",
+     "layer": "stairs",
+     "name": "Stairs B",
+     "generator": "stairs",
+     "width": 1.25
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "stairs",
+   "options": {
+    "shape": "U",
+    "foot": [
+     7.0,
+     3.0
+    ]
+   },
+   "feature": {
+    "id": "cad-9",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       7.5,
+       2.975
+      ],
+      [
+       2.625,
+       2.975
+      ],
+      [
+       2.625,
+       1.625
+      ],
+      [
+       7.5,
+       1.625
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-9",
+     "layer": "stairs",
+     "name": "Stairs B",
+     "generator": "stairs",
+     "width": 1.25
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "stairs",
+   "options": {
+    "foot": [
+     7.4,
+     2.0
+    ],
+    "to": "F2"
+   },
+   "feature": {
+    "id": "cad-9",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       7.5,
+       2.3
+      ],
+      [
+       2.0,
+       2.3
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-9",
+     "layer": "stairs",
+     "name": "Stairs B",
+     "generator": "stairs",
+     "width": 2.6,
+     "to": "F2"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "ramp",
+   "options": {},
+   "feature": {
+    "id": "cad-9",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       2.0,
+       2.3
+      ],
+      [
+       7.5,
+       2.3
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-9",
+     "layer": "ramps",
+     "name": "Stairs B",
+     "generator": "ramp",
+     "width": 2.6
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "ramp",
+   "options": {
+    "shape": "U"
+   },
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-9",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Stairs B"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.5,
+      1.0
+     ],
+     [
+      7.5,
+      3.6
+     ],
+     [
+      2.0,
+      3.6
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "elevator",
+   "options": {
+    "to": "F2"
+   },
+   "feature": {
+    "id": "cad-9",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        2.0,
+        1.0
+       ],
+       [
+        7.5,
+        1.0
+       ],
+       [
+        7.5,
+        3.6
+       ],
+       [
+        2.0,
+        3.6
+       ],
+       [
+        2.0,
+        1.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-9",
+     "layer": "elevators",
+     "name": "Stairs B",
+     "generator": "elevator",
+     "to": "F2"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-10",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "shape",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polygon",
+    "shape": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0531,
+      0.57531
+     ],
+     [
+      -1.34403,
+      4.96322
+     ],
+     [
+      -2.39713,
+      4.38791
+     ]
+    ],
+    "holes": []
+   },
+   "target": "stairs",
+   "options": {},
+   "feature": {
+    "id": "cad-10",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.5266,
+       0.2877
+      ],
+      [
+       -1.8706,
+       4.6756
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-10",
+     "layer": "stairs",
+     "generator": "stairs"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-10",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "shape",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polygon",
+    "shape": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0531,
+      0.57531
+     ],
+     [
+      -1.34403,
+      4.96322
+     ],
+     [
+      -2.39713,
+      4.38791
+     ]
+    ],
+    "holes": []
+   },
+   "target": "stairs",
+   "options": {
+    "side": "inside"
+   },
+   "feature": {
+    "id": "cad-10",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.5266,
+       0.2877
+      ],
+      [
+       -1.8706,
+       4.6756
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-10",
+     "layer": "stairs",
+     "generator": "stairs"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-11",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      1.2
+     ],
+     [
+      1.2,
+      1.2
+     ],
+     [
+      1.2,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "stairs",
+   "options": {},
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-11",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      1.2
+     ],
+     [
+      1.2,
+      1.2
+     ],
+     [
+      1.2,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": true
+   },
+   "target": "elevator",
+   "options": {},
+   "feature": {
+    "id": "cad-11",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        4.0,
+        0.0
+       ],
+       [
+        4.0,
+        1.2
+       ],
+       [
+        1.2,
+        1.2
+       ],
+       [
+        1.2,
+        4.0
+       ],
+       [
+        0.0,
+        4.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-11",
+     "layer": "elevators",
+     "generator": "elevator"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-12",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      1.2
+     ],
+     [
+      0.0,
+      1.2
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "stairs",
+   "options": {},
+   "feature": {
+    "id": "cad-12",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.6
+      ],
+      [
+       4.0,
+       0.6
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-12",
+     "layer": "stairs",
+     "generator": "stairs"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-12",
+    "floor": "C1",
+    "layer": "A-STAIR",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      1.2
+     ],
+     [
+      0.0,
+      1.2
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "stairs",
+   "options": {
+    "shape": "U"
+   },
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-2",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {
+     "name": "Hall A"
+    },
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ],
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "elevator",
+   "options": {},
+   "feature": {
+    "id": "cad-2",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        5.0
+       ],
+       [
+        0.0,
+        5.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-2",
+     "layer": "elevators",
+     "name": "Hall A",
+     "generator": "elevator"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "stairs",
+   "options": {},
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       10.0,
+       0.0
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "stairs",
+     "generator": "stairs"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "stairs",
+   "options": {
+    "side": "left",
+    "width": 1.0,
+    "foot": [
+     10.2,
+     0.0
+    ]
+   },
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       10.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "stairs",
+     "generator": "stairs",
+     "width": 1.0,
+     "side": "right"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "ramp",
+   "options": {
+    "width": 1.8,
+    "to": "F1"
+   },
+   "feature": {
+    "id": "cad-1",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       10.0,
+       0.0
+      ]
+     ]
+    },
+    "properties": {
+     "id": "cad-1",
+     "layer": "ramps",
+     "generator": "ramp",
+     "width": 1.8,
+     "to": "F1"
+    }
+   }
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "stairs",
+   "options": {
+    "shape": "U"
+   },
+   "feature": null
+  },
+  {
+   "primitive": {
+    "id": "cad-1",
+    "floor": "C1",
+    "layer": "A-WALL",
+    "kind": "line",
+    "tags": [],
+    "properties": {},
+    "style": {
+     "fill": null,
+     "stroke": null,
+     "stroke_width": null,
+     "opacity": 1.0
+    },
+    "draw_order": 0,
+    "type": "polyline",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "width": 0.0,
+    "closed": false
+   },
+   "target": "elevator",
+   "options": {},
+   "feature": null
+  }
+ ]
+}

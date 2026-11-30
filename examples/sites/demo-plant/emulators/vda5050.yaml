@@ -1,0 +1,31 @@
+# The offices' two AMRs speaking VDA 5050 (iteration 21, docs/connectors.md), run by
+# `floormesh emulate vda5050` (the development stack's `vda5050-emulator`): one in 3.0, one
+# in 2.0, each with a map a floor, read by the `fleet` instance of ../connectors.yaml. Their
+# master control sends them from room to room, up and down by the elevator: they book its
+# car through FloorMesh as the demo user `operator`, wait for it on the landing and ride it
+# alone, localised on the map of the floor they got on at until its doors open upstairs.
+# AMR-01 is the delivery robot: from the dock on the street, up the entrance ramp (on the
+# grounds' map at its top), to the canteen upstairs and back, by the elevator each way.
+broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+interface: uagv
+manufacturer: FloorMesh
+site: ../offices
+profile: robot # the offices map's: 0.8 by 0.6 m, wherever there is floor, by the elevator
+maps: { offices-0: O0, offices-1: O1, offices-street: OS }
+floormesh:
+  url: "${FLOORMESH_URL:-http://localhost:8000}"
+  view: offices
+  user: operator
+  password: "${FLOORMESH_EMULATOR_PASSWORD:-segreta}" # the demo users' in development
+  cars: { lift: lift-car }
+seed: 50
+stations:
+  dock: { floor: OS, at: [17, -7.5] }
+  office-a: { floor: O0, at: [15.5, 14] }
+  office-b: { floor: O0, at: [19, 14] }
+  office-c: { floor: O1, at: [15.5, 14] }
+  office-d: { floor: O1, at: [19, 14] }
+  canteen: { floor: O1, at: [27, 12.5] }
+vehicles:
+  - { serial: AMR-01, version: "3.0.0", stations: [dock, canteen], dwell: 40s }
+  - { serial: AMR-02, version: "2.0.0", stations: [office-b, office-c], dwell: 50s }

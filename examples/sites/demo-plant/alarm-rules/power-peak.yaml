@@ -1,0 +1,11 @@
+# Machining's board over its contracted power (ADR-0048): the mean power of the last
+# quarter of an hour, the meter's `power` metric, as the grid bills it.
+id: power-peak
+title: Quarter-hour power over the contract
+priority: high
+scope: entity
+kinds: [meter]
+where: "id == 'M-MAC'"
+when: "metrics.power > 55"
+clear_delay: 1m
+message: "{id} drew {metrics.power:.1f} kW over the last quarter of an hour"

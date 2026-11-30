@@ -1,0 +1,30 @@
+# A copper cable from a switch port (ADR-0021): red when its port is down, dashed
+# red when the device at the other end is offline, orange beyond 90 m.
+id: ethernet-cable
+type: link
+version: 0.1.0
+name: Ethernet cable
+match: { kind: ethernet }
+endpoints: [switch, access_point, cabinet]
+base:
+  line: { color: "#2f6f4f", width: 2, unit: px }
+states:
+  - id: too-long
+    priority: 50
+    severity: warning
+    when: "length > 90"
+    line: { color: "#ef9f27" }
+  - id: planned
+    priority: 10
+    when: "status == 'planned'"
+    line: { dash: [6, 4], opacity: 0.7 }
+  - id: end-offline
+    priority: 90
+    severity: critical
+    when: "a.status == 'offline' or b.status == 'offline'"
+    line: { color: "#e24b4a", dash: [5, 4] }
+  - id: port-down
+    priority: 100
+    severity: critical
+    when: "a.port_state.status == 'down' or b.port_state.status == 'down'"
+    line: { color: "#e24b4a", dash: [] }

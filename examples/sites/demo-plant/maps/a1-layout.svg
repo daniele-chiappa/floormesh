@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Layout of the demo plant, floor A1: zones, AGV route markings, cable trays, doors,
+  gates and windows (drawn jamb to jamb, left to right seen from their front) and
+  calibration anchors. Drawn at 10 user units per metre with the y axis pointing down, as
+  in any drawing tool; the anchors map it onto the site frame (ADR-0002).
+  Layers are Inkscape layers; data-* attributes give ids and names.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="600" height="300" viewBox="0 0 600 300">
+  <g inkscape:groupmode="layer" inkscape:label="zone:danger">
+    <rect x="260" y="210" width="80" height="60" data-id="press-area" data-name="Press area"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="zone:picking">
+    <rect x="120" y="90" width="360" height="120" data-id="picking-area" data-name="Picking"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="zone:charging">
+    <rect x="500" y="10" width="80" height="30" data-id="charging-bay" data-name="Charging bay"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="zone:office">
+    <path d="M 0 0 H 120 V 50 H 0 Z" data-id="office" data-name="Office"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="markings">
+    <polygon points="60,240 540,240 540,60 60,60" data-id="agv-route"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="trays">
+    <polyline points="20,140 20,65 580,65 580,140" data-id="tray-north"/>
+    <polyline points="20,160 20,255 580,255 580,160" data-id="tray-south"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="openings">
+    <!-- The loading bay in the east wall, and the yard gate at the west entrance: motorised,
+         their devices simulated (connectors.yaml). The office door and windows have none. -->
+    <line x1="600" y1="100" x2="600" y2="60" data-id="bay-1" data-generator="sectional-door"
+          data-height="4" data-timeout="15"
+          data-sources="contact:BAY-CONTACT, actuator:BAY-PISTON, command:BAY-RX"/>
+    <line x1="0" y1="140" x2="0" y2="180" data-id="gate-west" data-generator="gate"
+          data-height="2" data-timeout="15"
+          data-sources="contact:GATE-CONTACT, actuator:GATE-MOTOR, command:GATE-RX"/>
+    <line x1="120" y1="20" x2="120" y2="30" data-id="door-office" data-generator="door"/>
+    <line x1="20" y1="0" x2="40" y2="0" data-id="win-office-1" data-generator="window"/>
+    <line x1="60" y1="0" x2="80" y2="0" data-id="win-office-2" data-generator="window"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="anchors">
+    <circle cx="60" cy="240" r="3" data-x="6" data-y="6"/>
+    <circle cx="540" cy="240" r="3" data-x="54" data-y="6"/>
+    <circle cx="540" cy="60" r="3" data-x="54" data-y="24"/>
+  </g>
+</svg>

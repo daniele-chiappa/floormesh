@@ -1,0 +1,37 @@
+# A picking cart: no localization, people drag it where it is (ADR-0017).
+id: cart
+version: 0.1.0
+name: Picking cart
+match: { kind: cart }
+attributes_schema: { load: string, note: string }
+parts: [body, load]
+base:
+  view2d: { icon: icon.svg, size: [1.2, 0.8], rotate: true, trail: 0s }
+  view3d: { fallback: { generator: cart, params: { size: [1.2, 0.8] } } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: loaded
+    priority: 10
+    when: "attributes.load == 'full'"
+    parts: { load: { color: "#3b7dd8" } }
+interaction:
+  draggable: true
+  rotatable: true
+  snap: 0.5
+  within: [picking, storage] # carts stay in picking and storage areas
+  create: true
+# What operators (`entities:operate`) may do with a cart, from its window (ADR-0025).
+actions:
+  - id: loaded
+    label: Loaded
+    when: "attributes.load != 'full'"
+    set: { load: full }
+    style: primary
+  - id: emptied
+    label: Emptied
+    when: "attributes.load == 'full'"
+    set: { load: empty }
+  - id: note
+    label: Note
+    fields: [{ id: note, label: Note, type: string, required: true }]
+    set: { note: "{note}" }

@@ -1,0 +1,35 @@
+# The demo's office building, floors O0 and O1 (iteration 20): two floors joined by U-shaped
+# stairs and an elevator, the canteen on the first floor; its grounds 0.5 m above the street,
+# floor OS, a ramp up from it (iteration 21). Its simulated crews and elevator are in
+# ../connectors.yaml (sim-off0, sim-off1), its delivery robot is AMR-01 of
+# ../emulators/vda5050.yaml; its view is ../views/offices.yaml. The sketches are written by
+# ../tools/generate_offices.py.
+site: demo-offices
+title: Demo offices
+profiles:
+  # The delivery robot from the dock on the street up the ramp, and by the elevator to the
+  # canteen (iteration 21): no lanes here, so wherever there is floor; the ramp is as gentle
+  # as it climbs, and it fits the elevator's car.
+  - id: robot
+    name: Delivery robot
+    width: 0.6
+    length: 0.8
+floors:
+  - id: O0
+    name: Ground floor
+    elevation: 0.0
+    height: 3.5
+    sources:
+      - file: maps/o0-sketch.geojson
+  - id: O1
+    name: First floor
+    elevation: 3.5
+    height: 3.5
+    sources:
+      - file: maps/o1-sketch.geojson
+  # Listed last, so that views open on the ground floor.
+  - id: OS
+    name: Street
+    elevation: -0.5
+    sources:
+      - file: maps/os-sketch.geojson

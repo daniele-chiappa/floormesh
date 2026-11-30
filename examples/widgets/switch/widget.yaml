@@ -1,0 +1,25 @@
+# A network switch. Inside a cabinet (`parent`), it is not drawn: the cabinet's
+# badge counts it, and its cables start from the cabinet (ADR-0021).
+id: switch
+version: 0.1.0
+name: Network switch
+match: { kind: switch }
+attributes_schema: { ports: object, uplink: string, slot: number, units: number }
+parts: [body, status]
+base:
+  view2d: { icon: icon.svg, size: [0.6, 0.3], rotate: true, trail: 0s }
+  # In a cabinet, drawn at its `slot` (its lowest unit), `units` high (ADR-0022).
+  view3d:
+    fallback:
+      generator: rack_unit
+      params: { units: 1, ports: 24 }
+      params_from: { units: attributes.units }
+states:
+  - id: offline
+    priority: 100
+    severity: critical
+    when: "status == 'offline'"
+    parts: { status: { color: "#e24b4a", effect: blink } }
+interaction:
+  draggable: true
+  snap: 0.25

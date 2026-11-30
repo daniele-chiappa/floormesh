@@ -1,0 +1,44 @@
+# Prometheus and Grafana with FloorMesh's example rules and dashboard, to try them
+# (docs/operations.md). A site with its own Prometheus and Grafana copies
+# prometheus/floormesh.rules.yml and grafana/dashboards/floormesh.json instead.
+#
+#   echo -n "<secrets/metrics_token>" > prometheus/floormesh_token
+#   docker compose up -d        # Prometheus on :9091, Grafana on :3301 (admin/admin)
+#
+# It scrapes floormesh:8000 on the network `floormesh` (the production compose's
+# `floormesh_default`); change prometheus/prometheus.yml's target otherwise.
+
+name: floormesh-observability
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.11.2
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=15d]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/floormesh.rules.yml:/etc/prometheus/floormesh.rules.yml:ro
+      - ./prometheus/floormesh_token:/etc/prometheus/floormesh_token:ro
+      - prometheus-data:/prometheus
+    ports:
+      - ${PROMETHEUS_BIND:-127.0.0.1}:${PROMETHEUS_PORT:-9091}:9090
+    networks: [default, floormesh]
+
+  grafana:
+    image: grafana/grafana:13.0.1
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - ${GRAFANA_BIND:-127.0.0.1}:${GRAFANA_PORT:-3301}:3000
+
+networks:
+  floormesh:
+    name: ${FLOORMESH_NETWORK:-floormesh_default}
+    external: true
+
+volumes:
+  prometheus-data:
+  grafana-data:

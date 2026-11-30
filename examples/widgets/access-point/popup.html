@@ -1,0 +1,5 @@
+<h3>{{id}}</h3>
+<p>Status: {{status}}{{^status}}online{{/status}}</p>
+{{#attributes.band}}<p>Band {{attributes.band}}, channel {{attributes.channel}}</p>{{/attributes.band}}
+{{#attributes.note}}<p>{{attributes.note}}</p>{{/attributes.note}}
+{{#attributes.moved_by}}<p class="muted">Placed by {{attributes.moved_by}}</p>{{/attributes.moved_by}}

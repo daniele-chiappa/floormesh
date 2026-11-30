@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120">
+  <g data-part="fork" fill="#5d6773">
+    <rect x="180" y="24" width="60" height="12"/>
+    <rect x="180" y="84" width="60" height="12"/>
+  </g>
+  <rect x="10" y="10" width="170" height="100" rx="14" fill="#e07a1f" data-part="body"/>
+  <rect x="40" y="30" width="70" height="60" rx="6" fill="#3a4049"/>
+  <circle cx="30" cy="60" r="10" fill="#f2c230" data-part="beacon"/>
+</svg>

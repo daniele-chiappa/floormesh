@@ -1,0 +1,871 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       62.0,
+       0
+      ],
+      [
+       62.0,
+       52.0
+      ],
+      [
+       0,
+       52.0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "w1-floor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      0
+     ],
+     [
+      62.0,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-south",
+    "height": 11.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      62.0,
+      0
+     ],
+     [
+      62.0,
+      52.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-east",
+    "height": 11.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      62.0,
+      52.0
+     ],
+     [
+      0,
+      52.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-north",
+    "height": 11.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      52.0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-west",
+    "height": 11.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8,
+      0
+     ],
+     [
+      12,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "dock-door-1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      20,
+      0
+     ],
+     [
+      24,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "dock-door-2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32,
+      0
+     ],
+     [
+      36,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "dock-door-3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      44,
+      0
+     ],
+     [
+      48,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "dock-door-4"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      6.0,
+      12.0
+     ],
+     [
+      6.0,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-01",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "2",
+    "aisle_b": "1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      11.6,
+      12.0
+     ],
+     [
+      11.6,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-02",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "3",
+    "aisle_b": "2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      17.2,
+      12.0
+     ],
+     [
+      17.2,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-03",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "4",
+    "aisle_b": "3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      22.799999999999997,
+      12.0
+     ],
+     [
+      22.799999999999997,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-04",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "5",
+    "aisle_b": "4"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      28.4,
+      12.0
+     ],
+     [
+      28.4,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-05",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "6",
+    "aisle_b": "5"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      34.0,
+      12.0
+     ],
+     [
+      34.0,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-06",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "7",
+    "aisle_b": "6"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      39.599999999999994,
+      12.0
+     ],
+     [
+      39.599999999999994,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-07",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "8",
+    "aisle_b": "7"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      45.199999999999996,
+      12.0
+     ],
+     [
+      45.199999999999996,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-08",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "9",
+    "aisle_b": "8"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      50.8,
+      12.0
+     ],
+     [
+      50.8,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-09",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "10",
+    "aisle_b": "9"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      56.4,
+      12.0
+     ],
+     [
+      56.4,
+      39.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "row-10",
+    "type": "pallet",
+    "bay_width": 2.7,
+    "slots_per_bay": 2,
+    "double_sided": true,
+    "depth": 2.2,
+    "level_heights": "1.6 1.5 1.5 1.5 1.5 1.5",
+    "code_pattern": "{aisle:02}{side:A}-{column:02}-{level:A}{slot}",
+    "aisle": "11",
+    "aisle_b": "10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10,
+     3
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "dock-1",
+    "code": "DOCK-1",
+    "size": 3.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22,
+     3
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "dock-2",
+    "code": "DOCK-2",
+    "size": 3.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34,
+     3
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "dock-3",
+    "code": "DOCK-3",
+    "size": 3.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     46,
+     3
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "dock-4",
+    "code": "DOCK-4",
+    "size": 3.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-01",
+    "code": "STAGE-01",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.5,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-02",
+    "code": "STAGE-02",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.0,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-03",
+    "code": "STAGE-03",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.5,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-04",
+    "code": "STAGE-04",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.0,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-05",
+    "code": "STAGE-05",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     39.5,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-06",
+    "code": "STAGE-06",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     46.0,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-07",
+    "code": "STAGE-07",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     52.5,
+     8
+    ]
+   },
+   "properties": {
+    "layer": "locations",
+    "generator": "location",
+    "id": "stage-08",
+    "code": "STAGE-08",
+    "size": 2.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       62.0,
+       0
+      ],
+      [
+       62.0,
+       52.0
+      ],
+      [
+       0,
+       52.0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "warehouse",
+    "type": "area",
+    "name": "Warehouse",
+    "level": "warehouse"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.4,
+       0.4
+      ],
+      [
+       61.6,
+       0.4
+      ],
+      [
+       61.6,
+       10.5
+      ],
+      [
+       0.4,
+       10.5
+      ],
+      [
+       0.4,
+       0.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "docks",
+    "type": "area",
+    "name": "Docks",
+    "level": "area"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.4,
+       10.5
+      ],
+      [
+       61.6,
+       10.5
+      ],
+      [
+       61.6,
+       41
+      ],
+      [
+       0.4,
+       41
+      ],
+      [
+       0.4,
+       10.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "racking",
+    "type": "area",
+    "name": "Racking",
+    "level": "area"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       30,
+       51.4
+      ],
+      [
+       4,
+       51.4
+      ],
+      [
+       4,
+       46
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:charging",
+    "generator": "zone",
+    "id": "charging",
+    "type": "charging",
+    "name": "AGV charging"
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+external_id,display_name,badge,department,active,attributes.role
+HR-0001,Giulia Rossi,B-1001,Logistics,true,operator
+HR-0002,Marco Bianchi,B-1002,Logistics,true,operator
+HR-0003,Aisha Okafor,B-1003,Logistics,true,operator
+HR-0004,Luca Ferri,B-1004,Maintenance,true,maintenance
+HR-0005,Sofia Marino,B-1005,Logistics,true,operator
+HR-0006,Tomás García,B-1006,Logistics,true,operator
+HR-0007,Elena Conti,B-1007,Logistics,true,operator
+HR-0008,Davide Greco,B-1008,Maintenance,true,maintenance
+HR-0009,Mei Lin,B-1009,Logistics,true,operator
+HR-0010,Paolo Ricci,B-1010,Logistics,true,operator
+HR-0021,Chiara Esposito,B-2001,Assembly,true,operator
+HR-0022,Ahmed Haddad,B-2002,Assembly,true,operator
+HR-0023,Francesca Lombardi,B-2003,Assembly,true,operator
+HR-0024,Stefano Moretti,B-2004,Assembly,true,operator
+HR-0025,Anna Kowalska,B-2005,Assembly,true,operator
+HR-0029,Roberto Gallo,B-2999,Assembly,true,team_leader
+HR-0031,Valentina Costa,B-3001,Machining,true,operator
+HR-0032,Nikolai Petrov,B-3002,Machining,true,operator
+HR-0033,Martina Fontana,B-3003,Machining,true,operator
+HR-0034,Giorgio Rinaldi,B-3004,Machining,true,operator
+HR-0035,Fatima Benali,B-3005,Machining,true,operator
+HR-0039,Alessandro Caruso,B-3999,Machining,true,team_leader
+HR-0041,Laura Villa,B-4001,Quality,true,inspector
+HR-0042,Simone Barbieri,B-4002,Warehouse,true,planner
+HR-0043,Irene De Luca,B-4003,Assembly,true,operator
+HR-0044,Matteo Serra,B-4004,Machining,true,operator
+HR-0045,Carla Testa,,Assembly,false,operator
+HR-0051,Sara Gallo,B-5001,Offices,true,office
+HR-0052,Daniel Mensah,B-5002,Offices,true,office
+HR-0053,Elena Fontana,B-5003,Offices,true,office
+HR-0054,Paolo Greco,B-5004,Offices,true,reception
+HR-0061,Chiara Marino,B-6001,Offices,true,office
+HR-0062,Tomás Herrera,B-6002,Offices,true,office
+HR-0063,Valentina Conti,B-6003,Offices,true,office

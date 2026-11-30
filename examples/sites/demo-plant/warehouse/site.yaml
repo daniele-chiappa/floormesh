@@ -1,0 +1,13 @@
+# The demo's warehouse, floor W1 (iteration 12, ADR-0040): ten double-sided rows of pallet
+# racks, 2,400 storage locations with codes such as 05A-07-B1, the docks' bays drawn by
+# hand, and the AGVs' charging zone. Its stock is simulated by the sim-wh connector
+# (../connectors.yaml), whose AGVs head for the locations of their tasks; its view is
+# ../views/warehouse.yaml. The sketch is written by ../tools/generate_warehouse.py.
+site: demo-warehouse
+title: Demo warehouse
+floors:
+  - id: W1
+    name: Warehouse
+    elevation: 0.0
+    sources:
+      - file: maps/w1-sketch.geojson

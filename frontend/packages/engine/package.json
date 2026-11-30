@@ -1,0 +1,19 @@
+{
+  "name": "@floormesh/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FloorMesh's web 2D/3D scene engine: a core, and FloorMesh's part as its first plugin (ADR-0058).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./editor": "./src/floormesh/editor/index.ts",
+    "./racks": "./src/floormesh/racks.ts",
+    "./events": "./src/core/events.ts",
+    "./fixtures": "./src/floormesh/__tests__/fixtures.ts"
+  },
+  "dependencies": {
+    "@floormesh/contracts": "*",
+    "three": "^0.186.1"
+  }
+}

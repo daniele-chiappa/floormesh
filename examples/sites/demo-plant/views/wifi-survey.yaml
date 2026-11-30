@@ -1,0 +1,15 @@
+# WiFi coverage as a survey robot measures it (ADR-0023). Open Heatmap → WiFi
+# signal or Dead zones: the robot drives the whole hall every 5 minutes, and the
+# racks take 10 dB from the signal through each row, so the middle aisles are
+# dead zones. Move an access point by hand (as `operator`, in the network view)
+# and the heatmap of the next stretch changes.
+id: wifi-survey
+title: WiFi survey
+visibility: workspace
+maps: [demo-plant]
+floors: [A1]
+filters:
+  kinds: [survey_robot, access_point]
+privacy:
+  persons: hidden
+replay: true

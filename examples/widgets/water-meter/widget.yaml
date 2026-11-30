@@ -1,0 +1,41 @@
+# A water meter (ADR-0048): its counter, in m3, kept by the hour for years, and
+# what it measures (a machine, a place) and the meter it is a branch of, drawn as links.
+id: water-meter
+version: 0.1.0
+name: Water meter
+match: { kind: meter, where: "attributes.carrier == 'water'" }
+attributes_schema:
+  carrier: string
+  energy: number
+  power: number
+  measures: string
+  parent_meter: string
+parts: [body, display]
+base:
+  view2d: { icon: icon.svg, size: [0.4, 0.4], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: box, params: { size: [0.3, 0.15, 0.45] } } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+# Read every few seconds: silent for 2 minutes, it is offline (ADR-0037).
+presence: { offline_after: 2m, expected: always }
+states:
+  - id: missing
+    priority: 110
+    when: "status == 'offline' and presence.expected"
+    severity: critical
+    parts: { display: { color: "#e24b4a" }, body: { color: "#9aa4ae" } }
+    view2d: { opacity: 0.5 }
+# The reading, kept by the hour (ADR-0048), and what the meter is.
+totals:
+  - { id: energy, of: attributes.energy, unit: m3 }
+meter: { carrier: water, total: energy, rate: power }
+aas: { export: true } # served by views as an Asset Administration Shell (ADR-0049)
+# Worked out by the server over time (ADR-0026). A rate is per hour: `power` is the
+# mean flow over the last quarter of an hour, in m3 an hour.
+metrics:
+  - { id: power, kind: rate, of: attributes.energy, window: 15m }
+  - { id: power_1m, kind: rate, of: attributes.energy, window: 1m }
+  - { id: hour, kind: sum, of: attributes.energy, window: 1h }
+  - { id: shift, kind: sum, of: attributes.energy, window: shift }
+relations:
+  - { id: measures, to: attributes.measures, max: 1 }
+  - { id: parent_meter, to: attributes.parent_meter, max: 1 }

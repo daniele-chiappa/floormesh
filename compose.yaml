@@ -1,0 +1,6 @@
+# Convenience entry point: `docker compose up` from the repository root.
+# The development environment is defined in deploy/docker-compose.yml.
+name: floormesh
+
+include:
+  - deploy/docker-compose.yml

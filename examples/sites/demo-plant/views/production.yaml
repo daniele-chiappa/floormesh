@@ -1,0 +1,10 @@
+# The production hall (floor P1, iteration 9): workbenches, time clocks, sirens and the
+# simulated crews walking the walkways. People are shown under pseudonyms.
+id: production
+title: Production – P1
+maps: [demo-production]
+floors: [P1]
+mode: 2d
+privacy:
+  persons: anonymized
+visibility: workspace

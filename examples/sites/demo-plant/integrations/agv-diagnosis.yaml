@@ -1,0 +1,13 @@
+# The fleet manager's diagnosis of a vehicle (ADR-0036): what the AGVs' widget's probe
+# `diagnose` asks when one stops in error. In development the token service plays the fleet
+# manager (scripts/dev-jwt.sh); without it, the probe's calls fail quietly (the integration's
+# log says so). Created at the first start if missing; then it lives in the database.
+id: agv-diagnosis
+title: The fleet manager's diagnosis of a vehicle
+url: http://token-service:8000/fleet-api/agvs/{entity.id}/diagnosis
+allowed_hosts: ["token-service:8000"]
+timeout: 3
+results:
+  cause: $.cause
+  advice: $.advice
+  severity: $.severity

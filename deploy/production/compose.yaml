@@ -1,0 +1,134 @@
+# FloorMesh in production: the server (with its web client), PostgreSQL and an
+# S3-compatible storage, plus an optional reverse proxy with automatic HTTPS
+# (profile `proxy`) and an optional MQTT broker (profile `mqtt`). See docs/deploy.md.
+#
+#   ./init-secrets.sh                       # once: random passwords and keys in ./secrets
+#   cp .env.example .env                    # then set FLOORMESH_PUBLIC_URL (and the domain)
+#   docker compose --profile proxy up -d --wait
+#
+# Secrets are files in ./secrets, handed to the containers as Docker secrets and read
+# through the `_FILE` variables: they never sit in the environment nor in this file.
+
+name: floormesh
+
+services:
+  floormesh:
+    image: ${FLOORMESH_IMAGE:-floormesh:latest}
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      FLOORMESH_DATABASE_URL: postgresql+asyncpg://floormesh@postgres:5432/floormesh
+      FLOORMESH_DATABASE_PASSWORD_FILE: /run/secrets/postgres_password
+      FLOORMESH_ASSETS_BACKEND: s3
+      FLOORMESH_S3_ENDPOINT: http://storage:9000
+      FLOORMESH_S3_BUCKET: floormesh
+      FLOORMESH_S3_ACCESS_KEY_FILE: /run/secrets/s3_access_key
+      FLOORMESH_S3_SECRET_KEY_FILE: /run/secrets/s3_secret_key
+      FLOORMESH_SECRET_KEY_FILE: /run/secrets/secret_key
+      FLOORMESH_BOOTSTRAP_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      FLOORMESH_OIDC_PROVIDERS_FILE: /run/secrets/oidc_providers
+      FLOORMESH_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+      # Only the reverse proxy reaches the server (its port is bound to localhost, or
+      # not published at all), so the forwarded client address it sends is believed.
+      FLOORMESH_TRUSTED_PROXIES: ${FLOORMESH_TRUSTED_PROXIES:-*}
+    secrets:
+      - postgres_password
+      - s3_access_key
+      - s3_secret_key
+      - secret_key
+      - admin_password
+      - oidc_providers
+      - metrics_token
+    volumes:
+      - ./config:/etc/floormesh:ro # connectors.yaml, shifts.yaml, alarms.yaml, sites
+    ports:
+      - ${FLOORMESH_BIND:-127.0.0.1}:${FLOORMESH_PORT:-8000}:8000
+    depends_on:
+      postgres: { condition: service_healthy }
+      storage: { condition: service_healthy }
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: floormesh
+      POSTGRES_DB: floormesh
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U floormesh -d floormesh]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # S3-compatible object storage (docs/adr/0006). Point FloorMesh at another S3 service
+  # instead by overriding the FLOORMESH_S3_* variables in .env.
+  storage:
+    image: rustfs/rustfs:1.0.0
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY_FILE: /run/secrets/s3_access_key
+      RUSTFS_SECRET_KEY_FILE: /run/secrets/s3_secret_key
+      RUSTFS_CONSOLE_ENABLE: "false"
+    secrets: [s3_access_key, s3_secret_key]
+    volumes:
+      - storage-data:/data
+    healthcheck:
+      test: [CMD, curl, -fsS, -o, /dev/null, http://localhost:9000/health]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # HTTPS with certificates from Let's Encrypt for FLOORMESH_DOMAIN (profile `proxy`).
+  # Behind a proxy of your own (nginx, Traefik, Nginx Proxy Manager), leave it out.
+  proxy:
+    image: caddy:2-alpine
+    profiles: [proxy]
+    restart: unless-stopped
+    environment:
+      # Compose reads it even when the profile is off: Caddy itself refuses an empty one.
+      FLOORMESH_DOMAIN: ${FLOORMESH_DOMAIN:-}
+      FLOORMESH_TLS: ${FLOORMESH_TLS:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    ports:
+      - ${FLOORMESH_HTTP_PORT:-80}:80
+      - ${FLOORMESH_HTTPS_PORT:-443}:443
+    depends_on:
+      floormesh: { condition: service_healthy }
+
+  # An MQTT broker with passwords (profile `mqtt`), for sites without one of their own.
+  # Its accounts: docker compose run --rm mqtt mosquitto_passwd -c /mosquitto/config/passwords <user>
+  mqtt:
+    image: eclipse-mosquitto:2.1-alpine
+    profiles: [mqtt]
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./config/mosquitto:/mosquitto/config/accounts
+      - mqtt-data:/mosquitto/data
+    ports:
+      - ${FLOORMESH_MQTT_BIND:-127.0.0.1}:${FLOORMESH_MQTT_PORT:-1883}:1883
+
+secrets:
+  postgres_password: { file: ./secrets/postgres_password }
+  s3_access_key: { file: ./secrets/s3_access_key }
+  s3_secret_key: { file: ./secrets/s3_secret_key }
+  secret_key: { file: ./secrets/secret_key }
+  admin_password: { file: ./secrets/admin_password }
+  oidc_providers: { file: ./secrets/oidc_providers }
+  metrics_token: { file: ./secrets/metrics_token }
+
+volumes:
+  postgres-data:
+  storage-data:
+  caddy-data:
+  caddy-config:
+  mqtt-data:

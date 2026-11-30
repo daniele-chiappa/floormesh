@@ -1,0 +1,12 @@
+# The network: cabinets, access points and the AGVs using them. Operators (team
+# with `entities:move`) move access points by hand; the simulated AGVs then
+# associate with the nearest ones (their popups show `ap` and `ap_rssi`).
+id: network
+title: Network - WiFi and cabinets
+visibility: workspace
+maps: [demo-plant]
+floors: [A1]
+filters:
+  kinds: [agv, access_point, cabinet, switch, cart]
+privacy:
+  persons: hidden

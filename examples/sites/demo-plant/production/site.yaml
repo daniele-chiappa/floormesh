@@ -1,0 +1,14 @@
+# The demo's production hall, floor P1 (iteration 9): two departments with their work
+# centres and workbenches, time clocks at their doors, walkways, a toilet (a privacy
+# zone), the coffee machine, a break area and a muster point in the yard. Its
+# simulated crews are in ../connectors.yaml (sim-asm, sim-mac); its views are
+# ../views/production.yaml and ../views/control-room.yaml. The sketch is written by
+# ../tools/generate_production.py.
+site: demo-production
+title: Demo production
+floors:
+  - id: P1
+    name: Production hall
+    elevation: 0.0
+    sources:
+      - file: maps/p1-sketch.geojson

@@ -1,0 +1,51 @@
+# A door in a wall.
+# Its entity is made by the map (source `map`, ADR-0022); its status comes from the
+# devices linked to it, and the map draws its leaves as open as `openness`: the
+# part `leaf` colours them.
+id: door
+version: 0.1.0
+name: Door
+match: { kind: door }
+attributes_schema:
+  { openness: number, percent: number, moving: string, commanded: string, contact: string, position: number, width: number, head: number }
+parts: [body, leaf]
+base:
+  view2d: { icon: icon.svg, size: [0.35, 0.35], rotate: false, trail: 0s, opacity: 0.9 }
+  # In 3D, a status lamp at the top of the opening (the map draws the opening itself).
+  view3d:
+    fallback:
+      generator: sensor
+      params: { size: [0.14, 0.14, 0.08], height: 2.1 }
+      params_from: { height: attributes.head }
+      parts: { led: body }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: open
+    priority: 10
+    when: "status == 'open' or status == 'partial'"
+    parts: { body: { color: "#2f9e6e" } }
+  - id: moving
+    priority: 20
+    when: "status == 'opening' or status == 'closing'"
+    parts: { body: { color: "#378add", effect: pulse }, leaf: { color: "#378add" } }
+  - id: offline
+    priority: 40
+    when: "status == 'offline'"
+    view2d: { opacity: 0.4 }
+    parts: { body: { color: "#8a8f98" } }
+  - id: fault
+    priority: 60
+    severity: warning
+    when: "status == 'fault'"
+    parts: { body: { color: "#ef9f27", effect: blink }, leaf: { color: "#ef9f27" } }
+  - id: forced
+    priority: 100
+    severity: critical
+    when: "status == 'forced'"
+    parts: { body: { color: "#e24b4a", effect: blink }, leaf: { color: "#e24b4a" } }
+events:
+  - id: forced
+    on: door.forced
+    duration: until_cleared
+    until: door.closed
+    auto_open: popup

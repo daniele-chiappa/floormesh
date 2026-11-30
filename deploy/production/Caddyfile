@@ -1,0 +1,10 @@
+# HTTPS in front of FloorMesh (profile `proxy` of compose.yaml). Caddy gets and renews
+# the certificate for FLOORMESH_DOMAIN, forwards WebSockets, and sends X-Forwarded-For
+# and X-Forwarded-Proto, which FloorMesh believes (FLOORMESH_TRUSTED_PROXIES).
+# FLOORMESH_TLS is a whole directive, or nothing: `tls internal` makes a certificate of
+# Caddy's own (tests, no public DNS), `tls it@example.com` names the ACME account.
+{$FLOORMESH_DOMAIN} {
+	{$FLOORMESH_TLS}
+	encode zstd gzip
+	reverse_proxy floormesh:8000
+}

@@ -1,0 +1,10 @@
+# The halls traced from a CAD plan (floor C1, iteration 15): the plan under its sketch,
+# turned north up by those who ask for it (ADR-0059).
+id: cad-halls
+title: CAD halls – C1
+maps: [demo-cad]
+floors: [C1]
+mode: 2d
+privacy:
+  persons: hidden
+visibility: workspace

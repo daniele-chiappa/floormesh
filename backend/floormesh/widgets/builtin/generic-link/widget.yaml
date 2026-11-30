@@ -1,0 +1,23 @@
+# Draws links that no other link widget matches: a thin grey line, dashed while
+# the cable is only planned, red when it is faulty.
+id: generic-link
+type: link
+version: 0.1.0
+name: Generic link
+base:
+  line: { color: "#5d6773", width: 1.5, unit: px }
+states:
+  - id: too-long
+    priority: 50
+    severity: warning
+    # A copper permanent link is at most 90 m (ISO/IEC 11801, TIA-568).
+    when: "length > 90 and kind in ['ethernet', 'copper']"
+    line: { color: "#ef9f27" }
+  - id: planned
+    when: "status == 'planned'"
+    line: { dash: [6, 4], opacity: 0.7 }
+  - id: faulty
+    priority: 100
+    severity: critical
+    when: "status == 'faulty'"
+    line: { color: "#e24b4a", effect: blink }

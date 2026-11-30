@@ -1,0 +1,101 @@
+# The demo plant's machining centres and presses as Asset Administration Shells (ADR-0049,
+# docs/aas.md), served over the AAS API v3 by `floormesh emulate aas` (the development
+# stack's `aas-emulator`) and read by the `twins` connector. Each workbench of Machining is
+# drawn on the map with `asset_id` set to its machine's `asset` below, so its window has an
+# Asset tab; each press read over OPC UA gets its `asset_id` from its Machinery nameplate.
+# The maker and its products are made up.
+#
+# `floormesh emulate aas emulators/aas.yaml --pack DIR` writes them as AASX packages, to
+# import one on the Assets page instead.
+port: 8081
+prefix: /api/v3.0
+id_prefix: urn:floormesh:demo
+shells:
+  - &mc500
+    entity: wb-m1
+    asset: urn:floormesh:demo:asset:mc500-0117
+    manufacturer: Demo Machine Works
+    designation: MC-500 machining centre
+    family: MC
+    product_type: MC-500
+    order_code: MC500-5AX-STD
+    serial: MC5-0117
+    year: 2021
+    country: IT
+    technical:
+      - { name: RatedPower, value: 22.5, unit: kW }
+      - { name: MaxSpindleSpeed, value: 12000, unit: 1/min }
+      - { name: Axes, value: 5 }
+      - { name: CompressedAirPressure, value: 6, unit: bar }
+      - { name: Weight, value: 7800, unit: kg }
+    documents:
+      - title: Operating manual
+        file: operating-manual.pdf
+        lines: ["Start-up, operation and shut-down.", "Read before use."]
+      - title: Maintenance schedule
+        file: maintenance-schedule.pdf
+        class_name: Maintenance
+        class_id: 03-03
+        lines: ["Daily: chip removal, coolant level.", "Every 500 h: spindle lubrication."]
+  - { <<: *mc500, entity: wb-m2, asset: "urn:floormesh:demo:asset:mc500-0118", serial: MC5-0118 }
+  - { <<: *mc500, entity: wb-m3, asset: "urn:floormesh:demo:asset:mc500-0121", serial: MC5-0121, year: 2022 }
+  - &mc300
+    entity: wb-m4
+    asset: urn:floormesh:demo:asset:mc300-0042
+    manufacturer: Demo Machine Works
+    designation: MC-300 machining centre
+    family: MC
+    product_type: MC-300
+    order_code: MC300-3AX-STD
+    serial: MC3-0042
+    year: 2018
+    country: IT
+    technical:
+      - { name: RatedPower, value: 15, unit: kW }
+      - { name: MaxSpindleSpeed, value: 10000, unit: 1/min }
+      - { name: Axes, value: 3 }
+      - { name: CompressedAirPressure, value: 6, unit: bar }
+      - { name: Weight, value: 5200, unit: kg }
+    documents:
+      - title: Operating manual
+        file: operating-manual.pdf
+        lines: ["Start-up, operation and shut-down.", "Read before use."]
+  - { <<: *mc300, entity: wb-m5, asset: "urn:floormesh:demo:asset:mc300-0045", serial: MC3-0045 }
+  # The presses served over OPC UA by the OPC UA emulator (emulators/opcua.yaml, ADR-0054):
+  # their entities' `asset_id` is the ProductInstanceUri of their Machinery nameplate.
+  - &pr250
+    entity: PR-1
+    asset: urn:floormesh:demo:asset:pr250-0201
+    manufacturer: Demo Machine Works
+    designation: PR-250 hydraulic press
+    family: PR
+    product_type: PR-250
+    order_code: PR250-STD
+    serial: PR2-0201
+    year: 2023
+    country: IT
+    technical:
+      - { name: RatedPower, value: 18.5, unit: kW }
+      - { name: PressForce, value: 2500, unit: kN }
+      - { name: Stroke, value: 600, unit: mm }
+      - { name: Weight, value: 14500, unit: kg }
+    documents:
+      - title: Operating manual
+        file: operating-manual.pdf
+        lines: ["Start-up, operation and shut-down.", "Two-hand control: never bypass it."]
+  - { <<: *pr250, entity: PR-2, asset: "urn:floormesh:demo:asset:pr250-0202", serial: PR2-0202 }
+  - entity: PR-3
+    asset: urn:floormesh:demo:asset:pr400-0057
+    manufacturer: Demo Machine Works
+    designation: PR-400 hydraulic press
+    family: PR
+    product_type: PR-400
+    order_code: PR400-STD
+    serial: PR4-0057
+    year: 2019
+    country: IT
+    technical:
+      - { name: RatedPower, value: 30, unit: kW }
+      - { name: PressForce, value: 4000, unit: kN }
+      - { name: Stroke, value: 800, unit: mm }
+      - { name: Weight, value: 23800, unit: kg }

@@ -1,0 +1,102 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       -14
+      ],
+      [
+       40,
+       -14
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       -14
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "os-street",
+    "use": "yard"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14,
+       -10
+      ],
+      [
+       20,
+       -10
+      ],
+      [
+       20,
+       -5
+      ],
+      [
+       14,
+       -5
+      ],
+      [
+       14,
+       -10
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "os-dock",
+    "use": "dock",
+    "name": "Dock"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      24,
+      -11.8
+     ],
+     [
+      24,
+      0.2
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "ramps",
+    "generator": "ramp",
+    "id": "ramp",
+    "name": "Entrance ramp",
+    "width": 1.5,
+    "to": "O0"
+   }
+  }
+ ]
+}

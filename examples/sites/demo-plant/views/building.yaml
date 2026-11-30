@@ -1,0 +1,14 @@
+# The building: its doors, gates and windows as live entities (ADR-0022), with the
+# devices that open them, and the AGVs going through. The loading bay (bay-1) and
+# the yard gate (gate-west) are motorised: the simulator opens and closes them, and
+# now and then one gets stuck (fault) or is opened by hand (forced).
+id: building
+title: Building – doors and gates
+maps: [demo-plant]
+floors: [A1]
+mode: 3d
+filters:
+  kinds: [door, gate, sectional_door, window, contact, actuator, receiver, agv]
+privacy:
+  persons: hidden
+visibility: workspace

@@ -1,0 +1,393 @@
+# Development environment. From the repository root simply run:
+#
+#   docker compose up                       # everything, backend and frontend with hot reload
+#   docker compose up -d --wait             # the same in the background, returning once it answers
+#   docker compose run --rm tools scripts/check.sh
+#   docker compose run --rm tools scripts/acceptance.sh   # criteria 0-8 against the running stack
+#
+# The root compose.yaml includes this file. Credentials below are development
+# defaults: override them in deploy/.env, and never reuse them in production.
+# Infrastructure ports are bound to 127.0.0.1 unless FLOORMESH_INFRA_BIND says otherwise.
+
+name: floormesh
+
+x-dev-env: &dev-env
+  FLOORMESH_DATABASE_URL: postgresql+asyncpg://floormesh:${FLOORMESH_DB_PASSWORD:-floormesh}@postgres:5432/floormesh
+  FLOORMESH_ASSETS_BACKEND: s3
+  FLOORMESH_S3_ENDPOINT: http://rustfs:9000
+  FLOORMESH_S3_BUCKET: floormesh
+  FLOORMESH_S3_ACCESS_KEY: ${FLOORMESH_S3_ACCESS_KEY:-floormesh}
+  FLOORMESH_S3_SECRET_KEY: ${FLOORMESH_S3_SECRET_KEY:-floormesh-dev-only}
+
+# Shared by the backend and the agent service (ADR-0071), which opens conversations for it.
+x-agent-secret: &agent-secret ${FLOORMESH_AGENT_SECRET:-floormesh-agent-dev-only}
+
+x-workspace: &workspace
+  build:
+    context: dev
+    args:
+      UID: ${FLOORMESH_UID:-1000}
+      GID: ${FLOORMESH_GID:-1000}
+  image: floormesh-dev:latest
+  # At most this many CPUs for each container running the code (0: no limit): on a
+  # machine shared with others, such as a CI runner, tests and builds leave them some.
+  cpus: ${FLOORMESH_DEV_CPUS:-0}
+  volumes:
+    - ..:/workspace
+    - venv:/opt/venv
+    - agent-venv:/opt/agent-venv # the agent service's own (agent/, ADR-0071)
+    - node-modules:/workspace/frontend/node_modules
+    - uv-cache:/home/dev/.cache/uv
+    - npm-cache:/home/dev/.npm
+    - pre-commit-cache:/home/dev/.cache/pre-commit
+
+# Whether the long-running services come back by themselves when Docker or the machine
+# restarts (`unless-stopped`), with the settings they had, or stay down (`no`). The
+# emulators always do.
+x-restart: &restart ${FLOORMESH_DEV_RESTART:-no}
+
+# The time zone of the services writing local times in their logs. The backend and the
+# emulators write UTC with a `Z` anyway, and PostgreSQL keeps the zone it was initialised
+# in. The tools stay on UTC, as in CI: the acceptance suite reads the time both in its
+# runner and in the browser, whose zone is UTC.
+x-timezone: &timezone ${FLOORMESH_DEV_TZ:-UTC}
+
+services:
+  backend:
+    <<: *workspace
+    restart: *restart
+    working_dir: /workspace/backend
+    environment:
+      <<: *dev-env
+      FLOORMESH_SYNC: backend
+      FLOORMESH_COOKIE_SECURE: "false" # plain HTTP in development
+      FLOORMESH_DEMO_SEED: "true" # demo users editor/viewer next to the first admin
+      FLOORMESH_DEMO_SITE_DIR: /workspace/examples/sites/demo-plant # published demo map + views
+      FLOORMESH_WIDGETS_DIR: /workspace/examples/widgets
+      FLOORMESH_DOCS_DIR: /workspace/docs # the guides: the help pages, and agents through /mcp
+      # The editor's agent: its service runs in the `agent` profile; without it, a message
+      # to the agent is answered that it is unavailable.
+      FLOORMESH_AGENT_URL: ${FLOORMESH_AGENT_URL-http://agent:8100}
+      FLOORMESH_AGENT_SECRET: *agent-secret
+      FLOORMESH_AUTH_LOGIN_FIELD: ${FLOORMESH_AUTH_LOGIN_FIELD:-username}
+      FLOORMESH_OIDC_PROVIDERS: ${FLOORMESH_OIDC_PROVIDERS:-[]} # identity providers (docs/deploy.md)
+      FLOORMESH_JWT_ISSUERS: ${FLOORMESH_JWT_ISSUERS:-[]} # issuers of access tokens (docs/deploy.md)
+      FLOORMESH_ALLOWED_ORIGINS: ${FLOORMESH_ALLOWED_ORIGINS:-} # pages that embed FloorMesh (docs/embedding.md)
+      FLOORMESH_AUTH_LOCAL_SIGN_IN: ${FLOORMESH_AUTH_LOCAL_SIGN_IN:-everyone}
+      FLOORMESH_METRICS_PUBLIC: "true" # /metrics without a token, in development only
+      FLOORMESH_WS_SUBSCRIBE_RATE: ${FLOORMESH_WS_SUBSCRIBE_RATE:-30} # the bench raises it
+      FLOORMESH_WS_COMPRESSION: ${FLOORMESH_WS_COMPRESSION:-true} # the bench turns it off
+      FLOORMESH_MAX_UPLOAD_MB: ${FLOORMESH_MAX_UPLOAD_MB:-100} # raised for a larger CAD plan
+      FLOORMESH_CONNECTORS_FILE: ${FLOORMESH_CONNECTORS_FILE:-/workspace/examples/sites/demo-plant/connectors.yaml}
+      FLOORMESH_SHIFTS_FILE: ${FLOORMESH_SHIFTS_FILE:-/workspace/examples/sites/demo-plant/shifts.yaml}
+      FLOORMESH_ENERGY_FILE: ${FLOORMESH_ENERGY_FILE:-/workspace/examples/sites/demo-plant/energy.yaml}
+      FLOORMESH_ALARMS_FILE: ${FLOORMESH_ALARMS_FILE:-/workspace/examples/sites/demo-plant/alarms.yaml}
+      FLOORMESH_SECRET_KEY: ${FLOORMESH_SECRET_KEY:-floormesh-dev-only-secret} # stable pseudonyms
+      FLOORMESH_HISTORY_BACKFILL: 1h # a fresh stack starts with an hour of simulated past
+      FLOORMESH_HISTORY_TOTALS_BACKFILL: 396d # and 13 months of meters and pieces (ADR-0048)
+      # The demo's simulators write some 300 MB of positions a day: a development stack keeps
+      # a week of them and two of states and events (docs/history.md: 30 and 90 days).
+      FLOORMESH_HISTORY_POSITIONS_RETENTION: ${FLOORMESH_HISTORY_POSITIONS_RETENTION:-7d}
+      FLOORMESH_HISTORY_STATES_RETENTION: ${FLOORMESH_HISTORY_STATES_RETENTION:-14d}
+      FLOORMESH_HISTORY_EVENTS_RETENTION: ${FLOORMESH_HISTORY_EVENTS_RETENTION:-14d}
+      MQTT_HOST: mosquitto # read by examples/sites/demo-plant/connectors.yaml
+      MODBUS_HOST: modbus-emulator # likewise
+      AAS_HOST: aas-emulator # likewise
+      OPCUA_HOST: opcua-emulator # likewise
+      OPCUA_EMULATOR_PASSWORD: floormesh-dev-only # its user's (emulators/opcua.yaml)
+      OPCUA_TRUSTED_FILE: /workspace/examples/sites/demo-plant/emulators/.opcua-pki/server.der # its certificate
+    command:
+      - sh
+      - -c
+      - >-
+        uv run floormesh db upgrade &&
+        exec uv run uvicorn floormesh.api.app:create_app --factory --reload
+        --host=0.0.0.0 --port=8000 --ws-per-message-deflate=$${FLOORMESH_WS_COMPRESSION}
+    ports:
+      - ${FLOORMESH_BACKEND_PORT:-8000}:8000
+    healthcheck: # the first start installs the dependencies: give it time
+      test: [CMD, python3, -c, "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+    depends_on:
+      postgres: { condition: service_healthy }
+      rustfs: { condition: service_healthy }
+      mosquitto: { condition: service_healthy }
+      modbus-emulator: { condition: service_started }
+      aas-emulator: { condition: service_started }
+      opcua-emulator: { condition: service_started }
+      vda5050-emulator: { condition: service_started }
+
+  # Meters over Modbus TCP, emulated (ADR-0048, docs/energy.md): the demo's utilities, read
+  # by the `utilities` connector of examples/sites/demo-plant/connectors.yaml. Started with
+  # the backend; a few registers changed every second, nothing to weigh on the machine.
+  modbus-emulator:
+    <<: *workspace
+    working_dir: /workspace/backend
+    init: true
+    restart: unless-stopped # until the backend's first start has installed the venv
+    command: [uv, run, floormesh, emulate, modbus, /workspace/examples/sites/demo-plant/emulators/modbus.yaml]
+    healthcheck:
+      test: [CMD, python3, -c, "import socket; socket.create_connection(('localhost', 5020), 3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+
+  # An AAS repository, emulated (ADR-0049, docs/aas.md): the shells of the demo's machining
+  # centres, read by the `twins` connector of examples/sites/demo-plant/connectors.yaml.
+  # Started with the backend; it answers when asked, nothing more.
+  aas-emulator:
+    <<: *workspace
+    working_dir: /workspace/backend
+    init: true
+    restart: unless-stopped # until the backend's first start has installed the venv
+    command: [uv, run, floormesh, emulate, aas, /workspace/examples/sites/demo-plant/emulators/aas.yaml]
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request as u; u.urlopen('http://localhost:8081/api/v3.0/description', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+
+  # OPC UA machines, emulated (ADR-0054, docs/opcua.md): the demo's presses, served as a
+  # server following OPC 40001-1 Machinery does, at opc.tcp://opcua-emulator:4840/floormesh/.
+  # Started with the backend; its certificate is kept in the demo's emulators/.opcua-pki.
+  opcua-emulator:
+    <<: *workspace
+    working_dir: /workspace/backend
+    init: true
+    restart: unless-stopped # until the backend's first start has installed the venv
+    hostname: opcua-emulator # the name in its certificate
+    command: [uv, run, floormesh, emulate, opcua, /workspace/examples/sites/demo-plant/emulators/opcua.yaml]
+    healthcheck:
+      test: [CMD, python3, -c, "import socket; socket.create_connection(('localhost', 4840), 3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+
+  # AMRs speaking VDA 5050, emulated (iteration 21, docs/connectors.md): the offices' two, in
+  # 3.0 and 2.0, read by the `fleet` connector of examples/sites/demo-plant/connectors.yaml.
+  # Started with the backend; they book the elevator's car through it, as the demo user
+  # `operator`, so they wait on their first landing until it answers.
+  vda5050-emulator:
+    <<: *workspace
+    working_dir: /workspace/backend
+    init: true
+    restart: unless-stopped # until the backend's first start has installed the venv
+    environment:
+      TZ: *timezone
+      MQTT_HOST: mosquitto
+      FLOORMESH_URL: http://backend:8000
+    command: [uv, run, floormesh, emulate, vda5050, /workspace/examples/sites/demo-plant/emulators/vda5050.yaml]
+
+  frontend:
+    <<: *workspace
+    restart: *restart
+    working_dir: /workspace/frontend
+    environment:
+      TZ: *timezone # Vite's messages
+      FLOORMESH_SYNC: frontend
+      FLOORMESH_BACKEND_URL: http://backend:8000
+      FLOORMESH_ALLOWED_ORIGINS: ${FLOORMESH_ALLOWED_ORIGINS:-} # their pages load the components from Vite
+    command: [npm, run, dev, --, --host=0.0.0.0, --port=5173, --strictPort]
+    ports:
+      - ${FLOORMESH_FRONTEND_PORT:-5173}:5173
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:5173/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+    depends_on:
+      - backend
+
+  # The agent of the map editor (ADR-0071): Claude Code through the Claude Agent SDK,
+  # FloorMesh's MCP server its only tool. `docker compose --profile agent up -d agent`;
+  # rebuild it (`docker compose --profile agent build agent`) when agent/ changes. Its
+  # credentials come from deploy/.env: CLAUDE_CODE_OAUTH_TOKEN, a developer's own Claude
+  # subscription for their own use (`claude setup-token`); docs/agent.md has the others.
+  agent:
+    profiles: [agent]
+    build: { context: ../agent }
+    image: floormesh-agent:dev
+    restart: *restart
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 4g
+    cpus: 2
+    environment:
+      TZ: *timezone
+      FLOORMESH_AGENT_SECRET: *agent-secret
+      FLOORMESH_AGENT_SESSIONS: ${FLOORMESH_AGENT_SESSIONS:-4}
+      FLOORMESH_AGENT_SCRIPT: ${FLOORMESH_AGENT_SCRIPT:-}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+    volumes:
+      - agent-home:/var/lib/floormesh-agent
+      # The acceptance suite's script: FLOORMESH_AGENT_SCRIPT=/etc/floormesh-agent/e2e.yaml
+      # plays it instead of Claude (docs/agent.md, "Without a model").
+      - ../frontend/e2e/fixtures/agent.yaml:/etc/floormesh-agent/e2e.yaml:ro
+
+  # One-off tooling: tests, linters, pre-commit, dependency changes. Tests that
+  # need PostgreSQL or S3 use throwaway databases and buckets on these services.
+  tools:
+    <<: *workspace
+    profiles: [tools]
+    working_dir: /workspace
+    environment:
+      <<: *dev-env
+      FLOORMESH_TEST_DATABASE_URL: postgresql+asyncpg://floormesh:${FLOORMESH_DB_PASSWORD:-floormesh}@postgres:5432/postgres
+      FLOORMESH_TEST_S3_ENDPOINT: http://rustfs:9000
+      FLOORMESH_TEST_S3_ACCESS_KEY: ${FLOORMESH_S3_ACCESS_KEY:-floormesh}
+      FLOORMESH_TEST_S3_SECRET_KEY: ${FLOORMESH_S3_SECRET_KEY:-floormesh-dev-only}
+      FLOORMESH_TEST_MQTT_HOST: mosquitto
+      # Acceptance suite (scripts/acceptance.sh): where the browser finds the web client,
+      # an optional shared Playwright server, and the broker as the tests reach it.
+      FLOORMESH_E2E_BASE_URL: ${FLOORMESH_E2E_BASE_URL:-http://frontend:5173}
+      PW_TEST_CONNECT_WS_ENDPOINT: ${PW_TEST_CONNECT_WS_ENDPOINT:-}
+      FLOORMESH_E2E_MQTT_URL: mqtt://mosquitto:1883
+      FLOORMESH_REQUIRE_TEST_SERVICES: "1"
+    depends_on:
+      postgres: { condition: service_healthy }
+      rustfs: { condition: service_healthy }
+      mosquitto: { condition: service_healthy }
+
+  postgres:
+    image: postgres:18-alpine
+    restart: *restart
+    environment:
+      POSTGRES_USER: floormesh
+      POSTGRES_PASSWORD: ${FLOORMESH_DB_PASSWORD:-floormesh}
+      POSTGRES_DB: floormesh
+      # The performance tests' database: on their cores in perf-slot's quiet room (scripts/perf-slot.sh).
+      PERF_SLOT_WITH: floormesh
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    ports:
+      - ${FLOORMESH_INFRA_BIND:-127.0.0.1}:${FLOORMESH_POSTGRES_PORT:-5432}:5432
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U floormesh -d floormesh]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # S3-compatible object storage (RustFS replaces MinIO, see docs/adr/0006).
+  rustfs:
+    image: rustfs/rustfs:1.0.0
+    restart: *restart
+    environment:
+      RUSTFS_ACCESS_KEY: ${FLOORMESH_S3_ACCESS_KEY:-floormesh}
+      RUSTFS_SECRET_KEY: ${FLOORMESH_S3_SECRET_KEY:-floormesh-dev-only}
+      RUSTFS_CONSOLE_ENABLE: "true"
+    volumes:
+      - rustfs-data:/data
+    ports:
+      - ${FLOORMESH_INFRA_BIND:-127.0.0.1}:${FLOORMESH_S3_PORT:-9000}:9000
+      - ${FLOORMESH_INFRA_BIND:-127.0.0.1}:${FLOORMESH_S3_CONSOLE_PORT:-9001}:9001
+    healthcheck:
+      test: [CMD, curl, -fsS, -o, /dev/null, http://localhost:9000/health]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    restart: *restart
+    environment: { TZ: *timezone }
+    ports:
+      - ${FLOORMESH_INFRA_BIND:-127.0.0.1}:${FLOORMESH_REDIS_PORT:-6379}:6379
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mosquitto:
+    image: eclipse-mosquitto:2.1-alpine
+    restart: *restart
+    volumes:
+      - ./dev/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    # The image's log volume: it logs to stdout, and a new container would leave one more
+    # anonymous volume behind.
+    tmpfs: [/mosquitto/log]
+    ports:
+      - ${FLOORMESH_INFRA_BIND:-127.0.0.1}:${FLOORMESH_MQTT_PORT:-1883}:1883
+    healthcheck:
+      test: [CMD, mosquitto_sub, -t, $$SYS/broker/uptime, -C, "1", -W, "3", -i, healthcheck]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # An identity provider to sign in through, in development only (deploy/dev/keycloak/):
+  # `scripts/dev-sso.sh` starts it, and the backend with it.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    profiles: [sso]
+    restart: *restart
+    command: [start-dev, --import-realm]
+    environment:
+      TZ: *timezone
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${FLOORMESH_KEYCLOAK_ADMIN_PASSWORD:-admin}
+      # Browsers reach it here (the issuer); the backend at http://keycloak:8080, where
+      # it lists its token endpoint and keys (the backchannel).
+      KC_HOSTNAME: http://${FLOORMESH_DEV_HOST:-localhost}:${FLOORMESH_KEYCLOAK_PORT:-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./dev/keycloak/floormesh-demo.json:/opt/keycloak/data/import/floormesh-demo.json:ro
+    ports:
+      - ${FLOORMESH_KEYCLOAK_PORT:-8180}:8080
+    healthcheck: # no curl in the image
+      test:
+        - CMD-SHELL
+        - exec 3<>/dev/tcp/localhost/9000 && printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 30s
+
+  # A service issuing signed access tokens like an intranet's identity service, in
+  # development only (deploy/dev/token-service/): `scripts/dev-jwt.sh` starts it, and the
+  # backend trusting it.
+  token-service:
+    <<: *workspace
+    profiles: [jwt]
+    restart: *restart
+    working_dir: /workspace/deploy/dev/token-service
+    command: [/opt/venv/bin/python, token_service.py]
+    environment:
+      FLOORMESH_SYNC: backend # its virtual environment: FastAPI, joserfc
+      TOKEN_SERVICE_ISSUER: http://${FLOORMESH_TOKEN_SERVICE_HOST:-${FLOORMESH_DEV_HOST:-localhost}}:${FLOORMESH_TOKEN_SERVICE_PORT:-8190}
+      TOKEN_SERVICE_PAGES: /workspace/examples/intranet # the intranet that embeds FloorMesh
+      PORT: "8000"
+    ports:
+      - ${FLOORMESH_TOKEN_SERVICE_PORT:-8190}:8000
+    healthcheck: # the first start installs the backend's dependencies: give it time
+      test:
+        - CMD
+        - /opt/venv/bin/python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5m
+
+volumes:
+  venv:
+  agent-venv:
+  agent-home:
+  node-modules:
+  uv-cache:
+  npm-cache:
+  pre-commit-cache:
+  postgres-data:
+  rustfs-data:
+  mosquitto-data:

@@ -1,0 +1,44 @@
+# Demo plant: one 60 m x 30 m hall on floor A1, built from a structural DXF
+# (walls, columns, racks, floor, storage area) and an SVG layout (zones, AGV
+# route markings, cable trays, calibration anchors). The simulator in connectors.yaml
+# drives its AGVs around the route, through the press area (a danger zone).
+site: demo-plant
+title: Demo plant
+floors:
+  - id: A1
+    name: Ground floor
+    elevation: 0.0
+    sources:
+      - file: maps/a1-structure.dxf
+        units: mm
+      - file: maps/a1-layout.svg
+        calibration:
+          anchors_layer: anchors
+
+layer_rules:
+  - match: "(?i)^(walls|muri|a-wall)$"
+    generator: wall
+    params: { height: 4.5, thickness: 0.3 }
+  - match: "(?i)^a-cols$"
+    generator: wall
+    params: { height: 4.5, mode: solid, kind: column, color: "#4a515b" }
+  - match: "(?i)^racks?$"
+    generator: rack
+    params: { levels: 5, level_height: 1.2, depth: 1.1 }
+  - match: "(?i)^zone[:_-](?P<type>\\w+)$" # zone:danger (SVG), ZONE-STORAGE (CAD)
+    generator: zone
+    params: { opacity: 0.3, exit_margin: 0.3 } # leave 0.3 m out: no flicker on the edge
+  - match: "(?i)^floor$"
+    generator: floor
+  - match: "(?i)^(anchors|a-anno)$"
+    generator: ignore
+  - match: "(?i)^markings$"
+    generator: passthrough
+    params: { color: "#f2c230", width: 0.1 }
+  - match: "(?i)^trays?$" # cable trays, 3 m up: the demo's cables run in them
+    generator: tray
+    params: { width: 0.3, base_z: 3.0 }
+  - match: "(?i)^openings$" # doors, gates and windows; each says which (data-generator)
+    generator: door
+  - match: ".*"
+    generator: passthrough

@@ -1,0 +1,8 @@
+# A meter and what it measures (ADR-0048): a dotted line.
+id: meter-measures
+type: link
+version: 0.1.0
+name: Metered by
+match: { kind: measures }
+base:
+  line: { color: "#9aa4ae", width: 1.5, unit: px, dash: [2, 3] }

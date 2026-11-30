@@ -1,0 +1,38 @@
+# Entities placed by hand in the demo (ADR-0017): created at the first start if
+# missing, then they live in the database like any manual entity (move them in
+# the `network` view as `operator`).
+entities:
+  # A 42U cabinet on the floor, and a 12U one hung on the east wall 1.6 m up (ADR-0022).
+  - { id: CAB-A, kind: cabinet, x: 2, y: 15, theta: 0, tags: [locked], attributes: { note: "West cabinet", units: 42 } }
+  - id: CAB-B
+    kind: cabinet
+    x: 58
+    y: 15
+    theta: 3.1416
+    tags: [locked]
+    attributes: { note: "East cabinet", units: 12, mount: wall, base_z: 1.6 }
+  # Switches inside the cabinets (ADR-0021): counted by their cabinet's badge, drawn in 3D
+  # at their slot.
+  - id: SW-A1
+    kind: switch
+    parent: CAB-A
+    status: online
+    attributes:
+      slot: 38
+      ports:
+        { ge-0/0/1: { status: up }, ge-0/0/2: { status: up }, ge-0/0/3: { status: up }, ge-0/0/4: { status: up }, xe-0/0/1: { status: up } }
+  - id: SW-B1
+    kind: switch
+    parent: CAB-B
+    status: online
+    attributes:
+      slot: 8
+      ports: { ge-0/0/1: { status: up }, ge-0/0/2: { status: up }, xe-0/0/1: { status: up } }
+  - { id: AP-01, kind: access_point, x: 10, y: 8, z: 2.8, attributes: { band: 5GHz, channel: 36 } }
+  - { id: AP-02, kind: access_point, x: 30, y: 8, z: 2.8, attributes: { band: 5GHz, channel: 52 } }
+  - { id: AP-03, kind: access_point, x: 50, y: 8, z: 2.8, attributes: { band: 5GHz, channel: 100 } }
+  - { id: AP-04, kind: access_point, x: 10, y: 22, z: 2.8, attributes: { band: 5GHz, channel: 116 } }
+  - { id: AP-05, kind: access_point, x: 30, y: 22, z: 2.8, attributes: { band: 5GHz, channel: 132 } }
+  - { id: AP-06, kind: access_point, x: 50, y: 22, z: 2.8, attributes: { band: 5GHz, channel: 149 } }
+  - { id: cart-01, kind: cart, x: 16, y: 12, theta: 0, attributes: { load: empty } }
+  - { id: cart-02, kind: cart, x: 46, y: 18, theta: 1.5708, attributes: { load: full } }

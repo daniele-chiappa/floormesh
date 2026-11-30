@@ -1,0 +1,39 @@
+# The demo plant's presses as OPC UA machines (ADR-0054, docs/opcua.md), served by
+# `floormesh emulate opcua` (the development stack's `opcua-emulator`) as a server that
+# follows OPC 40001-1 Machinery does. What they do follows the plant's shifts: set up at
+# the start of a shift, then pressing, but for the breaks and the stops nobody planned.
+# The maker and its products are made up.
+port: 4840
+path: /floormesh/
+shifts: ../shifts.yaml
+security: [none, sign_and_encrypt]
+users: { floormesh: floormesh-dev-only } # anonymous is welcome too
+pki: .opcua-pki # its certificate, made once and kept here (git-ignored)
+seed: 14
+machines:
+  - &pr250
+    id: PR-1
+    manufacturer: Demo Machine Works
+    model: PR-250 hydraulic press
+    serial: PR2-0201
+    product_instance_uri: urn:floormesh:demo:asset:pr250-0201
+    year: 2023
+    program: P-4410
+    cycle: 18s # a piece every 18 s, or so
+    ideal: 16s # what its program says: a little slower than that
+    scrap: 0.015
+    stops: 1.5 # stops nobody planned, an hour of work
+    stop_for: 4m
+  - { <<: *pr250, id: PR-2, serial: PR2-0202, product_instance_uri: "urn:floormesh:demo:asset:pr250-0202", program: P-4412 }
+  - id: PR-3
+    manufacturer: Demo Machine Works
+    model: PR-400 hydraulic press
+    serial: PR4-0057
+    product_instance_uri: urn:floormesh:demo:asset:pr400-0057
+    year: 2019
+    program: P-5020
+    cycle: 25s
+    ideal: 22s
+    scrap: 0.03
+    stops: 2.5
+    stop_for: 6m

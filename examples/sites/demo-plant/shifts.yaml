@@ -1,0 +1,15 @@
+# The demo plant's shifts and planned stops (ADR-0026, docs/shop-floor.md): three shifts a
+# day, every day, with a break in each. Metrics that count only productive time
+# (`productive: true`) leave the breaks out; `window: shift` starts with the shift.
+timezone: Europe/Rome
+calendars:
+  - id: plant
+    # No `places`: the default, for every place without a calendar of its own.
+    shifts:
+      - { id: morning, start: "06:00", end: "14:00" }
+      - { id: afternoon, start: "14:00", end: "22:00" }
+      - { id: night, start: "22:00", end: "06:00" }
+    stops:
+      - { id: break, start: "10:00", end: "10:15", shifts: [morning] }
+      - { id: break, start: "18:00", end: "18:15", shifts: [afternoon] }
+      - { id: break, start: "02:00", end: "02:15", shifts: [night] }

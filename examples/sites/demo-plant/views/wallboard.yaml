@@ -1,0 +1,11 @@
+# A public wall screen: vehicles and sensors, and only a head count per zone.
+# Public views can be opened through share links, without signing in.
+id: wallboard
+title: Plant wallboard
+maps: [demo-plant]
+floors: [A1]
+filters:
+  kinds: [agv, sensor, person]
+privacy:
+  persons: aggregated
+visibility: public

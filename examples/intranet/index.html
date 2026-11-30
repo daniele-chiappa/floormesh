@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intranet: FloorMesh embedded</title>
+    <!--
+      An intranet page that embeds FloorMesh (docs/embedding.md): the intranet signs the
+      person in with its own identity service, and hands FloorMesh the access token. In
+      development the token service serves it (scripts/dev-jwt.sh); query parameters:
+      floormesh (FloorMesh's address), map, entity and alarms (views and an entity).
+    -->
+    <link rel="stylesheet" href="intranet.css" />
+  </head>
+  <body>
+    <header>
+      <strong>ACME intranet</strong>
+      <span id="who"></span>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </header>
+
+    <main>
+      <form id="sign-in" class="panel">
+        <h1>Sign in</h1>
+        <label>
+          User
+          <input name="username" value="jwt-operator" autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            value="floormesh"
+            autocomplete="current-password"
+          />
+        </label>
+        <button type="submit">Sign in</button>
+        <p id="sign-in-error" class="error" role="alert"></p>
+      </form>
+
+      <div id="portal" class="portal" hidden>
+        <section class="panel wide">
+          <h2>
+            AGV fleet
+            <button id="fit" type="button">Whole floor</button>
+          </h2>
+          <floormesh-map id="map"></floormesh-map>
+          <p id="map-status" class="status" role="status">Opening the map…</p>
+        </section>
+
+        <aside>
+          <section class="panel">
+            <h2>Search the map</h2>
+            <floormesh-search
+              id="search"
+              map="map"
+              placeholder="A vehicle, a location, an article"
+            ></floormesh-search>
+          </section>
+
+          <section class="panel">
+            <h2>Vehicles</h2>
+            <table id="fleet">
+              <thead>
+                <tr>
+                  <th>Vehicle</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="picked" class="status">Click a vehicle on the map.</p>
+          </section>
+
+          <section class="panel">
+            <h2 id="entity-title">Vehicle</h2>
+            <floormesh-entity id="entity"></floormesh-entity>
+          </section>
+
+          <section id="card-panel" class="panel" hidden>
+            <h2>A card</h2>
+            <floormesh-card id="card"></floormesh-card>
+            <p id="card-said" class="status" role="status"></p>
+          </section>
+
+          <section class="panel">
+            <h2>Production alarms</h2>
+            <floormesh-alarms id="alarms"></floormesh-alarms>
+            <p id="alarm-picked" class="status"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="intranet.js"></script>
+  </body>
+</html>

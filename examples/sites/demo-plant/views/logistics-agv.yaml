@@ -1,0 +1,16 @@
+# The logistics team's view: the AGV fleet of line 3, nobody else.
+id: logistics-agv
+title: Logistics – AGV fleet
+maps: [demo-plant]
+floors: [A1]
+mode: 2d
+camera: { center: [30, 15], zoom: 1.0 }
+layers:
+  hide: [anchors]
+filters:
+  kinds: [agv, forklift]
+  tags_any: [line-3]
+  where: "status != 'offline'"
+privacy:
+  persons: hidden
+visibility: workspace

@@ -1,0 +1,8 @@
+<h3>{{id}}</h3>
+<dl>
+  <dt>Status</dt><dd>{{status}}</dd>
+  <dt>Battery</dt><dd>{{attributes.battery}} %</dd>
+  <dt>Load</dt><dd>{{#attributes.load}}loaded{{/attributes.load}}{{^attributes.load}}empty{{/attributes.load}}</dd>
+  <dt>Floor</dt><dd>{{position.floor}}</dd>
+  {{#attributes.ap}}<dt>WiFi</dt><dd>{{attributes.ap}} ({{attributes.ap_rssi}} dBm)</dd>{{/attributes.ap}}
+</dl>

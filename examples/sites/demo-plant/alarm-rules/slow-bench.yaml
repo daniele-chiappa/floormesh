@@ -1,0 +1,11 @@
+# A workbench running well below its shift's pace (ADR-0027): its team leader goes.
+id: slow-bench
+title: A workbench slower than its shift
+priority: high
+scope: entity
+kinds: [workbench]
+when: "attributes.phase == 'running' and metrics.vs_shift != null and metrics.vs_shift < 0.7"
+delay: 1m
+clear_delay: 30s
+in_shift: true
+message: "{id} runs at {metrics.vs_shift:.0%} of its shift"

@@ -1,0 +1,238 @@
+[project]
+name = "floormesh"
+version = "0.18.1"
+description = "Hardware-agnostic real-time site map for IoT devices, AGV/AMR fleets, people and zones."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Daniele Chiappa" }]
+requires-python = ">=3.12"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: FastAPI",
+    "Intended Audience :: Manufacturing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Typing :: Typed",
+]
+dependencies = [
+    "aiobotocore>=3.9.1",
+    "aiomqtt>=2.5.1",
+    "alembic>=1.20.0",
+    "argon2-cffi>=25.1.0",
+    "asyncpg>=0.31.0",
+    "asyncua>=2.0.1",
+    "basyx-python-sdk>=2.2",
+    "defusedxml>=0.7.1",
+    "ezdxf>=1.4.4",
+    "fastapi>=0.141.1",
+    "google-re2>=1.1",
+    "httpx>=0.28.1",
+    "joserfc>=1.7",
+    "mapbox-earcut>=2.1.0",
+    "mcp>=2.3.0,<3",
+    "pillow>=12.3.0,<13",
+    "prometheus-client>=0.23",
+    "pydantic-settings>=2.15.0",
+    "pymodbus>=3.15",
+    "python-jsonpath>=2.2.1",
+    "pyyaml>=6.0.3",
+    "shapely>=2.1.2",
+    "sqlalchemy[asyncio]>=2.1.1",
+    "strawberry-graphql>=0.327.7",
+    "structlog>=26.1.0",
+    "svgelements>=1.9.6",
+    "trimesh>=5.1.0",
+    "uvicorn[standard]>=0.54.0",
+    "websockets>=15",
+]
+
+[project.scripts]
+floormesh = "floormesh.cli:main"
+
+[project.entry-points."floormesh.connectors"]
+aas = "floormesh.connectors.aas:AasConnector"
+log = "floormesh.connectors.log:LogConnector"
+modbus = "floormesh.connectors.modbus:ModbusConnector"
+mqtt-generic = "floormesh.connectors.mqtt_generic:MqttInboundConnector"
+mqtt-generic-out = "floormesh.connectors.mqtt_generic:MqttOutboundConnector"
+omlox = "floormesh.connectors.omlox:OmloxConnector"
+opcua = "floormesh.connectors.opcua.connector:OpcUaConnector"
+simulator = "floormesh.connectors.simulator:SimulatorConnector"
+vda5050 = "floormesh.connectors.vda5050:Vda5050Connector"
+webhook-in = "floormesh.connectors.webhook_in:WebhookInConnector"
+webhook-out = "floormesh.connectors.webhook_out:WebhookOutConnector"
+
+[project.entry-points."floormesh.importers"]
+dwg = "floormesh.mapping.importers.dwg:DwgImporter"
+dxf = "floormesh.mapping.importers.dxf:DxfImporter"
+geojson = "floormesh.mapping.importers.geojson:GeoJsonImporter"
+svg = "floormesh.mapping.importers.svg:SvgImporter"
+
+[project.entry-points."floormesh.generators"]
+building = "floormesh.mapping.generators.builtin:BuildingGenerator"
+door = "floormesh.mapping.generators.openings:DoorGenerator"
+elevator = "floormesh.mapping.generators.verticals:ElevatorGenerator"
+fixture = "floormesh.mapping.generators.builtin:FixtureGenerator"
+floor = "floormesh.mapping.generators.builtin:FloorGenerator"
+gate = "floormesh.mapping.generators.openings:GateGenerator"
+ignore = "floormesh.mapping.generators.builtin:IgnoreGenerator"
+location = "floormesh.mapping.generators.builtin:LocationGenerator"
+passthrough = "floormesh.mapping.generators.builtin:PassthroughGenerator"
+rack = "floormesh.mapping.generators.builtin:RackGenerator"
+ramp = "floormesh.mapping.generators.verticals:RampGenerator"
+sectional-door = "floormesh.mapping.generators.openings:SectionalDoorGenerator"
+separation = "floormesh.mapping.generators.builtin:SeparationGenerator"
+stairs = "floormesh.mapping.generators.verticals:StairsGenerator"
+tray = "floormesh.mapping.generators.builtin:TrayGenerator"
+wall = "floormesh.mapping.generators.builtin:WallGenerator"
+window = "floormesh.mapping.generators.openings:WindowGenerator"
+zone = "floormesh.mapping.generators.builtin:ZoneGenerator"
+
+[project.entry-points."floormesh.mesh_generators"]
+access_point = "floormesh.widgets.procedural.builtin:AccessPointGenerator"
+agv_box = "floormesh.widgets.procedural.builtin:AgvBoxGenerator"
+box = "floormesh.widgets.procedural.builtin:BoxGenerator"
+cabinet = "floormesh.widgets.procedural.builtin:CabinetGenerator"
+camera = "floormesh.widgets.procedural.builtin:CameraGenerator"
+cart = "floormesh.widgets.procedural.builtin:CartGenerator"
+cylinder = "floormesh.widgets.procedural.builtin:CylinderGenerator"
+elevator_car = "floormesh.widgets.procedural.builtin:ElevatorCarGenerator"
+person = "floormesh.widgets.procedural.builtin:PersonGenerator"
+rack_unit = "floormesh.widgets.procedural.builtin:RackUnitGenerator"
+sensor = "floormesh.widgets.procedural.builtin:SensorGenerator"
+siren = "floormesh.widgets.procedural.builtin:SirenGenerator"
+terminal = "floormesh.widgets.procedural.builtin:TerminalGenerator"
+workbench = "floormesh.widgets.procedural.builtin:WorkbenchGenerator"
+
+[dependency-groups]
+dev = [
+    "aas-test-engines>=1.0.3",
+    "httpx>=0.28.1",
+    "hypothesis>=6.168.1",
+    "import-linter>=2.15",
+    "mypy>=2.3.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.16.9",
+    "types-aiobotocore[s3]>=3.9.1",
+    "types-defusedxml>=0.7.0.20260504",
+    "types-pyyaml>=6.0.12.20260906",
+    "types-shapely>=2.1.0.20260728",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Flat layout: the package lives at backend/floormesh, not backend/src/floormesh.
+module-root = ""
+
+# --- ruff -------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "N",     # pep8-naming
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "SIM",   # flake8-simplify
+    "S",     # flake8-bandit
+    "ASYNC", # flake8-async
+    "DTZ",   # flake8-datetimez: timestamps must be timezone-aware (ADR-0002)
+    "PT",    # flake8-pytest-style
+    "RUF",   # ruff-specific rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S107"] # asserts and throwaway passwords are fine in tests
+
+# --- mypy -------------------------------------------------------------------
+
+[tool.mypy]
+# The spec requires --strict on the core; we apply it to the whole package and
+# relax per module only when an untyped third-party library forces us to.
+strict = true
+python_version = "3.12"
+files = ["floormesh", "tests"]
+plugins = ["pydantic.mypy", "strawberry.ext.mypy_plugin"]
+
+[[tool.mypy.overrides]]
+# `@strawberry.field(description=...)` is an untyped decorator for mypy.
+module = "floormesh.api.graphql"
+disallow_untyped_decorators = false
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# --- pytest -----------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = ["--strict-markers", "--strict-config"]
+markers = [
+  "performance: times code against a budget; scripts/check.sh runs these apart, one such test at a time on the machine (scripts/perf-slot.sh)",
+]
+xfail_strict = true
+filterwarnings = ["error"]
+
+# --- import-linter: module boundaries (docs/architecture.md) ----------------
+
+[tool.importlinter]
+root_package = "floormesh"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "core is the dependency-free foundation"
+type = "forbidden"
+source_modules = ["floormesh.core"]
+forbidden_modules = [
+    "floormesh.api",
+    "floormesh.auth",
+    "floormesh.connectors",
+    "floormesh.live",
+    "floormesh.mapping",
+    "floormesh.storage",
+    "floormesh.views",
+    "floormesh.widgets",
+    "fastapi",
+    "starlette",
+    "sqlalchemy",
+    "strawberry",
+]
+
+[[tool.importlinter.contracts]]
+name = "only the api layer depends on the web framework"
+type = "forbidden"
+source_modules = [
+    "floormesh.aas",
+    "floormesh.agent",
+    "floormesh.alarms",
+    "floormesh.auth",
+    "floormesh.connectors",
+    "floormesh.editing",
+    "floormesh.emulators",
+    "floormesh.energy",
+    "floormesh.links",
+    "floormesh.live",
+    "floormesh.mapping",
+    "floormesh.oee",
+    "floormesh.stations",
+    "floormesh.storage",
+    "floormesh.views",
+    "floormesh.widgets",
+]
+forbidden_modules = ["floormesh.api", "fastapi", "starlette", "strawberry"]

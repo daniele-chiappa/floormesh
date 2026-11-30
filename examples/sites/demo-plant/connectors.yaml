@@ -1,0 +1,564 @@
+# Connector instances for the demo plant: a 60 m x 30 m hall on floor A1.
+# The simulator drives AGVs, people and sensors; the MQTT connectors let you add
+# entities by hand and announce vehicles entering the danger zone.
+# `${NAME:-default}` reads an environment variable (docs/connectors.md).
+connectors:
+  - id: sim
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: A1
+      tick: 200ms # 5 Hz updates
+      seed: 7
+      agvs:
+        count: 5
+        speed: 1.2 # m/s: one 132 m lap takes 110 s
+        route: [[6, 6], [54, 6], [54, 24], [6, 24]]
+        battery_start: [95, 18, 70, 55, 88] # agv-02 starts with a low battery
+        battery_drain_per_minute: 1.0
+        tags: [line-3]
+        faults:
+          - { agv: 3, after: 20s, duration: 30s, every: 2m } # agv-03 errors periodically, saying why
+      people:
+        count: 10
+        speed: 0.9
+        area: [[2, 2], [58, 2], [58, 28], [2, 28]]
+      sensors:
+        count: 10
+        area: [[3, 3], [57, 3], [57, 27], [3, 27]]
+        every: 2s
+        alarm_above: 24
+        silences: # sensor-04 goes quiet: offline after its widget's 30 s (ADR-0037)
+          - { sensor: 4, after: 1m, duration: 2m, every: 6m }
+      doors: # motorised doors (ADR-0022), linked to the map's bay-1 and gate-west
+        - receiver: BAY-RX
+          actuator: BAY-PISTON
+          contact: BAY-CONTACT
+          at: [59.4, 25]
+          height: 2.5
+          every: 90s
+          travel: 8s
+          open_for: 25s
+        - receiver: GATE-RX
+          actuator: GATE-MOTOR
+          contact: GATE-CONTACT
+          at: [0.6, 17]
+          height: 1.2
+          every: 120s
+          travel: 10s
+          open_for: 30s
+          faults: 0.1
+          forced: 0.1
+      sirens: # sirens with their beacons (ADR-0027): Sound, Silence and Test from their panel
+        - { id: SIR-01, at: [30, 29.6] } # on the north wall
+        - { id: SIR-02, at: [59.6, 8], broken: true } # out of order: it answers no command
+      wifi: # AGVs associate with the access points (kind access_point), where they are now
+        access_points: access_point
+        hysteresis: 6 # dB: roam only to a clearly stronger access point
+        candidates: 3
+        every: 1s
+
+  # The production hall (floor P1, iteration 9; views production and control-room): a
+  # crew a department, walking the walkways (ADR-0028). Operators badge in at their
+  # department's time clock, work their benches, go to the toilet, the coffee machine
+  # and on breaks, and badge out at the end of their shift (40 minutes here); benches
+  # slow down now and then, and each department's team leader walks to a bench an alarm
+  # is about. The sirens sound with the alarms of their department, and all of them for
+  # an evacuation.
+  - id: sim-asm
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: P1
+      tick: 250ms
+      seed: 11
+      sirens:
+        - { id: SIR-ASM, at: [20, 39.5], height: 3.5 } # Assembly's, on the north wall
+        - { id: SIR-SRV, at: [50, 9.5], height: 3 } # the services corridor's
+      crew:
+        entrance: [40, 1.2]
+        clock: { reader: TCR-ASM, at: [20, 12] }
+        leader: [21, 14]
+        benches:
+          - { id: wb-a1, at: [6, 30.7], counter: CNT-A1, terminal: TRM-A1, badge: BDG-A1 }
+          - { id: wb-a2, at: [11, 30.7], counter: CNT-A2, terminal: TRM-A2, badge: BDG-A2 }
+          - { id: wb-a3, at: [16, 30.7], counter: CNT-A3, terminal: TRM-A3, badge: BDG-A3 }
+          - { id: wb-a4, at: [26, 30.7], counter: CNT-A4, terminal: TRM-A4, badge: BDG-A4 }
+          - { id: wb-a5, at: [33, 30.7], counter: CNT-A5, terminal: TRM-A5, badge: BDG-A5, rate: 90 }
+        shift: 40m
+        off: 3m
+        stagger: true # one after the other: the hall is never empty
+        break_every: 12m
+        break_for: 2m
+        needs_every: 9m
+        needs_for: 60s
+        slow_every: 5m
+        slow_factor: 0.3
+        fix_for: 20s
+        # Their OEE (ADR-0055): a little slower than their orders' ideal cycle, a few
+        # pieces scrapped, stops nobody planned (one in four with no reason said at the
+        # terminal: given afterwards), each shift starting with a setup.
+        pace: 0.92
+        scrap: 0.02
+        stop_every: 6m
+        stop_for: 3m
+        setup_for: 2m
+        id_prefix: asm-
+        badge_prefix: B-2
+      # Electricity (ADR-0048, docs/energy.md): the department's board, a meter a cell
+      # as a branch of it. A bench draws by what it does: running, paused while its
+      # operator is away, off between shifts. Since the intervention of the demo's past
+      # (ADR-0051), machines are switched off between shifts and idle less, and the
+      # lighting changed: loads draw these shares of what is written below.
+      meters:
+        every: 10s
+        intervention: { base: 0.85, paused: 0.7, off: 0.3 }
+        meters:
+          - { id: M-ASM, at: [1.5, 12], measures: assembly, base: 6 }
+          - id: M-CA1
+            at: [3, 25]
+            parent: M-ASM
+            measures: cell-a1
+            base: 0.8
+            benches:
+              - { bench: wb-a1, running: 2.4, paused: 0.7, off: 0.2 }
+              - { bench: wb-a2, running: 2.4, paused: 0.7, off: 0.2 }
+              - { bench: wb-a3, running: 2.4, paused: 0.7, off: 0.2 }
+          - id: M-CA2
+            at: [37, 25]
+            parent: M-ASM
+            measures: cell-a2
+            base: 0.6
+            benches:
+              - { bench: wb-a4, running: 3.1, paused: 0.9, off: 0.3 }
+              - { bench: wb-a5, running: 3.1, paused: 0.9, off: 0.3 }
+  - id: sim-mac
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: P1
+      tick: 250ms
+      seed: 12
+      sirens:
+        - { id: SIR-MAC, at: [60, 39.5], height: 3.5 } # Machining's
+      crew:
+        entrance: [40, 1.2]
+        clock: { reader: TCR-MAC, at: [60, 12] }
+        leader: [61, 14]
+        benches:
+          - { id: wb-m1, at: [46, 30.7], counter: CNT-M1, terminal: TRM-M1, badge: BDG-M1, rate: 60 }
+          - { id: wb-m2, at: [51, 30.7], counter: CNT-M2, terminal: TRM-M2, badge: BDG-M2, rate: 60 }
+          - { id: wb-m3, at: [56, 30.7], counter: CNT-M3, terminal: TRM-M3, badge: BDG-M3, rate: 60 }
+          - { id: wb-m4, at: [66, 30.7], counter: CNT-M4, terminal: TRM-M4, badge: BDG-M4, rate: 45 }
+          - { id: wb-m5, at: [73, 30.7], counter: CNT-M5, terminal: TRM-M5, badge: BDG-M5, rate: 45 }
+        shift: 40m
+        off: 3m
+        stagger: true # one after the other: the hall is never empty
+        break_every: 14m
+        break_for: 2m
+        needs_every: 10m
+        needs_for: 60s
+        slow_every: 6m
+        slow_factor: 0.3
+        fix_for: 20s
+        # Their OEE (ADR-0055): a little slower than their orders' ideal cycle, a few
+        # pieces scrapped, stops nobody planned (one in four with no reason said at the
+        # terminal: given afterwards), each shift starting with a setup.
+        pace: 0.92
+        scrap: 0.02
+        stop_every: 5m
+        stop_for: 3m
+        setup_for: 2m
+        id_prefix: mac-
+        badge_prefix: B-3
+      # Electricity and compressed air (ADR-0048): machine tools draw much more than
+      # assembly benches, and air leaks whatever happens. The same intervention as
+      # assembly's.
+      meters:
+        every: 10s
+        intervention: { base: 0.85, paused: 0.7, off: 0.3 }
+        meters:
+          - { id: M-MAC, at: [78.5, 12], measures: machining, base: 8 }
+          - id: M-CM1
+            at: [43, 25]
+            parent: M-MAC
+            measures: cell-m1
+            base: 1.2
+            benches:
+              - { bench: wb-m1, running: 9, paused: 3.5, off: 1.2 }
+              - { bench: wb-m2, running: 9, paused: 3.5, off: 1.2 }
+              - { bench: wb-m3, running: 9, paused: 3.5, off: 1.2 }
+          - id: M-CM2
+            at: [77, 25]
+            parent: M-MAC
+            measures: cell-m2
+            base: 1
+            benches:
+              - { bench: wb-m4, running: 7.5, paused: 3, off: 1 }
+              - { bench: wb-m5, running: 7.5, paused: 3, off: 1 }
+          - id: M-AIR
+            carrier: compressed_air
+            at: [79, 20]
+            measures: machining
+            base: 5 # leaks, Nm3 an hour
+            benches:
+              - { bench: wb-m1, running: 14, paused: 2 }
+              - { bench: wb-m2, running: 14, paused: 2 }
+              - { bench: wb-m3, running: 14, paused: 2 }
+              - { bench: wb-m4, running: 11, paused: 2 }
+              - { bench: wb-m5, running: 11, paused: 2 }
+
+  # The office building (floors O0 and O1, iteration 20; view offices): a crew a floor at
+  # their desks, badging in at their floor's time clock. The ground floor's crew comes in
+  # from the grounds and goes up the stairs to the canteen on its breaks; the first floor's
+  # comes up the stairs (it appears at their top) and goes out down them. In an evacuation
+  # everybody walks down to the muster point in the grounds, never by the elevator, which
+  # goes from floor to floor on its own and as who takes it calls it (ADR-0064, ADR-0065).
+  # The delivery robot calling it too is an AMR of the fleet below (iteration 21).
+  - id: sim-off0
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: O0
+      floors: [O1]
+      tick: 250ms
+      seed: 21
+      sirens:
+        - { id: SIR-OFF0, at: [21.2, 14], height: 2.5 } # the stair hall's
+      crew:
+        entrance: [23.9, 6.5]
+        clock: { reader: TCR-OFF0, at: [21.6, 9.5] }
+        benches:
+          - { id: desk-a1, at: [12.5, 16.7], counter: CNT-DA1, terminal: TRM-DA1 }
+          - { id: desk-a2, at: [15, 16.7], counter: CNT-DA2, terminal: TRM-DA2 }
+          - { id: desk-b1, at: [19, 16.7], counter: CNT-DB1, terminal: TRM-DB1 }
+          - { id: desk-r1, at: [26.5, 11.7], counter: CNT-DR1, terminal: TRM-DR1 }
+        shift: 40m
+        off: 3m
+        break_every: 8m
+        break_for: 2m
+        needs_every: 9m
+        needs_for: 60s
+        slow_every: 10h # desks do not slow down, nor stop
+        id_prefix: off0-
+        badge_prefix: B-5
+      elevators:
+        - id: lift-car
+          elevator: lift
+          at: [22.8, 18.7]
+          stops: [{ floor: O0, z: 0 }, { floor: O1, z: 3.5 }]
+          wait: 20s
+          idle: random # called by who takes it, and at random when nobody does
+  - id: sim-off1
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: O1
+      floors: [O0]
+      tick: 250ms
+      seed: 22
+      sirens:
+        - { id: SIR-OFF1, at: [21.2, 14], height: 2.5 } # the canteen's
+      crew:
+        entrance: [24.5, 16.9] # the top of the stairs
+        clock: { reader: TCR-OFF1, at: [25, 15] }
+        benches:
+          - { id: desk-c1, at: [12.5, 16.7], counter: CNT-DC1, terminal: TRM-DC1 }
+          - { id: desk-c2, at: [15, 16.7], counter: CNT-DC2, terminal: TRM-DC2 }
+          - { id: desk-d1, at: [19, 16.7], counter: CNT-DD1, terminal: TRM-DD1 }
+        shift: 40m
+        off: 3m
+        break_every: 8m
+        break_for: 2m
+        needs_every: 9m
+        needs_for: 60s
+        slow_every: 10h
+        id_prefix: off1-
+        badge_prefix: B-6
+
+  # A WiFi survey robot (view wifi-survey, ADR-0023): it drives the whole hall
+  # every 5 minutes and measures the signal. Its radio model counts the racks:
+  # each loaded row the signal goes through takes 10 dB, so the middle aisles,
+  # two rows away from every access point, are dead zones (below -75 dBm).
+  - id: survey
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: A1
+      tick: 500ms
+      seed: 11
+      agvs:
+        id_prefix: survey
+        kind: survey_robot
+        count: 1
+        speed: 1.5
+        battery_start: [100]
+        battery_drain_per_minute: 0.2
+        route: # rows across the hall, around the office
+          [[3, 2.5], [57, 2.5], [57, 6.5], [3, 6.5], [3, 11.3], [57, 11.3], [57, 14.8],
+           [3, 14.8], [3, 18.3], [57, 18.3], [57, 22.8], [3, 22.8], [13.5, 22.8],
+           [13.5, 27.5], [58.5, 27.5], [58.5, 1.2], [3, 1.2]]
+      wifi:
+        access_points: access_point
+        hysteresis: 6
+        candidates: 3
+        every: 1s
+        obstacles: # the rack rows of the map (racks-1 to racks-8)
+          - { shape: [[12, 9], [30, 9], [30, 10.1], [12, 10.1]], loss: 10 }
+          - { shape: [[34, 9], [48, 9], [48, 10.1], [34, 10.1]], loss: 10 }
+          - { shape: [[12, 12.5], [30, 12.5], [30, 13.6], [12, 13.6]], loss: 10 }
+          - { shape: [[34, 12.5], [48, 12.5], [48, 13.6], [34, 13.6]], loss: 10 }
+          - { shape: [[12, 16], [30, 16], [30, 17.1], [12, 17.1]], loss: 10 }
+          - { shape: [[34, 16], [48, 16], [48, 17.1], [34, 17.1]], loss: 10 }
+          - { shape: [[12, 19.5], [30, 19.5], [30, 20.6], [12, 20.6]], loss: 10 }
+          - { shape: [[34, 19.5], [48, 19.5], [48, 20.6], [34, 20.6]], loss: 10 }
+
+  # The warehouse (floor W1, iteration 12): AGVs driving its aisles, and its stock as a
+  # warehouse system would tell it (ADR-0040). Each AGV heads for the location of its task
+  # (`target`); the location's state changes when the AGV is given the next one.
+  - id: sim-wh
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: W1
+      tick: 500ms
+      seed: 12
+      agvs:
+        id_prefix: wh-agv
+        count: 4
+        speed: 1.5
+        tags: [warehouse]
+        route: # up and down each aisle, back along the north side
+          [[2.5, 10], [2.5, 42], [8.8, 42], [8.8, 10], [14.4, 10], [14.4, 42], [20, 42],
+           [20, 10], [25.6, 10], [25.6, 42], [31.2, 42], [31.2, 10], [36.8, 10], [36.8, 42],
+           [42.4, 42], [42.4, 10], [48, 10], [48, 42], [53.6, 42], [53.6, 10], [59.75, 10],
+           [59.75, 42], [59.75, 45], [2.5, 45]]
+      stock:
+        map: demo-warehouse
+        articles: 60
+        fill: 0.65
+        group: 7 # a column of a rack's side (05A-07-…) fills alike
+        blocked: 0.01
+        every: 3s
+
+  - id: event-log
+    type: log
+    config:
+      events: [zone.entered, zone.exited, connector.lost, connector.restored]
+
+  # Publish by hand to create or move an entity (from the repository root):
+  #   docker compose exec mosquitto mosquitto_pub -t floormesh/demo-plant/entities/forklift/fork-01 \
+  #     -m '{"x": 20, "y": 12, "heading": 90, "status": "moving", "tags": ["line-3"]}'
+  # and remove it with an empty message: ... mosquitto_pub -t <same topic> -n
+  - id: mqtt-in
+    type: mqtt-generic
+    # Assets published without a localization system (a pallet) may then be placed by
+    # hand in views; things it locates keep their positions from their messages.
+    manual_positions: true
+    config:
+      broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+      subscriptions:
+        - topic: "floormesh/demo-plant/entities/{kind}/{id}"
+          remove_on_empty: true # an empty message (e.g. `mosquitto_pub -n`) removes the entity
+          mapping:
+            id: "{id}"
+            kind: "{kind}"
+            position:
+              x: $.x
+              y: $.y
+              theta: { path: $.heading, unit: deg }
+              floor: { path: $.floor, default: A1 }
+              ts_source: $.ts # optional: ISO 8601 or epoch seconds; arrival time otherwise
+            status: $.status
+            # Devices of doors publish their readings (ADR-0022): a contact `open` or
+            # `closed`, an actuator's `position` (0..1) and `moving`, a receiver's `command`.
+            # Devices of workbenches and time clocks (ADR-0025): a counter's `count` and
+            # `scrap`, a terminal's `phase` and `order`, a badge reader's `badge` read, its
+            # `direction` (in, out), `result` (ok, rejected), `reason` and when (`at`).
+            # A siren's `sound` (off, continuous, intermittent, evacuation, test; ADR-0027).
+            attributes:
+              { battery: $.battery, load: $.load, contact: $.contact, position: $.position, moving: $.moving, command: $.command, count: $.count, scrap: $.scrap, badge: $.badge, phase: $.phase, order: $.order, direction: $.direction, result: $.result, reason: $.reason, at: $.at, sound: $.sound }
+            tags: $.tags
+          # A device's message, for its journal: {"message": "Bench offline", "severity":
+          # "error", "code": "E42"} (severity info, warning, error or critical; info by default).
+          message:
+            text: $.message
+            severity: { path: $.severity, default: info }
+            code: $.code
+      # Commands to devices (ADR-0025), from the actions of their widgets:
+      #   docker compose exec mosquitto mosquitto_sub -v -t 'floormesh/demo-plant/commands/#'
+      # A device answers with {"id": <the command's id>, "outcome": "done"} on .../reply.
+      commands:
+        topic: "floormesh/demo-plant/commands/{kind}/{id}"
+        replies: "floormesh/demo-plant/commands/+/+/reply"
+        timeout: 10s
+
+  # Vehicles entering a danger zone, announced on MQTT:
+  #   docker compose exec mosquitto mosquitto_sub -v -t 'floormesh/demo-plant/alerts/#'
+  - id: mqtt-alerts
+    type: mqtt-generic-out
+    config:
+      broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+      events: [zone.entered]
+      publications:
+        - when: "event.zone.type == 'danger' and entity.kind in ['agv', 'forklift']"
+          topic: "floormesh/demo-plant/alerts/{event.zone.id}/{event.entity_id}"
+          qos: 1
+          payload:
+            event: "{event.type}"
+            entity: "{event.entity_id}"
+            kind: "{entity.kind}"
+            zone: "{event.zone.id}"
+            zone_name: "{event.zone.name}"
+            at: "{event.ts}"
+            position: { x: "{entity.position.x}", y: "{entity.position.y}" }
+
+  # Entities moved by hand in views (ADR-0017), announced on MQTT:
+  #   docker compose exec mosquitto mosquitto_sub -v -t 'floormesh/demo-plant/moves/#'
+  - id: mqtt-moves
+    type: mqtt-generic-out
+    config:
+      broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+      events: [entity.updated]
+      publications:
+        - when: "event.entity.source == 'manual' and 'position' in event.changed"
+          topic: "floormesh/demo-plant/moves/{event.entity.kind}/{event.entity.id}"
+          qos: 1
+          payload:
+            entity: "{event.entity.id}"
+            kind: "{event.entity.kind}"
+            x: "{event.entity.position.x}"
+            y: "{event.entity.position.y}"
+            floor: "{event.entity.position.floor}"
+            moved_by: "{event.entity.attributes.moved_by}"
+            at: "{event.ts}"
+
+  # Cables routed again (an access point moved, a cable changed), announced on MQTT:
+  #   docker compose exec mosquitto mosquitto_sub -v -t 'floormesh/demo-plant/links/#'
+  - id: mqtt-links
+    type: mqtt-generic-out
+    config:
+      broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+      events: [link.updated, link.removed]
+      publications:
+        - when: "event.type == 'link.updated'"
+          topic: "floormesh/demo-plant/links/{event.link.id}"
+          qos: 1
+          payload:
+            link: "{event.link.id}"
+            kind: "{event.link.kind}"
+            status: "{event.link.status}"
+            a: "{event.link.a.entity}"
+            b: "{event.link.b.entity}"
+            length: "{event.length}"
+            at: "{event.ts}"
+
+  # Doors, gates and windows opened by force or stuck (ADR-0022), announced on MQTT:
+  #   docker compose exec mosquitto mosquitto_sub -v -t 'floormesh/demo-plant/doors/#'
+  - id: mqtt-doors
+    type: mqtt-generic-out
+    config:
+      broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+      events: [door.forced, door.fault]
+      publications:
+        - topic: "floormesh/demo-plant/doors/{event.entity_id}/{event.type}"
+          qos: 1
+          payload:
+            event: "{event.type}"
+            door: "{event.entity_id}"
+            kind: "{event.kind}"
+            status: "{event.status}"
+            previous: "{event.previous}"
+            at: "{event.ts}"
+
+  # VDA 5050 vehicles: the offices' two AMRs, emulated (emulators/vda5050.yaml, the
+  # development stack's `vda5050-emulator`), one in 3.0 (the delivery robot, from the street
+  # up the ramp and by the elevator) and one in 2.0, each with a map a floor; in the hall,
+  # publish a state by hand (docs/connectors.md). Orders and instant actions go to them from
+  # their windows.
+  - id: fleet
+    type: vda5050
+    config:
+      broker: { host: "${MQTT_HOST:-localhost}", port: "${MQTT_PORT:-1883}" }
+      major_version: any
+      commands: true
+      profile: robot # the offices map's
+      maps:
+        demo-hall: { floor: A1 }
+        offices-0: { floor: O0 }
+        offices-1: { floor: O1 }
+        offices-street: { floor: OS }
+
+  # The utilities' meters over Modbus TCP (ADR-0048, docs/energy.md): the development
+  # stack's emulator (examples/sites/demo-plant/emulators/modbus.yaml) stands for them.
+  - id: utilities
+    type: modbus
+    config:
+      every: 10s
+      devices:
+        - id: M-COMP
+          host: "${MODBUS_HOST:-localhost}"
+          port: 5020
+          unit: 1
+          sunspec: true
+          attributes: { carrier: electricity }
+          floor: P1
+          at: [79, 4]
+        - id: M-GAS
+          host: "${MODBUS_HOST:-localhost}"
+          port: 5020
+          unit: 2
+          attributes: { carrier: gas }
+          floor: P1
+          at: [2, 4]
+          registers:
+            - { attribute: energy, address: 0, type: uint32, scale: 0.01 }
+            - { attribute: power, address: 2, type: float32 }
+        - id: M-WATER
+          host: "${MODBUS_HOST:-localhost}"
+          port: 5020
+          unit: 3
+          attributes: { carrier: water }
+          floor: P1
+          at: [4, 4]
+          registers:
+            - { attribute: energy, address: 0, type: uint32, scale: 0.01 }
+            - { attribute: power, address: 2, type: float32 }
+
+  # The machining centres' Asset Administration Shells (ADR-0049, docs/aas.md), read from
+  # an AAS repository: the development stack's emulator
+  # (examples/sites/demo-plant/emulators/aas.yaml) stands for it. Their workbenches name
+  # their assets (`asset_id` on the map), so their windows have an Asset tab.
+  - id: twins
+    type: aas
+    config:
+      url: "http://${AAS_HOST:-localhost}:8081/api/v3.0"
+      every: 1h
+
+  # The presses of the production hall's Assembly department, OPC UA machines that follow
+  # OPC 40001-1 Machinery
+  # (ADR-0054, docs/opcua.md): the development stack's emulator
+  # (examples/sites/demo-plant/emulators/opcua.yaml) stands for them. Signed and encrypted;
+  # the emulator's certificate is trusted from the file it keeps (elsewhere an
+  # administrator accepts a server's in the connector's editor). Their OEE comes from
+  # Machinery's states, their counters, the reason they stop for and the ideal cycle their
+  # program says (ADR-0055).
+  - id: presses
+    type: opcua
+    config:
+      endpoint: "opc.tcp://${OPCUA_HOST:-localhost}:4840/floormesh/"
+      trusted_files: ["${OPCUA_TRUSTED_FILE:-../examples/sites/demo-plant/emulators/.opcua-pki/server.der}"]
+      username: floormesh
+      password: env:OPCUA_EMULATOR_PASSWORD
+      machinery:
+        nodes:
+          - { attribute: pieces, path: Pieces }
+          - { attribute: scrap, path: Scrap }
+          - { attribute: reason, path: StopReason }
+          - { attribute: cycle, path: IdealCycle }
+        positions:
+          PR-1: { floor: P1, at: [6, 19] }
+          PR-2: { floor: P1, at: [11, 19] }
+          PR-3: { floor: P1, at: [16, 19] }
+        # The `machine` widget's "Reset the counters": the emulator's method, nothing else.
+        commands: [{ name: reset, method: ResetCounters }]

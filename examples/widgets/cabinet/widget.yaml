@@ -1,0 +1,32 @@
+# A network cabinet (rack), holding switches. Placed by hand, then usually locked.
+# In 3D it is a 19-inch cabinet as high as its `units`, on the floor or hung on a
+# wall (`mount`, `base_z`); the devices inside it are drawn at their `slot` (ADR-0022).
+id: cabinet
+version: 0.1.0
+name: Network cabinet
+match: { kind: cabinet }
+attributes_schema:
+  { door: string, temperature: number, note: string, units: number, mount: string, base_z: number }
+parts: [body, door]
+base:
+  view2d: { icon: icon.svg, size: [0.8, 0.6], rotate: true, trail: 0s }
+  view3d:
+    fallback:
+      generator: cabinet
+      params: { units: 42, width: 0.6, depth: 0.8 }
+      params_from: { units: attributes.units, mount: attributes.mount, base_z: attributes.base_z }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: door-open
+    priority: 20
+    when: "attributes.door == 'open'"
+    parts: { door: { color: "#ef9f27", effect: blink } }
+  - id: hot
+    priority: 50
+    when: "attributes.temperature > 35"
+    parts: { body: { color: "#e24b4a" } }
+interaction:
+  draggable: true
+  rotatable: true
+  snap: 0.5
+  create: true

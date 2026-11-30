@@ -1,0 +1,774 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10,
+       8
+      ],
+      [
+       30,
+       8
+      ],
+      [
+       30,
+       20
+      ],
+      [
+       10,
+       20
+      ],
+      [
+       10,
+       8
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "buildings",
+    "generator": "building",
+    "id": "offices",
+    "name": "Offices",
+    "number": "1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10,
+       8
+      ],
+      [
+       30,
+       8
+      ],
+      [
+       30,
+       20
+      ],
+      [
+       10,
+       20
+      ],
+      [
+       10,
+       8
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "o1-outer",
+    "building": "offices",
+    "thickness": 0.3,
+    "side": "inside",
+    "to_storey": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.3,
+      11
+     ],
+     [
+      21,
+      11
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "o1-w-offices",
+    "building": "offices",
+    "thickness": 0.1,
+    "join": true,
+    "to_storey": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      17,
+      11
+     ],
+     [
+      17,
+      19.7
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "o1-w-cd",
+    "building": "offices",
+    "thickness": 0.1,
+    "join": true,
+    "to_storey": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      21,
+      8.3
+     ],
+     [
+      21,
+      19.7
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "o1-w-canteen",
+    "building": "offices",
+    "thickness": 0.1,
+    "join": true,
+    "to_storey": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      13,
+      8.3
+     ],
+     [
+      13,
+      11
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "o1-w-toilet",
+    "building": "offices",
+    "thickness": 0.1,
+    "join": true,
+    "to_storey": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      13,
+      9.2
+     ],
+     [
+      13,
+      10.2
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "o1-toilet-door"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14,
+      11
+     ],
+     [
+      15,
+      11
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "o1-office-c-door"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18.5,
+      11
+     ],
+     [
+      19.5,
+      11
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "o1-office-d-door"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      21,
+      9.2
+     ],
+     [
+      21,
+      10.4
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "o1-canteen-door"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      12,
+      19.85
+     ],
+     [
+      14,
+      19.85
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "window",
+    "id": "o1-win-c1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.15,
+      15
+     ],
+     [
+      10.15,
+      17
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "window",
+    "id": "o1-win-c2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18.2,
+      19.85
+     ],
+     [
+      19.8,
+      19.85
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "window",
+    "id": "o1-win-d"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      23,
+      8.15
+     ],
+     [
+      25,
+      8.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "window",
+    "id": "o1-win-canteen1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26,
+      8.15
+     ],
+     [
+      28.5,
+      8.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "window",
+    "id": "o1-win-canteen2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.85,
+      10
+     ],
+     [
+      29.85,
+      13
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "window",
+    "id": "o1-win-canteen3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10.3,
+       11.05
+      ],
+      [
+       16.95,
+       11.05
+      ],
+      [
+       16.95,
+       19.7
+      ],
+      [
+       10.3,
+       19.7
+      ],
+      [
+       10.3,
+       11.05
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "rooms",
+    "generator": "zone",
+    "id": "o1-office-c",
+    "type": "room",
+    "building": "offices",
+    "number": "1.01",
+    "name": "Office C",
+    "use": "office"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.05,
+       11.05
+      ],
+      [
+       20.95,
+       11.05
+      ],
+      [
+       20.95,
+       19.7
+      ],
+      [
+       17.05,
+       19.7
+      ],
+      [
+       17.05,
+       11.05
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "rooms",
+    "generator": "zone",
+    "id": "o1-office-d",
+    "type": "room",
+    "building": "offices",
+    "number": "1.02",
+    "name": "Office D",
+    "use": "office"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10.3,
+       8.3
+      ],
+      [
+       12.95,
+       8.3
+      ],
+      [
+       12.95,
+       10.95
+      ],
+      [
+       10.3,
+       10.95
+      ],
+      [
+       10.3,
+       8.3
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "rooms",
+    "generator": "zone",
+    "id": "o1-toilet-room",
+    "type": "room",
+    "building": "offices",
+    "number": "1.03",
+    "name": "Toilet",
+    "use": "toilet"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       13.05,
+       8.3
+      ],
+      [
+       20.95,
+       8.3
+      ],
+      [
+       20.95,
+       10.95
+      ],
+      [
+       13.05,
+       10.95
+      ],
+      [
+       13.05,
+       8.3
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "rooms",
+    "generator": "zone",
+    "id": "o1-corridor",
+    "type": "room",
+    "building": "offices",
+    "number": "1.04",
+    "name": "Corridor",
+    "use": "corridor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21.05,
+       8.3
+      ],
+      [
+       29.7,
+       8.3
+      ],
+      [
+       29.7,
+       19.7
+      ],
+      [
+       21.05,
+       19.7
+      ],
+      [
+       21.05,
+       8.3
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "rooms",
+    "generator": "zone",
+    "id": "o1-canteen-room",
+    "type": "room",
+    "building": "offices",
+    "number": "1.05",
+    "name": "Canteen",
+    "use": "canteen"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10.5,
+       8.5
+      ],
+      [
+       12.75,
+       8.5
+      ],
+      [
+       12.75,
+       10.75
+      ],
+      [
+       10.5,
+       10.75
+      ],
+      [
+       10.5,
+       8.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "o1-toilet",
+    "type": "amenity",
+    "amenity": "toilet",
+    "name": "Toilet",
+    "people": "hidden"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       22,
+       9
+      ],
+      [
+       29,
+       9
+      ],
+      [
+       29,
+       15
+      ],
+      [
+       22,
+       15
+      ],
+      [
+       22,
+       9
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "o1-canteen",
+    "type": "amenity",
+    "amenity": "break_area",
+    "name": "Canteen"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       27.5,
+       15.3
+      ],
+      [
+       29.5,
+       15.3
+      ],
+      [
+       29.5,
+       16.5
+      ],
+      [
+       27.5,
+       16.5
+      ],
+      [
+       27.5,
+       15.3
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "o1-coffee",
+    "type": "amenity",
+    "amenity": "coffee",
+    "name": "Coffee"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.5,
+     18
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "desk-c1",
+    "sources": "counter:CNT-DC1, terminal:TRM-DC1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15,
+     18
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "desk-c2",
+    "sources": "counter:CNT-DC2, terminal:TRM-DC2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19,
+     18
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "desk-d1",
+    "sources": "counter:CNT-DD1, terminal:TRM-DD1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25,
+     15.8
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "time-clock",
+    "id": "tc-o1",
+    "sources": "reader:TCR-OFF1"
+   }
+  }
+ ]
+}

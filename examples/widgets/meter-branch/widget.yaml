@@ -1,0 +1,8 @@
+# A meter and the meter it is a branch of (ADR-0048): a dashed line.
+id: meter-branch
+type: link
+version: 0.1.0
+name: Meter branch
+match: { kind: parent_meter }
+base:
+  line: { color: "#e8a33d", width: 1.5, unit: px, dash: [6, 3] }

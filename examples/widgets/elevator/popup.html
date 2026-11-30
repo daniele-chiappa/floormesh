@@ -1,0 +1,8 @@
+<h3>{{id}}</h3>
+<dl>
+  <dt>Shaft</dt><dd>{{attributes.elevator}}</dd>
+  <dt>Status</dt><dd>{{status}}{{^status}}unknown{{/status}}</dd>
+  <dt>Level with</dt><dd>{{attributes.car.level}}{{^attributes.car.level}}between floors{{/attributes.car.level}}</dd>
+  <dt>Going</dt><dd>{{attributes.direction}}{{^attributes.direction}}nowhere{{/attributes.direction}}{{#attributes.target}} to {{attributes.target}}{{/attributes.target}}</dd>
+  <dt>Doors</dt><dd>{{attributes.doors}}</dd>
+</dl>

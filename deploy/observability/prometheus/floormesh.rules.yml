@@ -1,0 +1,100 @@
+# Example alerting rules for FloorMesh (docs/operations.md). Copy them to your
+# Prometheus and adjust the thresholds and `for` to your site.
+groups:
+  - name: floormesh
+    rules:
+      - alert: FloorMeshDown
+        expr: up{job="floormesh"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: FloorMesh does not answer /metrics
+          description: "{{ $labels.instance }} has not been scraped for 2 minutes."
+
+      - alert: FloorMeshNotReady
+        expr: floormesh_ready == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: FloorMesh is up but not ready
+          description: "A part it needs does not work: see /ready or the System page."
+
+      - alert: FloorMeshConnectorDown
+        expr: floormesh_connector_up == 0
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "Connector {{ $labels.connector }} is not connected"
+          description: >-
+            {{ $labels.connector }} ({{ $labels.type }}) has not been connected for a minute:
+            its entities are offline. Its log is on the Connectors page.
+
+      - alert: FloorMeshConnectorRefusingMessages
+        expr: rate(floormesh_connector_rejected_total[5m]) > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Connector {{ $labels.connector }} refuses messages"
+          description: >-
+            More than one message a second refused for 10 minutes: a mapping that no longer
+            fits what the devices send, or entities of another source.
+
+      - alert: FloorMeshConnectorLosingMessages
+        expr: increase(floormesh_connector_dropped_total[5m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "Connector {{ $labels.connector }} could not keep up and lost messages"
+          description: >-
+            Inbound, its client discarded messages the backend had no time for; outbound, events
+            it could not send in time. See docs/performance.md.
+
+      - alert: FloorMeshSubscriberLagging
+        expr: increase(floormesh_bus_dropped_total[5m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.subscriber }} could not keep up and lost events"
+
+      - alert: FloorMeshNearCapacity
+        expr: floormesh_load_ratio > 0.8
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: FloorMesh carries more than 80% of what it can
+          description: >-
+            The messages and live updates of the last minutes cost more than 80% of the capacity
+            measured at start (System page): fewer connectors or live views, or a faster machine.
+
+      - alert: FloorMeshOverloaded
+        expr: floormesh_overloaded == 1
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: FloorMesh has more work than time
+          description: >-
+            MQTT messages coalesce or its event loop runs work over 250 ms late: live views lag
+            and new live views wait (docs/operations.md, Capacity).
+
+      - alert: FloorMeshLiveTickSlow
+        expr: >-
+          histogram_quantile(0.95, sum by (le) (rate(floormesh_tick_seconds_bucket{loop="live"}[5m])))
+          > 0.1
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: Live updates take longer than their 100 ms
+          description: "The live tick's 95th percentile is over 100 ms: views lag behind."
+
+      - alert: FloorMeshAlarmNotificationsStuck
+        expr: floormesh_alarm_notifications_undelivered > 0
+        for: 15m
+        labels: { severity: critical }
+        annotations:
+          summary: Alarm notifications are not getting through
+          description: "{{ $value }} notifications waiting for 15 minutes: a channel is down."
+
+      - alert: FloorMeshHistoryBacklog
+        expr: floormesh_history_pending > 50000
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "History of {{ $labels.kind }} is not written fast enough"

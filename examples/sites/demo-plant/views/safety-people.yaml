@@ -1,0 +1,11 @@
+# The safety team's view: people, under pseudonyms, and the zones they are in.
+id: safety-people
+title: Safety – people on the floor
+maps: [demo-plant]
+layers:
+  show: [floor, wall, column, "zone:*", "zone"]
+filters:
+  kinds: [person]
+privacy:
+  persons: anonymized
+visibility: workspace

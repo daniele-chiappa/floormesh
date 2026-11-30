@@ -1,0 +1,116 @@
+# An AGV/AMR, as in the FloorMesh spec (§9): battery, load, faults, danger zones.
+id: agv-generic
+version: 0.1.0
+name: AGV
+match: { kind: agv }
+attributes_schema:
+  {
+    battery: number,
+    load: boolean,
+    lift_height: number,
+    ap: string,
+    ap_rssi: number,
+    ap_candidates: array,
+    target: location,
+  }
+
+parts: [body, beacon, fork, battery]
+
+# Lines to the access point it is associated with, and to the others it hears
+# (drawn by the wifi-association and wifi-candidate link widgets). A view draws
+# them only when it shows the access points too.
+relations:
+  - id: ap
+    to: attributes.ap
+    max: 1
+  - id: ap_candidates
+    to: attributes.ap_candidates # objects: {id, rssi}
+    max: 3
+
+base:
+  view2d:
+    icon: icon.svg
+    size: [1.2, 0.8]
+    size_from: attributes.size # a VDA 5050 factsheet's length and width
+    rotate: true
+    trail: 30s
+    route_from: attributes.route # where its order takes it (VDA 5050)
+  view3d:
+    rotation_offset: 0
+    fallback:
+      generator: agv_box
+      params: { size: [1.2, 0.8, 0.4] }
+      params_from: { size: attributes.size }
+    bindings:
+      "nodes.fork.position.y": attributes.lift_height
+  templates:
+    tooltip: tooltip.html
+    popup: popup.html
+
+states:
+  - id: error
+    priority: 100
+    when: "status == 'error'"
+    parts:
+      beacon: { color: "#e24b4a", effect: blink }
+      body: { color: "#791f1f" }
+    templates: { popup: popup-error.html }
+  - id: low-battery
+    priority: 50
+    when: "attributes.battery < 20"
+    parts:
+      battery: { color: "#ef9f27" }
+  - id: loaded
+    priority: 10
+    when: "attributes.load == true"
+    parts:
+      fork: { color: "#3b7dd8" }
+
+events:
+  - id: danger-zone
+    on: zone.entered
+    when: "event.zone.type == 'danger'"
+    duration: 10s
+    parts:
+      beacon: { color: "#e24b4a", effect: pulse }
+    templates: { popup: popup-danger.html }
+    auto_open: popup
+  - id: offline
+    on: connector.lost
+    duration: until_cleared # cleared by connector.restored
+    view2d: { opacity: 0.4, badge: offline.svg }
+
+# When an AGV stops in error, the server asks the fleet manager why (iteration 11): its answer
+# goes into the AGV's journal of messages. Not more than once a minute for one AGV.
+probes:
+  - id: diagnose
+    when: "status == 'error'"
+    integration: agv-diagnosis
+    cooldown: 1m
+    post: { text: "Diagnosis: {cause}. {advice}", severity: "{severity}" }
+
+# Operators (`entities:operate`) stop and resume an AGV from its window: a command to the
+# vehicle, through the connector it comes from (ADR-0025). They also ask the fleet manager
+# what it thinks of the vehicle: a call to an integration (ADR-0036), its answer shown in
+# the window.
+actions:
+  - id: stop
+    label: Stop
+    when: "status != 'stopped' and status != 'paused'"
+    command: { name: stop } # VDA 5050: the instant action startPause
+    confirm: Stop this vehicle where it is?
+    style: danger
+  - id: resume
+    label: Resume
+    when: "status == 'stopped' or status == 'paused'"
+    command: { name: resume } # stopPause
+    style: primary
+  - id: cancel-order
+    label: Cancel its order
+    when: "attributes.order_id != null"
+    command: { name: cancel_order } # cancelOrder
+    confirm: Cancel this vehicle's order? It stops where it is.
+    style: danger
+  - id: ask-fleet
+    label: Ask the fleet manager
+    call: { integration: agv-diagnosis, message: "{cause}. {advice}" }

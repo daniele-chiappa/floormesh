@@ -1,0 +1,1761 @@
+{
+ "cases": [
+  {
+   "about": "a building turned a quarter and moved: its walls, rooms, doors, what is wholly in it and its lawn; not what lies across it, nor its neighbour",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "outer",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "side": "inside",
+      "thickness": 0.3
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "id": "inner",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "thickness": 0.1
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.3,
+         0.3
+        ],
+        [
+         4.95,
+         0.3
+        ],
+        [
+         4.95,
+         5.7
+        ],
+        [
+         0.3,
+         5.7
+        ],
+        [
+         0.3,
+         0.3
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "room",
+      "layer": "rooms",
+      "generator": "zone",
+      "type": "room",
+      "building": "b1",
+      "number": "1.01"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        2.9
+       ]
+      ]
+     },
+     "properties": {
+      "id": "door",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "inner"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         6,
+         1
+        ],
+        [
+         8.7,
+         1
+        ],
+        [
+         8.7,
+         2.1
+        ],
+        [
+         6,
+         2.1
+        ],
+        [
+         6,
+         1
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "rack",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       7,
+       4
+      ]
+     },
+     "properties": {
+      "id": "lamp",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp",
+      "rotation": 300
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "properties": {
+      "id": "on-the-wall",
+      "layer": "rooms",
+      "generator": "separation"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         8,
+         4
+        ],
+        [
+         14,
+         4
+        ],
+        [
+         14,
+         5
+        ],
+        [
+         8,
+         5
+        ],
+        [
+         8,
+         4
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "agv",
+      "layer": "zone:agv",
+      "generator": "zone",
+      "type": "agv"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10,
+         0
+        ],
+        [
+         14,
+         0
+        ],
+        [
+         14,
+         3
+        ],
+        [
+         10,
+         3
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "lawn",
+      "layer": "outdoor",
+      "generator": "floor",
+      "use": "lawn",
+      "building": "b1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10,
+         3
+        ],
+        [
+         16,
+         3
+        ],
+        [
+         16,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         3
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b2",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        3
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "id": "theirs",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        -2,
+        -2
+       ],
+       [
+        12,
+        -2
+       ]
+      ]
+     },
+     "properties": {
+      "id": "fence",
+      "layer": "walls",
+      "generator": "wall",
+      "join": true
+     }
+    }
+   ],
+   "building": "b1",
+   "group": [
+    "b1",
+    "outer",
+    "inner",
+    "room",
+    "door",
+    "rack",
+    "lamp",
+    "on-the-wall",
+    "lawn"
+   ],
+   "of": {
+    "b1": "b1",
+    "outer": "b1",
+    "inner": "b1",
+    "room": "b1",
+    "door": "b1",
+    "rack": "b1",
+    "lamp": "b1",
+    "on-the-wall": "b1",
+    "agv": null,
+    "lawn": "b1",
+    "b2": "b2",
+    "theirs": "b2",
+    "fence": null
+   },
+   "move": {
+    "dx": 5,
+    "dy": -2,
+    "degrees": 90
+   },
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         13.0,
+         -4.0
+        ],
+        [
+         13.0,
+         6.0
+        ],
+        [
+         7.0,
+         6.0
+        ],
+        [
+         7.0,
+         -4.0
+        ],
+        [
+         13.0,
+         -4.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         13.0,
+         -4.0
+        ],
+        [
+         13.0,
+         6.0
+        ],
+        [
+         7.0,
+         6.0
+        ],
+        [
+         7.0,
+         -4.0
+        ],
+        [
+         13.0,
+         -4.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "outer",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "side": "inside",
+      "thickness": 0.3
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        13.0,
+        1.0
+       ],
+       [
+        7.0,
+        1.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "inner",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "thickness": 0.1
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         12.7,
+         -3.7
+        ],
+        [
+         12.7,
+         0.95
+        ],
+        [
+         7.3,
+         0.95
+        ],
+        [
+         7.3,
+         -3.7
+        ],
+        [
+         12.7,
+         -3.7
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "room",
+      "layer": "rooms",
+      "generator": "zone",
+      "type": "room",
+      "building": "b1",
+      "number": "1.01"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        11.0,
+        1.0
+       ],
+       [
+        10.1,
+        1.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "door",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "inner"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         12.0,
+         2.0
+        ],
+        [
+         12.0,
+         4.7
+        ],
+        [
+         10.9,
+         4.7
+        ],
+        [
+         10.9,
+         2.0
+        ],
+        [
+         12.0,
+         2.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "rack",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       9.0,
+       3.0
+      ]
+     },
+     "properties": {
+      "id": "lamp",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp",
+      "rotation": 30.0
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10.0,
+        -4.0
+       ],
+       [
+        10.0,
+        -1.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "on-the-wall",
+      "layer": "rooms",
+      "generator": "separation"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         13.0,
+         6.0
+        ],
+        [
+         13.0,
+         10.0
+        ],
+        [
+         10.0,
+         10.0
+        ],
+        [
+         10.0,
+         6.0
+        ],
+        [
+         13.0,
+         6.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "lawn",
+      "layer": "outdoor",
+      "generator": "floor",
+      "use": "lawn",
+      "building": "b1"
+     }
+    }
+   ]
+  },
+  {
+   "about": "moved only",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "outer",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "side": "inside",
+      "thickness": 0.3
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "id": "inner",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "thickness": 0.1
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.3,
+         0.3
+        ],
+        [
+         4.95,
+         0.3
+        ],
+        [
+         4.95,
+         5.7
+        ],
+        [
+         0.3,
+         5.7
+        ],
+        [
+         0.3,
+         0.3
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "room",
+      "layer": "rooms",
+      "generator": "zone",
+      "type": "room",
+      "building": "b1",
+      "number": "1.01"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        2.9
+       ]
+      ]
+     },
+     "properties": {
+      "id": "door",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "inner"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         6,
+         1
+        ],
+        [
+         8.7,
+         1
+        ],
+        [
+         8.7,
+         2.1
+        ],
+        [
+         6,
+         2.1
+        ],
+        [
+         6,
+         1
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "rack",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       7,
+       4
+      ]
+     },
+     "properties": {
+      "id": "lamp",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp",
+      "rotation": 300
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "properties": {
+      "id": "on-the-wall",
+      "layer": "rooms",
+      "generator": "separation"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         8,
+         4
+        ],
+        [
+         14,
+         4
+        ],
+        [
+         14,
+         5
+        ],
+        [
+         8,
+         5
+        ],
+        [
+         8,
+         4
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "agv",
+      "layer": "zone:agv",
+      "generator": "zone",
+      "type": "agv"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10,
+         0
+        ],
+        [
+         14,
+         0
+        ],
+        [
+         14,
+         3
+        ],
+        [
+         10,
+         3
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "lawn",
+      "layer": "outdoor",
+      "generator": "floor",
+      "use": "lawn",
+      "building": "b1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10,
+         3
+        ],
+        [
+         16,
+         3
+        ],
+        [
+         16,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         3
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b2",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        3
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "id": "theirs",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        -2,
+        -2
+       ],
+       [
+        12,
+        -2
+       ]
+      ]
+     },
+     "properties": {
+      "id": "fence",
+      "layer": "walls",
+      "generator": "wall",
+      "join": true
+     }
+    }
+   ],
+   "building": "b1",
+   "group": [
+    "b1",
+    "outer",
+    "inner",
+    "room",
+    "door",
+    "rack",
+    "lamp",
+    "on-the-wall",
+    "lawn"
+   ],
+   "of": {
+    "b1": "b1",
+    "outer": "b1",
+    "inner": "b1",
+    "room": "b1",
+    "door": "b1",
+    "rack": "b1",
+    "lamp": "b1",
+    "on-the-wall": "b1",
+    "agv": null,
+    "lawn": "b1",
+    "b2": "b2",
+    "theirs": "b2",
+    "fence": null
+   },
+   "move": {
+    "dx": 0.5,
+    "dy": 0.25,
+    "degrees": 0
+   },
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.5,
+         0.25
+        ],
+        [
+         10.5,
+         0.25
+        ],
+        [
+         10.5,
+         6.25
+        ],
+        [
+         0.5,
+         6.25
+        ],
+        [
+         0.5,
+         0.25
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.5,
+         0.25
+        ],
+        [
+         10.5,
+         0.25
+        ],
+        [
+         10.5,
+         6.25
+        ],
+        [
+         0.5,
+         6.25
+        ],
+        [
+         0.5,
+         0.25
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "outer",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "side": "inside",
+      "thickness": 0.3
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5.5,
+        0.25
+       ],
+       [
+        5.5,
+        6.25
+       ]
+      ]
+     },
+     "properties": {
+      "id": "inner",
+      "layer": "walls",
+      "generator": "wall",
+      "building": "b1",
+      "thickness": 0.1
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.8,
+         0.55
+        ],
+        [
+         5.45,
+         0.55
+        ],
+        [
+         5.45,
+         5.95
+        ],
+        [
+         0.8,
+         5.95
+        ],
+        [
+         0.8,
+         0.55
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "room",
+      "layer": "rooms",
+      "generator": "zone",
+      "type": "room",
+      "building": "b1",
+      "number": "1.01"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5.5,
+        2.25
+       ],
+       [
+        5.5,
+        3.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "door",
+      "layer": "openings",
+      "generator": "door",
+      "wall": "inner"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         6.5,
+         1.25
+        ],
+        [
+         9.2,
+         1.25
+        ],
+        [
+         9.2,
+         2.35
+        ],
+        [
+         6.5,
+         2.35
+        ],
+        [
+         6.5,
+         1.25
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "rack",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       7.5,
+       4.25
+      ]
+     },
+     "properties": {
+      "id": "lamp",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp",
+      "rotation": 300
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.5,
+        3.25
+       ],
+       [
+        3.5,
+        3.25
+       ]
+      ]
+     },
+     "properties": {
+      "id": "on-the-wall",
+      "layer": "rooms",
+      "generator": "separation"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10.5,
+         0.25
+        ],
+        [
+         14.5,
+         0.25
+        ],
+        [
+         14.5,
+         3.25
+        ],
+        [
+         10.5,
+         3.25
+        ],
+        [
+         10.5,
+         0.25
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "lawn",
+      "layer": "outdoor",
+      "generator": "floor",
+      "use": "lawn",
+      "building": "b1"
+     }
+    }
+   ]
+  },
+  {
+   "about": "a wall's arc as drawn: one bowing out of the building stays",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        2,
+        1
+       ],
+       [
+        8,
+        1
+       ]
+      ]
+     },
+     "properties": {
+      "id": "bowed",
+      "layer": "walls",
+      "generator": "wall",
+      "bulges": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        2,
+        5
+       ],
+       [
+        8,
+        5
+       ]
+      ]
+     },
+     "properties": {
+      "id": "slight",
+      "layer": "walls",
+      "generator": "wall",
+      "bulges": [
+       0.1
+      ]
+     }
+    }
+   ],
+   "building": "b1",
+   "group": [
+    "b1",
+    "slight"
+   ],
+   "of": {
+    "b1": "b1",
+    "bowed": null,
+    "slight": "b1"
+   },
+   "move": {
+    "dx": 1,
+    "dy": 0,
+    "degrees": 0
+   },
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         1.0,
+         0.0
+        ],
+        [
+         11.0,
+         0.0
+        ],
+        [
+         11.0,
+         6.0
+        ],
+        [
+         1.0,
+         6.0
+        ],
+        [
+         1.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building",
+      "number": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        3.0,
+        5.0
+       ],
+       [
+        9.0,
+        5.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "slight",
+      "layer": "walls",
+      "generator": "wall",
+      "bulges": [
+       0.1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "about": "an L: what stands in its notch is outside it",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         4
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         4,
+         10
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         6,
+         6
+        ],
+        [
+         8,
+         6
+        ],
+        [
+         8,
+         8
+        ],
+        [
+         6,
+         8
+        ],
+        [
+         6,
+         6
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "in-the-notch",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         1,
+         6
+        ],
+        [
+         3,
+         6
+        ],
+        [
+         3,
+         8
+        ],
+        [
+         1,
+         8
+        ],
+        [
+         1,
+         6
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "in-the-arm",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    }
+   ],
+   "building": "b1",
+   "group": [
+    "b1",
+    "in-the-arm"
+   ],
+   "of": {
+    "b1": "b1",
+    "in-the-notch": null,
+    "in-the-arm": "b1"
+   },
+   "move": {
+    "dx": 0,
+    "dy": 0,
+    "degrees": 45
+   },
+   "moved": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         5.0,
+         -2.071067812
+        ],
+        [
+         12.071067812,
+         5.0
+        ],
+        [
+         9.242640687,
+         7.828427125
+        ],
+        [
+         5.0,
+         3.585786438
+        ],
+        [
+         0.757359313,
+         7.828427125
+        ],
+        [
+         -2.071067812,
+         5.0
+        ],
+        [
+         5.0,
+         -2.071067812
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "b1",
+      "layer": "buildings",
+      "generator": "building"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         1.464466094,
+         2.878679656
+        ],
+        [
+         2.878679656,
+         4.292893219
+        ],
+        [
+         1.464466094,
+         5.707106781
+        ],
+        [
+         0.050252532,
+         4.292893219
+        ],
+        [
+         1.464466094,
+         2.878679656
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "in-the-arm",
+      "layer": "racks",
+      "generator": "rack"
+     }
+    }
+   ]
+  }
+ ]
+}

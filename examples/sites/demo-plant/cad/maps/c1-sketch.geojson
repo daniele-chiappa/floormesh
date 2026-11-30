@@ -1,0 +1,522 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       72.0,
+       0.0
+      ],
+      [
+       72.0,
+       36.0
+      ],
+      [
+       0.0,
+       36.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "cad-floor-hall-a",
+    "name": "Hall A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.0,
+       3.0
+      ],
+      [
+       126.0,
+       3.0
+      ],
+      [
+       126.0,
+       33.0
+      ],
+      [
+       78.0,
+       33.0
+      ],
+      [
+       78.0,
+       3.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "cad-floor-hall-b",
+    "name": "Hall B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.0,
+       15.0
+      ],
+      [
+       78.0,
+       15.0
+      ],
+      [
+       78.0,
+       21.0
+      ],
+      [
+       72.0,
+       21.0
+      ],
+      [
+       72.0,
+       15.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "cad-floor-link",
+    "name": "Link"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.15,
+       0.15
+      ],
+      [
+       71.85,
+       0.15
+      ],
+      [
+       71.85,
+       35.85
+      ],
+      [
+       0.15,
+       35.85
+      ],
+      [
+       0.15,
+       0.15
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "cad-walls-hall-a",
+    "mode": "outline",
+    "thickness": 0.3,
+    "height": 8.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.15,
+       3.15
+      ],
+      [
+       125.85,
+       3.15
+      ],
+      [
+       125.85,
+       32.85
+      ],
+      [
+       78.15,
+       32.85
+      ],
+      [
+       78.15,
+       3.15
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "cad-walls-hall-b",
+    "mode": "outline",
+    "thickness": 0.3,
+    "height": 8.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      71.85,
+      14.85
+     ],
+     [
+      78.15,
+      14.85
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "cad-wall-link-south",
+    "thickness": 0.3,
+    "height": 5.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      71.85,
+      21.15
+     ],
+     [
+      78.15,
+      21.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "cad-wall-link-north",
+    "thickness": 0.3,
+    "height": 5.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.0,
+      0.15
+     ],
+     [
+      14.0,
+      0.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "cad-dock-1",
+    "name": "Dock 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18.0,
+      0.15
+     ],
+     [
+      22.0,
+      0.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "cad-dock-2",
+    "name": "Dock 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.0,
+      0.15
+     ],
+     [
+      30.0,
+      0.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "cad-dock-3",
+    "name": "Dock 3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      34.0,
+      0.15
+     ],
+     [
+      38.0,
+      0.15
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "sectional-door",
+    "id": "cad-dock-4",
+    "name": "Dock 4"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      71.85,
+      15.0
+     ],
+     [
+      71.85,
+      21.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "gate",
+    "id": "cad-gate-link-a",
+    "name": "Link, hall A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.15,
+      21.0
+     ],
+     [
+      78.15,
+      15.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "gate",
+    "id": "cad-gate-link-b",
+    "name": "Link, hall B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.15,
+      6.0
+     ],
+     [
+      0.15,
+      5.0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "cad-door-hall-a",
+    "name": "Hall A, west door"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      100.0,
+      32.85
+     ],
+     [
+      101.0,
+      32.85
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "cad-door-hall-b",
+    "name": "Hall B, north door"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       6.5,
+       11.0
+      ],
+      [
+       63.5,
+       11.0
+      ],
+      [
+       63.5,
+       32.5
+      ],
+      [
+       6.5,
+       32.5
+      ],
+      [
+       6.5,
+       11.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:storage",
+    "generator": "zone",
+    "id": "cad-storage-a",
+    "type": "storage",
+    "name": "Racks"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       45.0,
+       0.6
+      ],
+      [
+       61.0,
+       0.6
+      ],
+      [
+       61.0,
+       5.0
+      ],
+      [
+       45.0,
+       5.0
+      ],
+      [
+       45.0,
+       0.6
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:parking",
+    "generator": "zone",
+    "id": "cad-parking-a",
+    "type": "parking",
+    "name": "Forklift parking"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.0,
+       4.0
+      ],
+      [
+       125.0,
+       4.0
+      ],
+      [
+       125.0,
+       32.0
+      ],
+      [
+       79.0,
+       32.0
+      ],
+      [
+       79.0,
+       4.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:assembly",
+    "generator": "zone",
+    "id": "cad-assembly-b",
+    "type": "assembly",
+    "name": "Assembly"
+   }
+  }
+ ]
+}

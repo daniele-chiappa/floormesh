@@ -1,0 +1,10 @@
+# A stop going on for ten minutes with no reason (ADR-0055): someone gives it from the
+# entity's window (Stops), or the machine says it; the alarm returns as soon as it has one.
+id: stop-unexplained
+title: A stop without its reason
+priority: medium
+scope: entity
+kinds: [workbench, machine]
+when: "metrics.unexplained != null and metrics.unexplained >= 600"
+in_shift: true
+message: "{id} is stopped and nobody has said why"

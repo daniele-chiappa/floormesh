@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60">
+  <rect x="6" y="8" width="62" height="44" rx="10" fill="#5b6b7f" data-part="body"/>
+  <circle cx="34" cy="30" r="11" fill="#1a9641" data-part="antenna"/>
+  <circle cx="34" cy="30" r="4" fill="#ffffff"/>
+  <polygon points="76,30 66,22 66,38" fill="#2f3a46"/>
+</svg>

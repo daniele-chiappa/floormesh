@@ -1,0 +1,15 @@
+# Example Prometheus configuration for FloorMesh (docs/operations.md).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/floormesh.rules.yml
+
+scrape_configs:
+  - job_name: floormesh
+    # scheme: https                      # through the reverse proxy
+    static_configs:
+      - targets: ["floormesh:8000"] # or floormesh.example.com, through the proxy
+    authorization:
+      credentials_file: /etc/prometheus/floormesh_token # the secrets/metrics_token file

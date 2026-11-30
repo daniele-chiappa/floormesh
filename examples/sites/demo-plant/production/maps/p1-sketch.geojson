@@ -1,0 +1,1317 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       90,
+       0
+      ],
+      [
+       90,
+       22
+      ],
+      [
+       80,
+       22
+      ],
+      [
+       80,
+       40
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "floor",
+    "generator": "floor",
+    "id": "p1-floor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      0
+     ],
+     [
+      80,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-south",
+    "height": 6.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      80,
+      0
+     ],
+     [
+      80,
+      22
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-east-yard",
+    "height": 6.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      80,
+      22
+     ],
+     [
+      80,
+      40
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-east",
+    "height": 6.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      80,
+      40
+     ],
+     [
+      0,
+      40
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-north",
+    "height": 6.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      40
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-west",
+    "height": 6.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      39,
+      0
+     ],
+     [
+      41,
+      0
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "entrance",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      80,
+      4
+     ],
+     [
+      80,
+      6
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "yard-door",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      70,
+      40
+     ],
+     [
+      72,
+      40
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "exit-north",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      6,
+      10
+     ],
+     [
+      80,
+      10
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-services",
+    "height": 3.5,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-toilet",
+    "height": 3.5,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      10
+     ],
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-toilet-north",
+    "height": 3.5,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      6,
+      4.4
+     ],
+     [
+      6,
+      5.4
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "toilet-door",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      19,
+      10
+     ],
+     [
+      21,
+      10
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "assembly-door",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      39,
+      10
+     ],
+     [
+      41,
+      10
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "main-door",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      59,
+      10
+     ],
+     [
+      61,
+      10
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "machining-door",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      40,
+      10
+     ],
+     [
+      40,
+      40
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "walls",
+    "generator": "wall",
+    "id": "w-departments",
+    "height": 6.0,
+    "thickness": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      40,
+      24
+     ],
+     [
+      40,
+      26
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "openings",
+    "generator": "door",
+    "id": "between-door",
+    "height": 2.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       44,
+       17
+      ],
+      [
+       58,
+       17
+      ],
+      [
+       58,
+       18
+      ],
+      [
+       44,
+       18
+      ],
+      [
+       44,
+       17
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "rack-m1",
+    "levels": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       62,
+       17
+      ],
+      [
+       76,
+       17
+      ],
+      [
+       76,
+       18
+      ],
+      [
+       62,
+       18
+      ],
+      [
+       62,
+       17
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "racks",
+    "generator": "rack",
+    "id": "rack-m2",
+    "levels": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       6.4,
+       0.4
+      ],
+      [
+       79.6,
+       0.4
+      ],
+      [
+       79.6,
+       9.6
+      ],
+      [
+       6.4,
+       9.6
+      ],
+      [
+       6.4,
+       0.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:walkway",
+    "generator": "zone",
+    "id": "walk-services",
+    "type": "walkway",
+    "name": "Services corridor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.4,
+       10.4
+      ],
+      [
+       39.6,
+       10.4
+      ],
+      [
+       39.6,
+       39.6
+      ],
+      [
+       0.4,
+       39.6
+      ],
+      [
+       0.4,
+       10.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:walkway",
+    "generator": "zone",
+    "id": "walk-assembly",
+    "type": "walkway",
+    "name": "Assembly floor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       40.4,
+       10.4
+      ],
+      [
+       79.6,
+       10.4
+      ],
+      [
+       79.6,
+       39.6
+      ],
+      [
+       40.4,
+       39.6
+      ],
+      [
+       40.4,
+       10.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:walkway",
+    "generator": "zone",
+    "id": "walk-machining",
+    "type": "walkway",
+    "name": "Machining floor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       80.4,
+       0.4
+      ],
+      [
+       89.6,
+       0.4
+      ],
+      [
+       89.6,
+       21.6
+      ],
+      [
+       80.4,
+       21.6
+      ],
+      [
+       80.4,
+       0.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:walkway",
+    "generator": "zone",
+    "id": "walk-yard",
+    "type": "walkway",
+    "name": "Yard"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.4,
+       0.4
+      ],
+      [
+       5.6,
+       0.4
+      ],
+      [
+       5.6,
+       9.6
+      ],
+      [
+       0.4,
+       9.6
+      ],
+      [
+       0.4,
+       0.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "toilet",
+    "type": "amenity",
+    "amenity": "toilet",
+    "name": "Toilet",
+    "people": "hidden"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       30,
+       1
+      ],
+      [
+       34,
+       1
+      ],
+      [
+       34,
+       4
+      ],
+      [
+       30,
+       4
+      ],
+      [
+       30,
+       1
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "coffee",
+    "type": "amenity",
+    "amenity": "coffee",
+    "name": "Coffee"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       44,
+       1
+      ],
+      [
+       56,
+       1
+      ],
+      [
+       56,
+       6
+      ],
+      [
+       44,
+       6
+      ],
+      [
+       44,
+       1
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "break-area",
+    "type": "amenity",
+    "amenity": "break_area",
+    "name": "Break area"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       38.5,
+       0.4
+      ],
+      [
+       41.5,
+       0.4
+      ],
+      [
+       41.5,
+       1.6
+      ],
+      [
+       38.5,
+       1.6
+      ],
+      [
+       38.5,
+       0.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "exit-south",
+    "type": "amenity",
+    "amenity": "exit",
+    "name": "Entrance"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       69,
+       38.4
+      ],
+      [
+       73,
+       38.4
+      ],
+      [
+       73,
+       39.6
+      ],
+      [
+       69,
+       39.6
+      ],
+      [
+       69,
+       38.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "exit-north-zone",
+    "type": "amenity",
+    "amenity": "exit",
+    "name": "Emergency exit"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83,
+       8
+      ],
+      [
+       88,
+       8
+      ],
+      [
+       88,
+       18
+      ],
+      [
+       83,
+       18
+      ],
+      [
+       83,
+       8
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:amenity",
+    "generator": "zone",
+    "id": "muster",
+    "type": "amenity",
+    "amenity": "muster_point",
+    "name": "Muster point"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       10
+      ],
+      [
+       40,
+       10
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       0,
+       10
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "assembly",
+    "type": "area",
+    "name": "Assembly",
+    "level": "department"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       40,
+       10
+      ],
+      [
+       80,
+       10
+      ],
+      [
+       80,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       40,
+       10
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "machining",
+    "type": "area",
+    "name": "Machining",
+    "level": "department"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       2,
+       26
+      ],
+      [
+       19,
+       26
+      ],
+      [
+       19,
+       38
+      ],
+      [
+       2,
+       38
+      ],
+      [
+       2,
+       26
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "cell-a1",
+    "type": "area",
+    "name": "Cell A1",
+    "level": "work_centre"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21,
+       26
+      ],
+      [
+       38,
+       26
+      ],
+      [
+       38,
+       38
+      ],
+      [
+       21,
+       38
+      ],
+      [
+       21,
+       26
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "cell-a2",
+    "type": "area",
+    "name": "Cell A2",
+    "level": "work_centre"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       42,
+       26
+      ],
+      [
+       59,
+       26
+      ],
+      [
+       59,
+       38
+      ],
+      [
+       42,
+       38
+      ],
+      [
+       42,
+       26
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "cell-m1",
+    "type": "area",
+    "name": "Cell M1",
+    "level": "work_centre"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       61,
+       26
+      ],
+      [
+       78,
+       26
+      ],
+      [
+       78,
+       38
+      ],
+      [
+       61,
+       38
+      ],
+      [
+       61,
+       26
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zone:area",
+    "generator": "zone",
+    "id": "cell-m2",
+    "type": "area",
+    "name": "Cell M2",
+    "level": "work_centre"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20,
+     11.2
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "time-clock",
+    "id": "tc-asm",
+    "sources": "reader:TCR-ASM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     60,
+     11.2
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "time-clock",
+    "id": "tc-mac",
+    "sources": "reader:TCR-MAC"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-a1",
+    "sources": "counter:CNT-A1, terminal:TRM-A1, badge:BDG-A1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-a2",
+    "sources": "counter:CNT-A2, terminal:TRM-A2, badge:BDG-A2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-a3",
+    "sources": "counter:CNT-A3, terminal:TRM-A3, badge:BDG-A3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-a4",
+    "sources": "counter:CNT-A4, terminal:TRM-A4, badge:BDG-A4"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-a5",
+    "sources": "counter:CNT-A5, terminal:TRM-A5, badge:BDG-A5"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     46,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-m1",
+    "sources": "counter:CNT-M1, terminal:TRM-M1, badge:BDG-M1",
+    "asset_id": "urn:floormesh:demo:asset:mc500-0117"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     51,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-m2",
+    "sources": "counter:CNT-M2, terminal:TRM-M2, badge:BDG-M2",
+    "asset_id": "urn:floormesh:demo:asset:mc500-0118"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     56,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-m3",
+    "sources": "counter:CNT-M3, terminal:TRM-M3, badge:BDG-M3",
+    "asset_id": "urn:floormesh:demo:asset:mc500-0121"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     66,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-m4",
+    "sources": "counter:CNT-M4, terminal:TRM-M4, badge:BDG-M4",
+    "asset_id": "urn:floormesh:demo:asset:mc300-0042"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73,
+     32.0
+    ]
+   },
+   "properties": {
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "workbench",
+    "id": "wb-m5",
+    "sources": "counter:CNT-M5, terminal:TRM-M5, badge:BDG-M5",
+    "asset_id": "urn:floormesh:demo:asset:mc300-0045"
+   }
+  }
+ ]
+}

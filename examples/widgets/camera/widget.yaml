@@ -1,0 +1,10 @@
+# A security camera: a fixture placed in the editor, usually on a wall or a
+# ceiling (in 3D, it sticks to the surface it is put on and faces away from it).
+id: camera
+version: 0.1.0
+name: Security camera
+parts: [body, lens]
+base:
+  view2d: { icon: icon.svg, size: [0.4, 0.3], rotate: true, trail: 0s }
+  view3d:
+    fallback: { generator: camera, params: { size: [0.3, 0.15, 0.15] } }

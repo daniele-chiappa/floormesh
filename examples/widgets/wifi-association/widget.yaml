@@ -1,0 +1,14 @@
+# The access point an AGV is associated with: a thin dashed line (ADR-0021).
+id: wifi-association
+type: link
+version: 0.1.0
+name: WiFi association
+match: { kind: ap }
+base:
+  line: { color: "#378add", width: 1, unit: px, dash: [4, 3] }
+states:
+  - id: ap-offline
+    priority: 100
+    severity: critical
+    when: "b.status == 'offline'"
+    line: { color: "#e24b4a" }

@@ -1,0 +1,78 @@
+# A siren with its beacon (ADR-0027): it sounds a tone — `continuous`, `intermittent` or
+# `evacuation` — until silenced, and tests itself. Its device reports what it does
+# (`sound`: off, continuous, intermittent, evacuation or test) and its status (`fault`
+# when it knows it is broken); commands go to it through its connector, and it answers.
+#
+# A siren reporting with its own position is drawn as it is (kind `siren`). One drawn on
+# the map, fed by a device without a position, is a fixture:
+#
+#   fixture: { widget: siren, sources: "horn:SIR-1" }
+id: siren
+version: 0.1.0
+name: Siren
+match: { kind: siren }
+attributes_schema:
+  sound: string
+parts: [body, beacon]
+base:
+  view2d: { icon: icon.svg, size: [1.2, 1.2], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: siren } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+  parts: { beacon: { color: "#5d6773" } }
+states:
+  - id: offline
+    priority: 100
+    when: "status == 'offline'"
+    severity: warning
+    parts: { beacon: { color: "#3a4049" }, body: { color: "#5d6773" } }
+  - id: fault
+    priority: 90
+    when: "status == 'fault'"
+    severity: warning
+    parts: { beacon: { color: "#ef9f27", effect: blink } }
+  - id: evacuation
+    priority: 80
+    when: "attributes.sound == 'evacuation'"
+    severity: critical
+    parts: { beacon: { color: "#e24b4a", effect: blink } }
+  - id: sounding
+    priority: 70
+    when: "attributes.sound in ['continuous', 'intermittent']"
+    severity: critical
+    parts: { beacon: { color: "#e24b4a", effect: pulse } }
+  - id: testing
+    priority: 60
+    when: "attributes.sound == 'test'"
+    severity: info
+    parts: { beacon: { color: "#378add", effect: pulse } }
+events:
+  - id: out-of-order
+    on: siren.fault # it did not do what an alarm told it (ADR-0027)
+    duration: 10m
+    parts: { beacon: { color: "#ef9f27", effect: blink } }
+
+station:
+  kind: siren
+  devices:
+    - role: horn
+      attributes: { sound: attributes.sound }
+      status: status
+
+actions:
+  - id: activate
+    label: Sound
+    when: "status != 'offline' and (attributes.sound == 'off' or attributes.sound == null)"
+    fields:
+      - { id: tone, label: Tone, type: choice, options: [continuous, intermittent, evacuation], required: true, initial: intermittent }
+    command: { name: activate, args: { tone: "{tone}" }, role: horn }
+    confirm: Sound this siren?
+    style: danger
+  - id: silence
+    label: Silence
+    when: "attributes.sound != 'off' and attributes.sound != null"
+    command: { name: silence, role: horn }
+    style: primary
+  - id: test
+    label: Test
+    when: "status != 'offline' and (attributes.sound == 'off' or attributes.sound == null)"
+    command: { name: test, role: horn }

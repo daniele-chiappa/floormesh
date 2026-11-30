@@ -1,0 +1,140 @@
+# The scripted agent of the acceptance suite (e2e/i23-agent.spec.ts, ADR-0071;
+# e2e/i24-view-agent.spec.ts, ADR-0072; e2e/i25-view-agent-acts.spec.ts, ADR-0073): the
+# agent service plays it when FLOORMESH_AGENT_SCRIPT names it, calling FloorMesh's MCP
+# tools for real with the conversation's delegated token, and nothing reaches a model.
+# Each test puts a turn's label in its message; `{map}` is the conversation's map, `{view}`
+# its view.
+turns:
+  # From an empty map (its page): a floor, then a hall on it.
+  - when: '[empty]'
+    steps:
+      - say: 'I start with the ground floor.'
+      - call: edit_floors
+        arguments: { map: '{map}', add: [{ id: G, name: Ground floor, height: 6 }] }
+      - pause: 0.3
+      - say: 'Then the hall: its floor, its building and its walls.'
+      - call: edit_features
+        arguments:
+          map: '{map}'
+          floor: G
+          add:
+            - preset: floor
+              id: ground
+              geometry:
+                { type: Polygon, coordinates: [[[0, 0], [40, 0], [40, 20], [0, 20], [0, 0]]] }
+            - preset: buildings
+              id: hall
+              properties: { number: '1' }
+              geometry:
+                { type: Polygon, coordinates: [[[0, 0], [40, 0], [40, 20], [0, 20], [0, 0]]] }
+            - preset: walls
+              id: hall-walls
+              properties: { building: hall, side: inside, thickness: 0.3 }
+              geometry:
+                { type: Polygon, coordinates: [[[0, 0], [40, 0], [40, 20], [0, 20], [0, 0]]] }
+      - pause: 0.3
+      - say: 'Done: a hall of 40 by 20 m on the ground floor. Open the floor to add its racks.'
+
+  # In the editor of the hall's floor: a rack, then a row of them.
+  - when: '[racks]'
+    steps:
+      - say: 'A rack by the north wall,'
+      - call: edit_features
+        arguments:
+          map: '{map}'
+          floor: G
+          add:
+            - preset: racks
+              id: rack-a1
+              geometry:
+                { type: Polygon, coordinates: [[[4, 4], [6.7, 4], [6.7, 5.1], [4, 5.1], [4, 4]]] }
+      - pause: 0.3
+      - say: 'then a row of ten.'
+      - call: arrange
+        arguments:
+          {
+            map: '{map}',
+            floor: G,
+            how: series,
+            ids: [rack-a1],
+            columns: 10,
+            column_step: 2.8,
+            angle: 0,
+            check: false,
+          }
+      - pause: 0.3
+      - say: 'Done: ten racks along the hall.'
+
+  # A turn that keeps working until Stop: a zone, then it waits.
+  - when: '[slow]'
+    steps:
+      - say: 'An office zone first; then I keep thinking.'
+      - call: edit_features
+        arguments:
+          map: '{map}'
+          floor: B1
+          add:
+            - preset: 'zone:office'
+              id: office
+              geometry: { type: Polygon, coordinates: [[[2, 2], [8, 2], [8, 6], [2, 6], [2, 2]]] }
+      - wait_for_stop: true
+
+  # A drawing uploaded with the message.
+  - when: '[drawing]'
+    steps:
+      - say: 'Looking at the drawing you sent.'
+      - call: analyse_drawing
+        arguments: { map: '{map}', file: drawings/rooms.dxf }
+      - say: 'It has its layers and blocks: tell me which to trace.'
+
+  # In a live view (e2e/i24-view-agent.spec.ts, ADR-0072): `{view}` is the conversation's
+  # view, `{map}` its map. It reads the view, then shows what it speaks of.
+  - when: '[where]'
+    steps:
+      - say: 'Looking at what the view shows now.'
+      - call: view_now
+        arguments: { view: '{view}', limit: 20 }
+      - call: view_events
+        arguments: { view: '{view}', entity: AP-01 }
+      - call: show_on_view
+        arguments:
+          view: '{view}'
+          entities: [AP-01, CAB-A]
+          zones: [charging-bay]
+          note: 'AP-01, its cabinet and the charging bay'
+      - pause: 0.3
+      - say: 'AP-01 is by the west wall, wired to CAB-A; the charging bay is in the north east.'
+
+  # It tries to change the map it reads: refused, a view's token reads only.
+  - when: '[write]'
+    steps:
+      - say: 'Trying to draw an office on the map.'
+      - call: edit_features
+        arguments:
+          map: '{map}'
+          floor: A1
+          add:
+            - preset: 'zone:office'
+              geometry: { type: Polygon, coordinates: [[[1, 1], [3, 1], [3, 3], [1, 3], [1, 1]]] }
+      - say: 'I cannot change the map from a view.'
+
+  # A replay: it says what it is told.
+  - when: '[replay]'
+    steps:
+      - say: 'My tools read the view now, not as it was.'
+
+  # It proposes a note on cart-01 (e2e/i25-view-agent-acts.spec.ts, ADR-0073): the call
+  # waits for the person's answer, then the turn goes on.
+  - when: '[note]'
+    steps:
+      - say: 'I can write that on the cart for you.'
+      - call: propose_action
+        arguments:
+          view: '{view}'
+          action:
+            kind: entity_action
+            entity: cart-01
+            action: note
+            fields: { note: 'checked by the agent' }
+          why: 'You asked for a note on the cart.'
+      - say: 'The card says how it went.'

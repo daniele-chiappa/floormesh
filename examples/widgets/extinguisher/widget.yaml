@@ -1,0 +1,9 @@
+# A fire extinguisher: a fixture placed on the map in the editor. Without a
+# `match`, the widget is never chosen for live entities, only where it is named.
+id: extinguisher
+version: 0.1.0
+name: Fire extinguisher
+parts: [body, mark]
+base:
+  view2d: { icon: icon.svg, size: [0.6, 0.6], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: cylinder, parts: { band: mark } } }

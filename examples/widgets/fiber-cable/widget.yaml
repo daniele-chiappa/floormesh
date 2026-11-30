@@ -1,0 +1,15 @@
+# An optical fibre between cabinets (ADR-0021): wider, violet, with a white casing.
+id: fiber-cable
+type: link
+version: 0.1.0
+name: Fibre
+match: { kind: fiber }
+endpoints: [switch, cabinet]
+base:
+  line: { color: "#7a3fb2", width: 3, unit: px, casing: "#ffffff" }
+states:
+  - id: port-down
+    priority: 100
+    severity: critical
+    when: "a.port_state.status == 'down' or b.port_state.status == 'down'"
+    line: { color: "#e24b4a" }

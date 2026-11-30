@@ -1,0 +1,11 @@
+<!-- Top view, front to the right (+x). Parts are tagged with data-part. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+  <g data-part="fork" fill="#5d6773">
+    <rect x="96" y="14" width="24" height="10"/>
+    <rect x="96" y="56" width="24" height="10"/>
+  </g>
+  <rect x="4" y="6" width="94" height="68" rx="8" fill="#d8a31a" data-part="body"/>
+  <rect x="14" y="62" width="40" height="8" fill="#2f9e6e" data-part="battery"/>
+  <circle cx="24" cy="40" r="9" fill="#f2c230" data-part="beacon"/>
+  <polygon points="70,28 88,40 70,52" fill="#3a4049"/>
+</svg>

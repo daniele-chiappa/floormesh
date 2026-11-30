@@ -1,0 +1,27 @@
+# A card (ADR-0038): a box of information people place on the map, its values worked out
+# by the server from its sources. Its attributes hold its content: `title`, `template`
+# (Mustache over `{title, values}`, sanitized like the popups), `sources` and `buttons`
+# (actions of entities of its view); `size` ([width, height] in pixels) and `collapsed`
+# say how it is drawn on the map.
+id: card
+version: 0.1.0
+name: Card
+match: { kind: card }
+attributes_schema:
+  title: string
+  template: string
+  sources: object
+  buttons: array
+  size: array
+  collapsed: boolean
+parts: [body]
+base:
+  view2d: { icon: icon.svg, size: [0.8, 0.8], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: box, params: { size: [0.4, 0.05, 0.3] } } }
+  templates:
+    tooltip: tooltip.html
+    popup: popup.html
+interaction:
+  draggable: true
+  create: true
+  snap: 0.1

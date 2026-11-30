@@ -1,0 +1,16 @@
+# The warehouse (floor W1, iteration 12, ADR-0040): its 2,400 storage locations coloured
+# by what the simulated warehouse system says, the AGVs heading for their tasks'
+# locations (`target`), and a Search panel for codes, articles and vehicles.
+id: warehouse
+title: Warehouse – W1
+maps: [demo-warehouse]
+floors: [W1]
+mode: 2d
+locations: true
+search:
+  entities: true
+  locations: true
+  articles: {}
+privacy:
+  persons: hidden
+visibility: workspace

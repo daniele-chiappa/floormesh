@@ -1,0 +1,110 @@
+# A release from its tag (vX.Y.Z): the production image in the registry with its SBOM,
+# the licences of what it ships checked, and the release with its notes. See
+# CONTRIBUTING.md, "Migrations and releases".
+#
+# It goes on only when the whole acceptance suite passed on the tag's commit (a run of
+# ci.yml, on a push to main, each night or on demand) with no test flaky. Not with
+# `[skip ci]` in that commit's message: Gitea then skips this workflow too.
+#
+# The release is made with the workflow's own token, before the image is pushed. The
+# registry refuses that token: it takes the repository secrets REGISTRY_USER and
+# REGISTRY_TOKEN (a token with write:package). When the push fails, image.yml pushes the
+# image of a tag that has its release.
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+env:
+  COMPOSE_FILES: -f deploy/docker-compose.yml -f deploy/ci/compose.yaml
+
+jobs:
+  release:
+    runs-on: floormesh
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the notes go back to the previous tag
+
+      - name: The forge's address and the image's name, from the server it runs on
+        env:
+          SERVER_URL: ${{ gitea.server_url }}
+          REPOSITORY: ${{ gitea.repository }}
+        run: |
+          url=${SERVER_URL%/}
+          echo "GITEA_URL=$url" >> "$GITHUB_ENV"
+          echo "IMAGE=${url#*://}/$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - name: The tag is the code's version
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          grep -q "^version = \"$version\"" backend/pyproject.toml
+          node -e "process.exit(require('./frontend/package.json').version === '$version' ? 0 : 1)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          # What git says of the tag, before the checkout goes to the containers' user: then
+          # git, as root here, may refuse it ("dubious ownership").
+          echo "COMMIT=$(git rev-parse "$GITHUB_REF_NAME^{commit}")" >> "$GITHUB_ENV"
+          echo "PREVIOUS=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || true)" >> "$GITHUB_ENV"
+          mkdir -p dist
+          chown -R 1000:1000 .
+
+      - name: The whole acceptance suite passed on this commit
+        env:
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_TOKEN: ${{ secrets.CI_READ_TOKEN || gitea.token }}
+        run: node scripts/full-suite-passed.mjs "$COMMIT"
+
+      - name: With no test that needed a retry
+        # A run of the suite on this commit with not one test flaky (passed on its retry),
+        # read from its log: a release does not carry what fails one time in a few.
+        env:
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_TOKEN: ${{ secrets.CI_READ_TOKEN || gitea.token }}
+        run: >-
+          docker compose -p floormesh-ci $COMPOSE_FILES run --rm -T
+          -e GITEA_URL -e GITEA_REPOSITORY -e GITEA_TOKEN
+          tools python3 scripts/ci-flaky.py --commit "$COMMIT" --any
+
+      - name: The production image
+        run: docker build -f deploy/production/Dockerfile -t "$IMAGE:$VERSION" .
+
+      - name: Its SBOM
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/dist:/out"
+          anchore/syft:v1.33.0 "$IMAGE:$VERSION"
+          -o "syft-json=/out/floormesh-$VERSION.syft.json"
+          -o "spdx-json=/out/floormesh-$VERSION.spdx.json"
+
+      - name: The licences of what it ships
+        run: |
+          docker run --rm -v "$PWD/scripts:/scripts:ro" --entrypoint python "$IMAGE:$VERSION" \
+            /scripts/licences.py --dump > dist/python-licences.json
+          docker compose -p floormesh-ci $COMPOSE_FILES run --rm -T tools bash -c \
+            'cd frontend && npx --yes license-checker@25.0.1 --production --json > ../dist/npm-licences.json'
+          docker compose -p floormesh-ci $COMPOSE_FILES run --rm -T tools \
+            python3 scripts/licences.py --python dist/python-licences.json --npm dist/npm-licences.json
+
+      - name: The notes, from the Conventional Commits since the previous tag
+        run: |
+          docker compose -p floormesh-ci $COMPOSE_FILES run --rm -T tools \
+            python3 scripts/changelog.py ${PREVIOUS:+--since "$PREVIOUS"} --version "$VERSION" > dist/notes.md
+
+      - name: The release
+        env:
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_TOKEN: ${{ gitea.token }}
+        run: >-
+          node scripts/gitea-release.mjs "$GITHUB_REF_NAME" dist/notes.md
+          "dist/floormesh-$VERSION.spdx.json" dist/python-licences.json dist/npm-licences.json
+
+      - name: The image in the registry
+        env:
+          REGISTRY_USER: ${{ secrets.REGISTRY_USER }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: scripts/push-image.sh "$IMAGE" "$VERSION"
+
+      - name: Stop the services
+        if: always()
+        run: docker compose -p floormesh-ci $COMPOSE_FILES down --remove-orphans

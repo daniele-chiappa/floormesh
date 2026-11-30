@@ -1,0 +1,25 @@
+# A radio receiver commanding a door or a gate (role `command`): the last command, open, close or stop.
+id: radio-receiver
+version: 0.1.0
+name: Radio receiver
+match: { kind: receiver }
+attributes_schema: { command: string }
+parts: [body, led]
+base:
+  view2d: { icon: icon.svg, size: [0.3, 0.3], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: sensor, params: { size: [0.12, 0.08, 0.04] } } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: opening
+    priority: 10
+    when: "attributes.command == 'open'"
+    parts: { led: { color: "#2f9e6e" } }
+  - id: closing
+    priority: 10
+    when: "attributes.command == 'close'"
+    parts: { led: { color: "#8a8f98" } }
+events:
+  - id: offline
+    on: connector.lost
+    duration: until_cleared
+    view2d: { opacity: 0.4 }

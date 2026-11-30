@@ -1,0 +1,57 @@
+# https://pre-commit.com
+# In this repo the hooks usually run inside the dev container: see CONTRIBUTING.md.
+# The frontend hooks use the frontend's own node_modules (run `npm ci` first when
+# using a native toolchain).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-json
+        # tsconfig files are JSON with comments.
+        exclude: ^frontend/tsconfig[^/]*\.json$
+      - id: check-toml
+      - id: check-yaml
+        # Compose's `!reset` is a tag of its own.
+        exclude: ^deploy/ci/compose\.yaml$
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (frontend)
+        language: system
+        entry: frontend/node_modules/.bin/prettier --write --ignore-unknown --ignore-path frontend/.prettierignore
+        files: ^frontend/
+      - id: oxlint
+        name: oxlint (frontend)
+        language: system
+        entry: bash -c 'cd frontend && exec ./node_modules/.bin/oxlint --fix "${@#frontend/}"' --
+        files: ^frontend/.*\.(ts|mts|vue)$
+        exclude: ^frontend/packages/contracts/src/contracts\.ts$ # generated; oxlint fails when left with no file
+      - id: eslint
+        name: eslint (frontend)
+        language: system
+        entry: bash -c 'cd frontend && exec ./node_modules/.bin/eslint --fix --no-warn-ignored --max-warnings=0 "${@#frontend/}"' --
+        files: ^frontend/.*\.(ts|mts|vue)$
+        exclude: ^frontend/packages/contracts/src/contracts\.ts$

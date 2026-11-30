@@ -1,0 +1,13 @@
+# Where vehicles and people spend their time (ADR-0023): Heatmap → Time spent,
+# and the Analysis tab for the stays in each zone (with a CSV). People are only
+# counted as numbers, and only where at least three of them were.
+id: occupancy
+title: Occupancy – people and vehicles
+visibility: workspace
+maps: [demo-plant]
+floors: [A1]
+filters:
+  kinds: [agv, forklift, cart, person]
+privacy:
+  persons: aggregated
+  min_count: 3

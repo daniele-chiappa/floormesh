@@ -1,0 +1,1046 @@
+{
+ "cases": [
+  {
+   "about": "a straight flight that fits: 20 risers of 0.175 m, treads of 0.28 m",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     5.32,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.28,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       5.32,
+       0.0
+      ],
+      "risers": 20,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      5.32,
+      0
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a longer line: a riser more, until the stride is 0.66 m at most",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 21,
+    "riser": 0.16666666666666666,
+    "going": 0.3,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       6.0,
+       0.0
+      ],
+      "risers": 21,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a line too short: too steep, and the length that would fit",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.21052631578947367,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       4.0,
+       0.0
+      ],
+      "risers": 20,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "steep": true,
+    "length": 5.32
+   }
+  },
+  {
+   "about": "drawn along its left edge: the axis half the width to the left",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     5.32,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "left",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.28,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.6
+      ],
+      "end": [
+       5.32,
+       0.6
+      ],
+      "risers": 20,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0.0,
+      0.6
+     ],
+     [
+      5.32,
+      0.6
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "an L: a square landing at the corner, the treads shared",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3.2,
+     0
+    ],
+    [
+     3.2,
+     3.2
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.2888888888888889,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       2.6,
+       0.0
+      ],
+      "risers": 10,
+      "base": 0.0
+     },
+     {
+      "start": [
+       3.2,
+       0.6000000000000001
+      ],
+      "end": [
+       3.2,
+       3.2
+      ],
+      "risers": 10,
+      "base": 1.75
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        2.6,
+        -0.6
+       ],
+       [
+        3.8000000000000003,
+        -0.6
+       ],
+       [
+        3.8000000000000003,
+        0.6000000000000001
+       ],
+       [
+        2.6,
+        0.6000000000000001
+       ]
+      ],
+      "z": 1.75
+     }
+    ],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      3.2,
+      3.2
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "an L to the right of its line, turning left: the line along its inner edge",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3.8,
+     0
+    ],
+    [
+     3.8,
+     3.8
+    ]
+   ],
+   "width": 1.2,
+   "side": "right",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 23,
+    "riser": 0.15217391304347827,
+    "going": 0.3454545454545454,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       -0.6
+      ],
+      "end": [
+       3.7999999999999994,
+       -0.6
+      ],
+      "risers": 12,
+      "base": 0.0
+     },
+     {
+      "start": [
+       4.3999999999999995,
+       0.34545454545454535
+      ],
+      "end": [
+       4.3999999999999995,
+       3.7999999999999994
+      ],
+      "risers": 11,
+      "base": 1.8260869565217392
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        3.7999999999999994,
+        -1.2
+       ],
+       [
+        4.999999999999999,
+        -1.2
+       ],
+       [
+        4.999999999999999,
+        0.34545454545454535
+       ],
+       [
+        3.7999999999999994,
+        0.34545454545454535
+       ],
+       [
+        3.7999999999999994,
+        0.0
+       ]
+      ],
+      "z": 1.8260869565217392
+     }
+    ],
+    "ends": [
+     [
+      0.0,
+      -0.6
+     ],
+     [
+      4.3999999999999995,
+      3.8
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a U round a well of 10 cm: the middle a landing",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1.3
+    ],
+    [
+     0,
+     1.3
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.26666666666666666,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       2.4,
+       0.0
+      ],
+      "risers": 10,
+      "base": 0.0
+     },
+     {
+      "start": [
+       2.3999999999999995,
+       1.3
+      ],
+      "end": [
+       0.0,
+       1.3
+      ],
+      "risers": 10,
+      "base": 1.75
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        2.4,
+        -0.6
+       ],
+       [
+        3.6,
+        -0.6
+       ],
+       [
+        3.6,
+        1.9
+       ],
+       [
+        2.3999999999999995,
+        1.9
+       ],
+       [
+        2.3999999999999995,
+        0.7000000000000001
+       ],
+       [
+        2.4,
+        0.6
+       ]
+      ],
+      "z": 1.75
+     }
+    ],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1.3
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a U with no well",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1.2
+    ],
+    [
+     0,
+     1.2
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.26666666666666666,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       2.4,
+       0.0
+      ],
+      "risers": 10,
+      "base": 0.0
+     },
+     {
+      "start": [
+       2.3999999999999995,
+       1.2
+      ],
+      "end": [
+       0.0,
+       1.2
+      ],
+      "risers": 10,
+      "base": 1.75
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        2.4,
+        -0.6
+       ],
+       [
+        3.6,
+        -0.6
+       ],
+       [
+        3.6,
+        1.7999999999999998
+       ],
+       [
+        2.3999999999999995,
+        1.7999999999999998
+       ],
+       [
+        2.3999999999999995,
+        0.6
+       ]
+      ],
+      "z": 1.75
+     }
+    ],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1.2
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "three flights round a well, the first and middle ones leaving landing",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "width": 1.0,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 23,
+    "riser": 0.15217391304347827,
+    "going": 0.3333333333333333,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       2.333333333333333,
+       0.0
+      ],
+      "risers": 8,
+      "base": 0.0
+     },
+     {
+      "start": [
+       3.0,
+       0.5
+      ],
+      "end": [
+       3.0,
+       2.5
+      ],
+      "risers": 7,
+      "base": 1.2173913043478262
+     },
+     {
+      "start": [
+       2.333333333333333,
+       3.0
+      ],
+      "end": [
+       0.0,
+       3.0
+      ],
+      "risers": 8,
+      "base": 2.282608695652174
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        2.333333333333333,
+        -0.5
+       ],
+       [
+        3.5,
+        -0.5
+       ],
+       [
+        3.5,
+        0.5
+       ],
+       [
+        2.5,
+        0.5
+       ],
+       [
+        2.333333333333333,
+        0.5
+       ]
+      ],
+      "z": 1.2173913043478262
+     },
+     {
+      "shape": [
+       [
+        3.5,
+        2.5
+       ],
+       [
+        3.5,
+        3.5
+       ],
+       [
+        2.333333333333333,
+        3.5
+       ],
+       [
+        2.333333333333333,
+        2.5
+       ],
+       [
+        2.5,
+        2.5
+       ]
+      ],
+      "z": 2.282608695652174
+     }
+    ],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a bend of 120 degrees: a landing as deep as the corner needs",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3.5,
+     0
+    ],
+    [
+     1.75,
+     3.0310889
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.2734188335241156,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       2.4607695017170403,
+       0.0
+      ],
+      "risers": 10,
+      "base": 0.0
+     },
+     {
+      "start": [
+       2.980384754891008,
+       0.9000000009832261
+      ],
+      "end": [
+       1.7500000000000002,
+       3.0310889
+      ],
+      "risers": 10,
+      "base": 1.75
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        2.4607695017170403,
+        -0.6
+       ],
+       [
+        4.53923048681199,
+        -0.6000000000000001
+       ],
+       [
+        3.4999999965940054,
+        1.200000001966452
+       ],
+       [
+        2.4607695131880103,
+        0.6000000000000001
+       ],
+       [
+        2.4607695017170403,
+        0.6
+       ]
+      ],
+      "z": 1.75
+     }
+    ],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      1.75,
+      3.0310889
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a short first segment: a landing at the foot",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.6
+    ],
+    [
+     5.92,
+     0.6
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.28,
+    "flights": [
+     {
+      "start": [
+       0.5999999999999993,
+       0.6
+      ],
+      "end": [
+       5.92,
+       0.6
+      ],
+      "risers": 20,
+      "base": 0.0
+     }
+    ],
+    "landings": [
+     {
+      "shape": [
+       [
+        0.6,
+        0.0
+       ],
+       [
+        0.5999999999999993,
+        1.2
+       ],
+       [
+        -0.6,
+        1.2
+       ],
+       [
+        -0.6,
+        0.0
+       ]
+      ],
+      "z": 0.0
+     }
+    ],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      5.92,
+      0.6
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a long straight flight two floors up",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     10.64,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 7.0,
+   "stairs": {
+    "risers": 39,
+    "riser": 0.1794871794871795,
+    "going": 0.28,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       10.64,
+       0.0
+      ],
+      "risers": 39,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      10.64,
+      0
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "lower risers asked for",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "riser_max": 0.16,
+   "stairs": {
+    "risers": 22,
+    "riser": 0.1590909090909091,
+    "going": 0.2857142857142857,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       6.0,
+       0.0
+      ],
+      "risers": 22,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "a point repeated, and one the line goes straight on through: one flight",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     5.32,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": {
+    "risers": 20,
+    "riser": 0.175,
+    "going": 0.28,
+    "flights": [
+     {
+      "start": [
+       0.0,
+       0.0
+      ],
+      "end": [
+       5.32,
+       0.0
+      ],
+      "risers": 20,
+      "base": 0.0
+     }
+    ],
+    "landings": [],
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      5.32,
+      0
+     ]
+    ],
+    "steep": false,
+    "length": null
+   }
+  },
+  {
+   "about": "nothing to climb",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 0.0,
+   "stairs": null
+  },
+  {
+   "about": "no room for a flight",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "side": "axis",
+   "rise": 3.5,
+   "stairs": null
+  }
+ ]
+}

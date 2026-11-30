@@ -1,0 +1,618 @@
+{
+ "cases": [
+  {
+   "about": "a wall drawn as its two faces",
+   "elements": [
+    {
+     "id": "A",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "B",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        0.2
+       ],
+       [
+        0,
+        0.2
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [
+    {
+     "id": "A..B",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        0.1
+       ],
+       [
+        10.0,
+        0.1
+       ]
+      ]
+     },
+     "properties": {
+      "id": "A..B",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.2,
+      "height": 3,
+      "join": true
+     }
+    }
+   ],
+   "used": [
+    "A",
+    "B"
+   ],
+   "unpaired": []
+  },
+  {
+   "about": "an L corner: the walls meet on their axes",
+   "elements": [
+    {
+     "id": "O",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "I",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.3,
+        6
+       ],
+       [
+        0.3,
+        0.3
+       ],
+       [
+        10,
+        0.3
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [
+    {
+     "id": "O..I",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.15,
+        0.15
+       ],
+       [
+        10.0,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "O..I",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.3,
+      "height": 3,
+      "join": true
+     }
+    },
+    {
+     "id": "O..I..2",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.15,
+        0.15
+       ],
+       [
+        0.15,
+        6.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "O..I..2",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.3,
+      "height": 3,
+      "join": true
+     }
+    }
+   ],
+   "used": [
+    "O",
+    "I"
+   ],
+   "unpaired": []
+  },
+  {
+   "about": "a T: the partition reaches the outer wall's axis, which meets it there",
+   "elements": [
+    {
+     "id": "W1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "W2a",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0.3
+       ],
+       [
+        4.95,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "W2b",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5.05,
+        0.3
+       ],
+       [
+        10,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "P1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        4.95,
+        0.3
+       ],
+       [
+        4.95,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "P2",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5.05,
+        0.3
+       ],
+       [
+        5.05,
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [
+    {
+     "id": "P1..P2",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5.0,
+        0.15
+       ],
+       [
+        5.0,
+        5.0
+       ]
+      ]
+     },
+     "properties": {
+      "id": "P1..P2",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.1,
+      "height": 3,
+      "join": true
+     }
+    },
+    {
+     "id": "W1..W2a",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        0.15
+       ],
+       [
+        5.0,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "W1..W2a",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.3,
+      "height": 3,
+      "join": true
+     }
+    },
+    {
+     "id": "W1..W2b",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        5.0,
+        0.15
+       ],
+       [
+        10.0,
+        0.15
+       ]
+      ]
+     },
+     "properties": {
+      "id": "W1..W2b",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.3,
+      "height": 3,
+      "join": true
+     }
+    }
+   ],
+   "used": [
+    "W1",
+    "W2a",
+    "W2b",
+    "P1",
+    "P2"
+   ],
+   "unpaired": []
+  },
+  {
+   "about": "three parallel lines: the nearer two make a wall, the third is said",
+   "elements": [
+    {
+     "id": "C0",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "C1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0.1
+       ],
+       [
+        8,
+        0.1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "C2",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0.35
+       ],
+       [
+        8,
+        0.35
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [
+    {
+     "id": "C0..C1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        0.05
+       ],
+       [
+        8.0,
+        0.05
+       ]
+      ]
+     },
+     "properties": {
+      "id": "C0..C1",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.1,
+      "height": 3,
+      "join": true
+     }
+    }
+   ],
+   "used": [
+    "C0",
+    "C1"
+   ],
+   "unpaired": [
+    "C2"
+   ]
+  },
+  {
+   "about": "lines too far apart, and a lone one, are said",
+   "elements": [
+    {
+     "id": "F0",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "F1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0.8
+       ],
+       [
+        8,
+        0.8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "L",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        3
+       ],
+       [
+        4,
+        7
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [],
+   "used": [],
+   "unpaired": [
+    "F0",
+    "F1",
+    "L"
+   ]
+  },
+  {
+   "about": "a wall drawn as its outline",
+   "elements": [
+    {
+     "id": "R",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         5,
+         0.2
+        ],
+        [
+         0,
+         0.2
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [
+    {
+     "id": "R..R",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        0.1
+       ],
+       [
+        5.0,
+        0.1
+       ]
+      ]
+     },
+     "properties": {
+      "id": "R..R",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.2,
+      "height": 3,
+      "join": true
+     }
+    }
+   ],
+   "used": [
+    "R"
+   ],
+   "unpaired": []
+  },
+  {
+   "about": "slightly askew faces, within a degree",
+   "elements": [
+    {
+     "id": "S0",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "S1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0.25
+       ],
+       [
+        10,
+        0.3
+       ]
+      ]
+     }
+    }
+   ],
+   "walls": [
+    {
+     "id": "S0..S1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        0.1375
+       ],
+       [
+        10.0,
+        0.1375
+       ]
+      ]
+     },
+     "properties": {
+      "id": "S0..S1",
+      "layer": "walls",
+      "generator": "wall",
+      "thickness": 0.275,
+      "height": 3,
+      "join": true
+     }
+    }
+   ],
+   "used": [
+    "S0",
+    "S1"
+   ],
+   "unpaired": []
+  }
+ ]
+}

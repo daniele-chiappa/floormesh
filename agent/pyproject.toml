@@ -1,0 +1,63 @@
+[project]
+name = "floormesh-agent"
+version = "0.18.1"
+description = "The agent of FloorMesh's map editor: Claude Code through the Claude Agent SDK, with FloorMesh's MCP server as its only tool (ADR-0071)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.183,<0.3",
+    "httpx2>=2.16",
+    "mcp>=2.3.0,<3",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.15.0",
+    "pyyaml>=6.0.3",
+    "starlette>=0.50",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.54.0",
+    "websockets>=15",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "jsonschema>=4.25",
+    "mypy>=2.3.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.16.9",
+    "types-pyyaml>=6.0",
+    "types-jsonschema>=4.25",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "floormesh_agent"
+module-root = ""
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "S", "ASYNC", "DTZ", "PT", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S107"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["floormesh_agent", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = ["--strict-markers", "--strict-config"]
+xfail_strict = true
+filterwarnings = ["error"]

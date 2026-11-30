@@ -1,0 +1,11 @@
+<h3>{{id}}</h3>
+<dl>
+  <dt>Phase</dt><dd>{{attributes.phase}}{{^attributes.phase}}idle{{/attributes.phase}}{{#attributes.reason}} ({{attributes.reason}}){{/attributes.reason}}</dd>
+  {{#attributes.order}}<dt>Order</dt><dd>{{attributes.order}}{{#attributes.target}} · {{attributes.target}} pieces{{/attributes.target}}</dd>{{/attributes.order}}
+  <dt>Pieces</dt><dd>{{attributes.pieces}}{{^attributes.pieces}}0{{/attributes.pieces}} good{{#attributes.scrap}}, {{attributes.scrap}} scrap{{/attributes.scrap}}</dd>
+  {{#metrics.rate}}<dt>Last 15 min</dt><dd>{{#number}}{{metrics.rate}}{{/number}} an hour</dd>{{/metrics.rate}}
+  {{#metrics.shift_rate}}<dt>This shift</dt><dd>{{#number}}{{metrics.shift_rate}}{{/number}} an hour</dd>{{/metrics.shift_rate}}
+  {{#metrics.vs_shift}}<dt>Against the shift</dt><dd>{{#number}}{{metrics.vs_shift}}{{/number}}×</dd>{{/metrics.vs_shift}}
+  {{#attributes.operator}}<dt>Operator</dt><dd>{{attributes.operator}}</dd>{{/attributes.operator}}
+  <dt>Status</dt><dd>{{status}}</dd>
+</dl>

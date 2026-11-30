@@ -1,0 +1,7 @@
+<h3>{{id}}</h3>
+<dl>
+  <dt>Status</dt><dd>{{status}}</dd>
+  <dt>Access point</dt><dd>{{#attributes.ap}}{{attributes.ap}}{{/attributes.ap}}{{^attributes.ap}}none in reach{{/attributes.ap}}</dd>
+  {{#attributes.ap}}<dt>Signal</dt><dd>{{attributes.ap_rssi}} dBm</dd>{{/attributes.ap}}
+  <dt>Floor</dt><dd>{{position.floor}}</dd>
+</dl>

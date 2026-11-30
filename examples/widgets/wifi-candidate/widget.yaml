@@ -1,0 +1,13 @@
+# Access points an AGV hears besides its own, which it could roam to: dotted,
+# fainter when the signal is weak.
+id: wifi-candidate
+type: link
+version: 0.1.0
+name: WiFi candidate
+match: { kind: ap_candidates }
+base:
+  line: { color: "#8a8f98", width: 1, unit: px, dash: [1, 3], opacity: 0.9 }
+states:
+  - id: weak
+    when: "relation.rssi < -75"
+    line: { opacity: 0.4 }

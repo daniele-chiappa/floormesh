@@ -1,0 +1,56 @@
+# The gates on GitHub's runners: every gate of scripts/check.sh and the pre-commit hooks, run
+# in the development stack as the project's own runner runs them (.gitea/workflows/ci.yml),
+# but for the tests that time code (FLOORMESH_PERFORMANCE=skip): a hosted runner shares its
+# time with others' jobs. The acceptance suite runs on the project's own runner, before a
+# release is tagged; this repository receives each release as a snapshot (ADR-0076).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Docker Compose's own variables: the development stack as CI runs it.
+  COMPOSE_FILE: deploy/docker-compose.yml:deploy/ci/compose.yaml
+  COMPOSE_PROJECT_NAME: floormesh-ci
+
+jobs:
+  gates:
+    name: Gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hand the checkout to the containers' user
+        run: sudo chown -R 1000:1000 .
+
+      - name: Build the development image
+        run: docker compose build tools
+
+      - name: Every gate (scripts/check.sh) but the tests that time code
+        run: >-
+          docker compose run --rm -T
+          -e FLOORMESH_PERFORMANCE=skip tools scripts/check.sh
+
+      - name: The pre-commit hooks
+        run: >-
+          docker compose run --rm -T tools
+          pre-commit run --all-files --show-diff-on-failure
+
+      - name: Stop the services
+        if: always()
+        run: docker compose down --remove-orphans
+
+      - name: Give the checkout back to the runner
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" .

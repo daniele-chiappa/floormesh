@@ -1,0 +1,22 @@
+# A person. What reaches clients depends on the view's privacy setting, enforced
+# by the server: pseudonyms without identifying attributes when anonymized.
+id: person
+version: 0.1.0
+name: Person
+match: { kind: person }
+attributes_schema: { name: string, badge: string, role: string }
+parts: [body, head]
+base:
+  view2d: { icon: icon.svg, size: [0.6, 0.6], rotate: true, trail: 10s }
+  view3d: { fallback: { generator: person } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: maintenance
+    when: "attributes.role == 'maintenance'"
+    parts: { body: { color: "#8a63d2" } }
+events:
+  - id: danger-zone
+    on: zone.entered
+    when: "event.zone.type == 'danger'"
+    duration: 10s
+    parts: { body: { color: "#e24b4a", effect: pulse } }

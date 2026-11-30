@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs the pre-commit framework inside the dev tools container, so the host
+# needs only Docker. Enable once per clone with:
+#
+#   git config core.hooksPath .githooks
+#
+# If you prefer a native toolchain, use `pre-commit install` instead.
+root="$(git rev-parse --show-toplevel)" || exit 1
+exec docker compose --project-directory "$root" -f "$root/compose.yaml" \
+    run --rm -T tools pre-commit run --hook-stage pre-commit

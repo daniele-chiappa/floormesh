@@ -1,0 +1,1470 @@
+{
+ "sketch": [
+  {
+   "id": "rack-1",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10,
+       0
+      ],
+      [
+       12.7,
+       0
+      ],
+      [
+       12.7,
+       1.1
+      ],
+      [
+       10,
+       1.1
+      ],
+      [
+       10,
+       0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "rack-1",
+    "layer": "racks",
+    "generator": "rack",
+    "levels": 5,
+    "level_height": 1.5
+   }
+  },
+  {
+   "id": "door-1",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      0,
+      0.5
+     ],
+     [
+      1.2,
+      0,
+      0.5
+     ]
+    ]
+   },
+   "properties": {
+    "id": "door-1",
+    "layer": "openings",
+    "generator": "door",
+    "sources": [
+     {
+      "entity": "C1",
+      "role": "contact"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fixtures-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.3,
+     4.4
+    ]
+   },
+   "properties": {
+    "id": "fixtures-1",
+    "layer": "fixtures",
+    "generator": "fixture",
+    "widget": "lamp"
+   }
+  },
+  {
+   "id": "cad-9",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       12
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "cad-9",
+    "layer": "zone:storage",
+    "generator": "zone",
+    "type": "storage",
+    "name": "Bay 3"
+   }
+  },
+  {
+   "id": "racks-7",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       8.660254,
+       5
+      ],
+      [
+       5.660254,
+       10.196152
+      ],
+      [
+       -3,
+       5.196152
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "racks-7",
+    "layer": "racks",
+    "generator": "rack",
+    "levels": 4
+   }
+  }
+ ],
+ "drawings": [
+  "racks-2",
+  "openings-2"
+ ],
+ "operations": [
+  {
+   "about": "1 \u00d7 12 at 2.8 m, as the e2e of iteration 15",
+   "op": "series",
+   "ids": [
+    "rack-1"
+   ],
+   "options": {
+    "columns": 12,
+    "column_step": 2.8
+   },
+   "added": [
+    {
+     "id": "racks-1",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         12.8,
+         0.0
+        ],
+        [
+         15.5,
+         0.0
+        ],
+        [
+         15.5,
+         1.1
+        ],
+        [
+         12.8,
+         1.1
+        ],
+        [
+         12.8,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-1",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-3",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         15.6,
+         0.0
+        ],
+        [
+         18.3,
+         0.0
+        ],
+        [
+         18.3,
+         1.1
+        ],
+        [
+         15.6,
+         1.1
+        ],
+        [
+         15.6,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-3",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-4",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         18.4,
+         0.0
+        ],
+        [
+         21.1,
+         0.0
+        ],
+        [
+         21.1,
+         1.1
+        ],
+        [
+         18.4,
+         1.1
+        ],
+        [
+         18.4,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-4",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-5",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         21.2,
+         0.0
+        ],
+        [
+         23.9,
+         0.0
+        ],
+        [
+         23.9,
+         1.1
+        ],
+        [
+         21.2,
+         1.1
+        ],
+        [
+         21.2,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-5",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-6",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         24.0,
+         0.0
+        ],
+        [
+         26.7,
+         0.0
+        ],
+        [
+         26.7,
+         1.1
+        ],
+        [
+         24.0,
+         1.1
+        ],
+        [
+         24.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-6",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-8",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         26.8,
+         0.0
+        ],
+        [
+         29.5,
+         0.0
+        ],
+        [
+         29.5,
+         1.1
+        ],
+        [
+         26.8,
+         1.1
+        ],
+        [
+         26.8,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-8",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-9",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         29.6,
+         0.0
+        ],
+        [
+         32.3,
+         0.0
+        ],
+        [
+         32.3,
+         1.1
+        ],
+        [
+         29.6,
+         1.1
+        ],
+        [
+         29.6,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-9",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-10",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         32.4,
+         0.0
+        ],
+        [
+         35.1,
+         0.0
+        ],
+        [
+         35.1,
+         1.1
+        ],
+        [
+         32.4,
+         1.1
+        ],
+        [
+         32.4,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-10",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-11",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         35.2,
+         0.0
+        ],
+        [
+         37.9,
+         0.0
+        ],
+        [
+         37.9,
+         1.1
+        ],
+        [
+         35.2,
+         1.1
+        ],
+        [
+         35.2,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-11",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-12",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         38.0,
+         0.0
+        ],
+        [
+         40.7,
+         0.0
+        ],
+        [
+         40.7,
+         1.1
+        ],
+        [
+         38.0,
+         1.1
+        ],
+        [
+         38.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-12",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "racks-13",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         40.8,
+         0.0
+        ],
+        [
+         43.5,
+         0.0
+        ],
+        [
+         43.5,
+         1.1
+        ],
+        [
+         40.8,
+         1.1
+        ],
+        [
+         40.8,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-13",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "about": "a grid of 3 \u00d7 2, turned 30\u00b0",
+   "op": "series",
+   "ids": [
+    "rack-1",
+    "fixtures-1"
+   ],
+   "options": {
+    "columns": 3,
+    "rows": 2,
+    "column_step": 3.1,
+    "row_step": 4.25,
+    "angle": 30
+   },
+   "added": [
+    {
+     "id": "racks-1",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         12.684679,
+         1.55
+        ],
+        [
+         15.384679,
+         1.55
+        ],
+        [
+         15.384679,
+         2.65
+        ],
+        [
+         12.684679,
+         2.65
+        ],
+        [
+         12.684679,
+         1.55
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-1",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "fixtures-2",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       5.984679,
+       5.95
+      ]
+     },
+     "properties": {
+      "id": "fixtures-2",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp"
+     }
+    },
+    {
+     "id": "racks-3",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         15.369358,
+         3.1
+        ],
+        [
+         18.069358,
+         3.1
+        ],
+        [
+         18.069358,
+         4.2
+        ],
+        [
+         15.369358,
+         4.2
+        ],
+        [
+         15.369358,
+         3.1
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-3",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "fixtures-3",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       8.669358,
+       7.5
+      ]
+     },
+     "properties": {
+      "id": "fixtures-3",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp"
+     }
+    },
+    {
+     "id": "racks-4",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         7.875,
+         3.680608
+        ],
+        [
+         10.575,
+         3.680608
+        ],
+        [
+         10.575,
+         4.780608
+        ],
+        [
+         7.875,
+         4.780608
+        ],
+        [
+         7.875,
+         3.680608
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-4",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "fixtures-4",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       1.175,
+       8.080608
+      ]
+     },
+     "properties": {
+      "id": "fixtures-4",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp"
+     }
+    },
+    {
+     "id": "racks-5",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10.559679,
+         5.230608
+        ],
+        [
+         13.259679,
+         5.230608
+        ],
+        [
+         13.259679,
+         6.330608
+        ],
+        [
+         10.559679,
+         6.330608
+        ],
+        [
+         10.559679,
+         5.230608
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-5",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "fixtures-5",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       3.859679,
+       9.630608
+      ]
+     },
+     "properties": {
+      "id": "fixtures-5",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp"
+     }
+    },
+    {
+     "id": "racks-6",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         13.244358,
+         6.780608
+        ],
+        [
+         15.944358,
+         6.780608
+        ],
+        [
+         15.944358,
+         7.880608
+        ],
+        [
+         13.244358,
+         7.880608
+        ],
+        [
+         13.244358,
+         6.780608
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-6",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 5,
+      "level_height": 1.5
+     }
+    },
+    {
+     "id": "fixtures-6",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       6.544358,
+       11.180608
+      ]
+     },
+     "properties": {
+      "id": "fixtures-6",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "widget": "lamp"
+     }
+    }
+   ]
+  },
+  {
+   "about": "1 \u00d7 1: nothing",
+   "op": "series",
+   "ids": [
+    "rack-1"
+   ],
+   "options": {
+    "columns": 1,
+    "column_step": 2
+   },
+   "added": []
+  },
+  {
+   "about": "a door copied leaves its devices behind, keeps its height",
+   "op": "duplicate",
+   "ids": [
+    "door-1"
+   ],
+   "options": {
+    "offset": [
+     10.4,
+     -8.4
+    ]
+   },
+   "added": [
+    {
+     "id": "openings-1",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10.4,
+        -8.4,
+        0.5
+       ],
+       [
+        11.6,
+        -8.4,
+        0.5
+       ]
+      ]
+     },
+     "properties": {
+      "id": "openings-1",
+      "layer": "openings",
+      "generator": "door"
+     }
+    }
+   ]
+  },
+  {
+   "about": "a zone split into a row of 4 racks",
+   "op": "rack_row",
+   "ids": [
+    "cad-9"
+   ],
+   "options": {
+    "count": 4,
+    "aisle": 3.2
+   },
+   "row": {
+    "kept": {
+     "id": "cad-9",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         20.0,
+         0.0
+        ],
+        [
+         20.0,
+         0.6
+        ],
+        [
+         0.0,
+         0.6
+        ],
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "cad-9",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 1,
+      "name": "Bay 3"
+     }
+    },
+    "added": [
+     {
+      "id": "racks-1",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          0.0,
+          3.8
+         ],
+         [
+          20.0,
+          3.8
+         ],
+         [
+          20.0,
+          4.4
+         ],
+         [
+          0.0,
+          4.4
+         ],
+         [
+          0.0,
+          3.8
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "id": "racks-1",
+       "layer": "racks",
+       "generator": "rack",
+       "levels": 1,
+       "name": "Bay 3"
+      }
+     },
+     {
+      "id": "racks-3",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          0.0,
+          7.6
+         ],
+         [
+          20.0,
+          7.6
+         ],
+         [
+          20.0,
+          8.2
+         ],
+         [
+          0.0,
+          8.2
+         ],
+         [
+          0.0,
+          7.6
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "id": "racks-3",
+       "layer": "racks",
+       "generator": "rack",
+       "levels": 1,
+       "name": "Bay 3"
+      }
+     },
+     {
+      "id": "racks-4",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          0.0,
+          11.4
+         ],
+         [
+          20.0,
+          11.4
+         ],
+         [
+          20.0,
+          12.0
+         ],
+         [
+          0.0,
+          12.0
+         ],
+         [
+          0.0,
+          11.4
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "id": "racks-4",
+       "layer": "racks",
+       "generator": "rack",
+       "levels": 1,
+       "name": "Bay 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "along the short side",
+   "op": "rack_row",
+   "ids": [
+    "cad-9"
+   ],
+   "options": {
+    "count": 3,
+    "aisle": 2.5,
+    "along": "short"
+   },
+   "row": {
+    "kept": {
+     "id": "cad-9",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         12.0
+        ],
+        [
+         5.0,
+         12.0
+        ],
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "cad-9",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 1,
+      "name": "Bay 3"
+     }
+    },
+    "added": [
+     {
+      "id": "racks-1",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          7.5,
+          0.0
+         ],
+         [
+          7.5,
+          12.0
+         ],
+         [
+          12.5,
+          12.0
+         ],
+         [
+          12.5,
+          0.0
+         ],
+         [
+          7.5,
+          0.0
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "id": "racks-1",
+       "layer": "racks",
+       "generator": "rack",
+       "levels": 1,
+       "name": "Bay 3"
+      }
+     },
+     {
+      "id": "racks-3",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          15.0,
+          0.0
+         ],
+         [
+          15.0,
+          12.0
+         ],
+         [
+          20.0,
+          12.0
+         ],
+         [
+          20.0,
+          0.0
+         ],
+         [
+          15.0,
+          0.0
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "id": "racks-3",
+       "layer": "racks",
+       "generator": "rack",
+       "levels": 1,
+       "name": "Bay 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "a turned rack kept a rack",
+   "op": "rack_row",
+   "ids": [
+    "racks-7"
+   ],
+   "options": {
+    "count": 2,
+    "aisle": 1.4
+   },
+   "row": {
+    "kept": {
+     "id": "racks-7",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         8.660254,
+         5.0
+        ],
+        [
+         7.510254,
+         6.991858
+        ],
+        [
+         -1.15,
+         1.991858
+        ],
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": "racks-7",
+      "layer": "racks",
+      "generator": "rack",
+      "levels": 4
+     }
+    },
+    "added": [
+     {
+      "id": "racks-1",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          -1.85,
+          3.204294
+         ],
+         [
+          6.810254,
+          8.204294
+         ],
+         [
+          5.660254,
+          10.196152
+         ],
+         [
+          -3.0,
+          5.196152
+         ],
+         [
+          -1.85,
+          3.204294
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "id": "racks-1",
+       "layer": "racks",
+       "generator": "rack",
+       "levels": 4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "too narrow",
+   "op": "rack_row",
+   "ids": [
+    "rack-1"
+   ],
+   "options": {
+    "count": 3,
+    "aisle": 1
+   },
+   "row": null
+  },
+  {
+   "about": "no rectangle",
+   "op": "rack_row",
+   "ids": [
+    "door-1"
+   ],
+   "options": {
+    "count": 2,
+    "aisle": 1
+   },
+   "row": null
+  }
+ ],
+ "rectangles": [
+  {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "corners": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       8.660254,
+       5
+      ],
+      [
+       5.660254,
+       10.196152
+      ],
+      [
+       -3,
+       5.196152
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "corners": [
+    [
+     0,
+     0
+    ],
+    [
+     8.660254,
+     5
+    ],
+    [
+     5.660254,
+     10.196152
+    ],
+    [
+     -3,
+     5.196152
+    ]
+   ]
+  },
+  {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4.2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "corners": null
+  },
+  {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "corners": null
+  }
+ ]
+}

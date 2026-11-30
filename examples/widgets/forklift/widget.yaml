@@ -1,0 +1,26 @@
+# A manned forklift tracked by a positioning tag.
+id: forklift
+version: 0.1.0
+name: Forklift
+match: { kind: forklift }
+attributes_schema: { load: boolean, driver: string }
+parts: [body, fork, beacon]
+base:
+  view2d: { icon: icon.svg, size: [2.4, 1.2], rotate: true, trail: 20s }
+  view3d:
+    fallback: { generator: agv_box, params: { size: [2.4, 1.2, 2.1] } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: error
+    priority: 100
+    when: "status == 'error'"
+    parts: { beacon: { color: "#e24b4a", effect: blink } }
+  - id: loaded
+    when: "attributes.load == true"
+    parts: { fork: { color: "#3b7dd8" } }
+events:
+  - id: danger-zone
+    on: zone.entered
+    when: "event.zone.type == 'danger'"
+    duration: 10s
+    parts: { beacon: { color: "#e24b4a", effect: pulse } }

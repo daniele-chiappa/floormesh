@@ -1,0 +1,94 @@
+{
+  "realm": "floormesh-demo",
+  "displayName": "FloorMesh demo (development)",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "groups": [
+    {
+      "name": "plant",
+      "subGroups": [{ "name": "editors" }, { "name": "operators" }, { "name": "viewers" }]
+    },
+    { "name": "floormesh-admins" }
+  ],
+  "users": [
+    {
+      "id": "15600874-cc68-49d7-954a-8cee79ccfe4c",
+      "username": "sso-editor",
+      "enabled": true,
+      "email": "sso-editor@example.com",
+      "emailVerified": true,
+      "firstName": "Sam",
+      "lastName": "Editor",
+      "credentials": [{ "type": "password", "value": "floormesh", "temporary": false }],
+      "groups": ["/plant/editors"]
+    },
+    {
+      "id": "6e64c16e-961d-4843-bd00-a0a773266263",
+      "username": "sso-operator",
+      "enabled": true,
+      "email": "sso-operator@example.com",
+      "emailVerified": true,
+      "firstName": "Robin",
+      "lastName": "Operator",
+      "credentials": [{ "type": "password", "value": "floormesh", "temporary": false }],
+      "groups": ["/plant/operators"]
+    },
+    {
+      "id": "b7df5b8a-a45c-4b46-a1d7-2665d7c6710c",
+      "username": "sso-viewer",
+      "enabled": true,
+      "email": "sso-viewer@example.com",
+      "emailVerified": true,
+      "firstName": "Alex",
+      "lastName": "Viewer",
+      "credentials": [{ "type": "password", "value": "floormesh", "temporary": false }],
+      "groups": ["/plant/viewers"]
+    },
+    {
+      "id": "368686f0-2608-44d3-ad2a-2b2099a0df0d",
+      "username": "sso-admin",
+      "enabled": true,
+      "email": "sso-admin@example.com",
+      "emailVerified": true,
+      "firstName": "Kim",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "floormesh", "temporary": false }],
+      "groups": ["/floormesh-admins", "/plant/viewers"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "floormesh",
+      "name": "FloorMesh (development)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "floormesh-dev-only",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": [],
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "groups",
+            "full.path": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

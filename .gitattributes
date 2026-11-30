@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Binary assets
+*.glb binary
+*.dwg binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Generated files: collapse in diffs, regenerate instead of editing.
+frontend/src/generated/*.ts linguist-generated=true
+contracts/*.schema.json linguist-generated=true
+backend/uv.lock linguist-generated=true
+frontend/package-lock.json linguist-generated=true

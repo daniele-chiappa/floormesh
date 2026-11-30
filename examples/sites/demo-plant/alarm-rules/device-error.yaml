@@ -1,0 +1,10 @@
+# A device says it has an error (its journal of messages, iteration 11): agv-03's faults
+# in the simulator, or a device's `message` with `severity: error` on MQTT.
+id: device-error
+title: A device reported an error
+priority: medium
+scope: event
+on: entity.message
+when: "event.severity in ['error', 'critical']"
+clear_after: 5m
+message: "{id}: {event.text}"

@@ -1,0 +1,512 @@
+{
+  "zone_types": [
+    "danger",
+    "picking",
+    "charging",
+    "storage",
+    "office",
+    "agv",
+    "robot",
+    "walkway",
+    "amenity"
+  ],
+  "wall_types": [
+    {
+      "id": "masonry-30",
+      "name": "Masonry 30 cm",
+      "thickness": 0.3,
+      "height": null,
+      "to_storey": true,
+      "side": "inside",
+      "color": "#a39a8f",
+      "keep_whole": false,
+      "always_low": false,
+      "finish": null,
+      "opacity": null
+    },
+    {
+      "id": "drywall-10",
+      "name": "Drywall 10 cm",
+      "thickness": 0.1,
+      "height": null,
+      "to_storey": true,
+      "side": "centre",
+      "color": "#d6d2ca",
+      "keep_whole": false,
+      "always_low": false,
+      "finish": null,
+      "opacity": null
+    },
+    {
+      "id": "fence-2",
+      "name": "Fence 2 m",
+      "thickness": 0.05,
+      "height": 2.0,
+      "to_storey": false,
+      "side": "centre",
+      "color": "#7a8088",
+      "keep_whole": true,
+      "always_low": false,
+      "finish": null,
+      "opacity": null
+    },
+    {
+      "id": "glass-12",
+      "name": "Glass wall",
+      "thickness": 0.12,
+      "height": null,
+      "to_storey": true,
+      "side": "centre",
+      "color": "#9ec5e8",
+      "keep_whole": true,
+      "always_low": false,
+      "finish": null,
+      "opacity": 0.35
+    },
+    {
+      "id": "sandwich-10",
+      "name": "Sandwich panel 10 cm",
+      "thickness": 0.1,
+      "height": null,
+      "to_storey": true,
+      "side": "inside",
+      "color": "#c3c9cf",
+      "keep_whole": false,
+      "always_low": false,
+      "finish": null,
+      "opacity": null
+    },
+    {
+      "id": "concrete-20",
+      "name": "Concrete 20 cm",
+      "thickness": 0.2,
+      "height": null,
+      "to_storey": true,
+      "side": "centre",
+      "color": "#8f9396",
+      "keep_whole": false,
+      "always_low": false,
+      "finish": null,
+      "opacity": null
+    },
+    {
+      "id": "brick-25",
+      "name": "Exposed brick 25 cm",
+      "thickness": 0.25,
+      "height": null,
+      "to_storey": true,
+      "side": "inside",
+      "color": "#b5653f",
+      "keep_whole": false,
+      "always_low": false,
+      "finish": "brick",
+      "opacity": null
+    }
+  ],
+  "profiles": [
+    {
+      "id": "person",
+      "name": "Person",
+      "kind": "person",
+      "speed": null,
+      "max_slope": null,
+      "stairs": null,
+      "width": null,
+      "length": null,
+      "clearance": null,
+      "lanes": null
+    },
+    {
+      "id": "wheelchair",
+      "name": "Wheelchair",
+      "kind": "person",
+      "speed": null,
+      "max_slope": 0.08,
+      "stairs": false,
+      "width": null,
+      "length": null,
+      "clearance": null,
+      "lanes": null
+    }
+  ],
+  "vehicle_clearance": 0.1,
+  "floor_uses": [
+    {
+      "id": "lawn",
+      "color": "#8db86b",
+      "pattern": "grass"
+    },
+    {
+      "id": "courtyard",
+      "color": "#d8d3c6",
+      "pattern": null
+    },
+    {
+      "id": "yard",
+      "color": "#c4c3be",
+      "pattern": null
+    },
+    {
+      "id": "dock",
+      "color": "#cbc3b2",
+      "pattern": null
+    },
+    {
+      "id": "parking",
+      "color": "#b9bab6",
+      "pattern": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "floor",
+      "label": "Floor",
+      "layer": "floor",
+      "generator": "floor",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "walls",
+      "label": "Walls",
+      "layer": "walls",
+      "generator": "wall",
+      "kinds": [
+        "line",
+        "polygon"
+      ],
+      "properties": {
+        "height": 3,
+        "thickness": 0.2
+      }
+    },
+    {
+      "id": "buildings",
+      "label": "Buildings",
+      "layer": "buildings",
+      "generator": "building",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "room-separations",
+      "label": "Room separations",
+      "layer": "rooms",
+      "generator": "separation",
+      "kinds": [
+        "line"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor area",
+      "layer": "outdoor",
+      "generator": "floor",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "use": "courtyard"
+      }
+    },
+    {
+      "id": "lawn",
+      "label": "Lawn",
+      "layer": "outdoor",
+      "generator": "floor",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "use": "lawn"
+      }
+    },
+    {
+      "id": "racks",
+      "label": "Racks",
+      "layer": "racks",
+      "generator": "rack",
+      "kinds": [
+        "polygon",
+        "line"
+      ],
+      "properties": {
+        "levels": 1
+      }
+    },
+    {
+      "id": "zone:danger",
+      "label": "Zone: danger",
+      "layer": "zone:danger",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "danger"
+      }
+    },
+    {
+      "id": "zone:picking",
+      "label": "Zone: picking",
+      "layer": "zone:picking",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "picking"
+      }
+    },
+    {
+      "id": "zone:charging",
+      "label": "Zone: charging",
+      "layer": "zone:charging",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "charging"
+      }
+    },
+    {
+      "id": "zone:storage",
+      "label": "Zone: storage",
+      "layer": "zone:storage",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "storage"
+      }
+    },
+    {
+      "id": "zone:office",
+      "label": "Zone: office",
+      "layer": "zone:office",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "office"
+      }
+    },
+    {
+      "id": "zone:agv",
+      "label": "Zone: agv",
+      "layer": "zone:agv",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "agv"
+      }
+    },
+    {
+      "id": "zone:robot",
+      "label": "Zone: robot",
+      "layer": "zone:robot",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "robot"
+      }
+    },
+    {
+      "id": "zone:walkway",
+      "label": "Zone: walkway",
+      "layer": "zone:walkway",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "walkway"
+      }
+    },
+    {
+      "id": "zone:amenity",
+      "label": "Zone: amenity",
+      "layer": "zone:amenity",
+      "generator": "zone",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {
+        "type": "amenity"
+      }
+    },
+    {
+      "id": "fixtures",
+      "label": "Fixtures",
+      "layer": "fixtures",
+      "generator": "fixture",
+      "kinds": [
+        "point"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "locations",
+      "label": "Locations",
+      "layer": "locations",
+      "generator": "location",
+      "kinds": [
+        "polygon",
+        "point"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "trays",
+      "label": "Cable trays",
+      "layer": "trays",
+      "generator": "tray",
+      "kinds": [
+        "line"
+      ],
+      "properties": {
+        "width": 0.3,
+        "base_z": 3
+      }
+    },
+    {
+      "id": "doors",
+      "label": "Doors",
+      "layer": "openings",
+      "generator": "door",
+      "kinds": [
+        "line",
+        "point"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "gates",
+      "label": "Gates",
+      "layer": "openings",
+      "generator": "gate",
+      "kinds": [
+        "line",
+        "point"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "sectional-doors",
+      "label": "Sectional doors",
+      "layer": "openings",
+      "generator": "sectional-door",
+      "kinds": [
+        "line",
+        "point"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "windows",
+      "label": "Windows",
+      "layer": "openings",
+      "generator": "window",
+      "kinds": [
+        "line",
+        "point"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "stairs",
+      "label": "Stairs",
+      "layer": "stairs",
+      "generator": "stairs",
+      "kinds": [
+        "line"
+      ],
+      "properties": {
+        "width": 1.2
+      }
+    },
+    {
+      "id": "ramps",
+      "label": "Ramps",
+      "layer": "ramps",
+      "generator": "ramp",
+      "kinds": [
+        "line"
+      ],
+      "properties": {
+        "width": 1.5
+      }
+    },
+    {
+      "id": "elevators",
+      "label": "Elevators",
+      "layer": "elevators",
+      "generator": "elevator",
+      "kinds": [
+        "polygon"
+      ],
+      "properties": {}
+    },
+    {
+      "id": "markings",
+      "label": "Lines and markings",
+      "layer": "markings",
+      "generator": "passthrough",
+      "kinds": [
+        "line",
+        "polygon"
+      ],
+      "properties": {}
+    }
+  ],
+  "layer_rules": [
+    {
+      "match": "(?i)^(walls?|muri|a-wall)$",
+      "generator": "wall",
+      "params": {
+        "height": 4.5,
+        "thickness": 0.2
+      }
+    },
+    {
+      "match": "(?i)^racks?$",
+      "generator": "rack",
+      "params": {
+        "levels": 5,
+        "level_height": 1.2,
+        "depth": 1.1
+      }
+    },
+    {
+      "match": "(?i)^zone[:_-](?P<type>\\w+)$",
+      "generator": "zone",
+      "params": {
+        "opacity": 0.3
+      }
+    },
+    {
+      "match": "(?i)^floor$",
+      "generator": "floor"
+    },
+    {
+      "match": "(?i)^(anchors|a-anno)$",
+      "generator": "ignore"
+    },
+    {
+      "match": ".*",
+      "generator": "passthrough"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+ "runs_of_segment": [
+  {
+   "start": [
+    0,
+    0
+   ],
+   "end": [
+    10,
+    0
+   ],
+   "depth": 1.1,
+   "run": {
+    "origin": [
+     0.0,
+     -0.55
+    ],
+    "theta": 0.0,
+    "length": 10.0,
+    "depth": 1.1
+   }
+  },
+  {
+   "start": [
+    2.5,
+    7.25
+   ],
+   "end": [
+    -4.75,
+    1.5
+   ],
+   "depth": 2.2,
+   "run": {
+    "origin": [
+     1.816,
+     8.112
+    ],
+    "theta": -2.471071,
+    "length": 9.253,
+    "depth": 2.2
+   }
+  },
+  {
+   "start": [
+    1,
+    1
+   ],
+   "end": [
+    1,
+    1
+   ],
+   "depth": 1,
+   "run": null
+  },
+  {
+   "start": [
+    0.0005,
+    0.0015
+   ],
+   "end": [
+    3.3335,
+    4.4445
+   ],
+   "depth": 0.95,
+   "run": {
+    "origin": [
+     0.38,
+     -0.284
+    ],
+    "theta": 0.927187,
+    "length": 5.554,
+    "depth": 0.95
+   }
+  }
+ ],
+ "runs_of_ring": [
+  {
+   "about": "along x, its front at the bottom",
+   "ring": [
+    [
+     0,
+     0
+    ],
+    [
+     2.7,
+     0
+    ],
+    [
+     2.7,
+     1.1
+    ],
+    [
+     0,
+     1.1
+    ]
+   ],
+   "run": {
+    "origin": [
+     0.0,
+     0.0
+    ],
+    "theta": 0.0,
+    "length": 2.7,
+    "depth": 1.1
+   }
+  },
+  {
+   "about": "clockwise",
+   "ring": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1.1
+    ],
+    [
+     2.7,
+     1.1
+    ],
+    [
+     2.7,
+     0
+    ]
+   ],
+   "run": {
+    "origin": [
+     0.0,
+     0.0
+    ],
+    "theta": 0.0,
+    "length": 2.7,
+    "depth": 1.1
+   }
+  },
+  {
+   "about": "turned 30\u00b0",
+   "ring": [
+    [
+     0,
+     0
+    ],
+    [
+     8.660254,
+     5
+    ],
+    [
+     5.660254,
+     10.196152
+    ],
+    [
+     -3,
+     5.196152
+    ]
+   ],
+   "run": {
+    "origin": [
+     0.0,
+     0.0
+    ],
+    "theta": 0.523599,
+    "length": 10.0,
+    "depth": 6.0
+   }
+  },
+  {
+   "about": "a square: the edge most along +x",
+   "ring": [
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "run": {
+    "origin": [
+     5.0,
+     5.0
+    ],
+    "theta": 0.0,
+    "length": 2.0,
+    "depth": 2.0
+   }
+  },
+  {
+   "about": "not a rectangle",
+   "ring": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     1,
+     2.5
+    ]
+   ],
+   "run": {
+    "origin": [
+     0.0,
+     0.0
+    ],
+    "theta": 0.0,
+    "length": 6.0,
+    "depth": 2.5
+   }
+  }
+ ],
+ "bays": [
+  {
+   "length": 10,
+   "width": 2.7,
+   "bays": 4
+  },
+  {
+   "length": 2.7,
+   "width": 2.7,
+   "bays": 1
+  },
+  {
+   "length": 4.05,
+   "width": 2.7,
+   "bays": 1
+  },
+  {
+   "length": 0.2,
+   "width": 2.7,
+   "bays": 1
+  },
+  {
+   "length": 5000,
+   "width": 1,
+   "bays": 1000
+  }
+ ],
+ "level_bottoms": [
+  {
+   "heights": [
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "bottoms": [
+    0.0,
+    1.5,
+    3.0,
+    4.5,
+    6.0
+   ],
+   "height": 7.5
+  },
+  {
+   "heights": [
+    0.3,
+    1.2,
+    1.15
+   ],
+   "bottoms": [
+    0.0,
+    0.3,
+    1.5
+   ],
+   "height": 2.65
+  },
+  {
+   "heights": [],
+   "bottoms": [],
+   "height": 0.0
+  },
+  {
+   "heights": [
+    0.1,
+    0.2
+   ],
+   "bottoms": [
+    0.0,
+    0.1
+   ],
+   "height": 0.3
+  }
+ ],
+ "codes": [
+  {
+   "about": "aisle, column, level",
+   "structure": {
+    "bays": 3,
+    "levels": 2,
+    "slots": 1,
+    "sides": 1
+   },
+   "settings": {
+    "pattern": "{aisle}-{column:02}-{level}",
+    "aisle": "A"
+   },
+   "rack": "R1",
+   "codes": [
+    "A-01-1",
+    "A-01-2",
+    "A-02-1",
+    "A-02-2",
+    "A-03-1",
+    "A-03-2"
+   ],
+   "problems": []
+  },
+  {
+   "about": "two sides, serpentine, letters",
+   "structure": {
+    "bays": 2,
+    "levels": 2,
+    "slots": 2,
+    "sides": 2
+   },
+   "settings": {
+    "pattern": "{aisle}{column:02}{level:A}{slot}",
+    "aisle": "B",
+    "aisle_b": "C",
+    "numbering": "serpentine"
+   },
+   "rack": "R2",
+   "codes": [
+    "B01A1",
+    "B01A2",
+    "B01B1",
+    "B01B2",
+    "B02A1",
+    "B02A2",
+    "B02B1",
+    "B02B2",
+    "C04A2",
+    "C04A1",
+    "C04B2",
+    "C04B1",
+    "C03A2",
+    "C03A1",
+    "C03B2",
+    "C03B1"
+   ],
+   "problems": []
+  },
+  {
+   "about": "reverse, a row's second run, odd columns",
+   "structure": {
+    "bays": 2,
+    "levels": 1,
+    "slots": 1,
+    "sides": 1
+   },
+   "settings": {
+    "pattern": "{rack}.{column}",
+    "numbering": "reverse",
+    "first_column": 1,
+    "column_step": 2
+   },
+   "rack": "R3",
+   "start": 2,
+   "total": 5,
+   "codes": [
+    "R3.5",
+    "R3.3"
+   ],
+   "problems": []
+  },
+  {
+   "about": "a code set by hand, an optional part",
+   "structure": {
+    "bays": 2,
+    "levels": 2,
+    "slots": 1,
+    "sides": 1
+   },
+   "settings": {
+    "pattern": "{aisle}-{bay}{side?}",
+    "aisle": "D",
+    "codes": [
+     "1/2/1/1=DOCK"
+    ]
+   },
+   "rack": "R4",
+   "codes": [
+    "D-1",
+    "DOCK",
+    "D-2",
+    "D-2"
+   ],
+   "problems": [
+    "codes given to several slots: 'D-2'"
+   ]
+  }
+ ]
+}

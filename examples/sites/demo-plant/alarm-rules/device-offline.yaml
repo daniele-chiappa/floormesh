@@ -1,0 +1,11 @@
+# A device that should be heard from now and is silent: offline by its widget's
+# presence (ADR-0037), expected always or during its place's shifts. Medium: no siren
+# sounds for it (high and urgent alarms sound their place's sirens, alarms.yaml).
+id: device-offline
+title: A device went silent
+priority: medium
+scope: entity
+when: "status == 'offline' and presence.expected"
+delay: 30s
+clear_delay: 5s
+message: "{id} has not been heard from since {presence.offline_since}"

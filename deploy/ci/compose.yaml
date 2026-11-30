@@ -1,0 +1,66 @@
+# The development stack as CI runs it (.gitea/workflows/ci.yml), next to a developer's
+# own stack on the same machine: under another project name (`-p floormesh-ci`), with no
+# port published on the host, and an image of its own, built with the default uid 1000
+# that owns the runner's checkout.
+#
+#   docker compose -p floormesh-ci -f deploy/docker-compose.yml -f deploy/ci/compose.yaml \
+#     run --rm -T tools scripts/check.sh
+services:
+  backend:
+    image: "floormesh-ci:latest"
+    ports: !reset []
+    # Two months of hourly totals made up while the suite starts, not the development
+    # stack's year, whose writes would weigh on the first tests (ADR-0048): enough for the
+    # demo's baselines, a month of reference before the intervention (i13-energy).
+    environment: { FLOORMESH_HISTORY_TOTALS_BACKFILL: 60d }
+  frontend: { image: "floormesh-ci:latest", ports: !reset [] }
+  tools: { image: "floormesh-ci:latest" }
+  postgres: { ports: !reset [] }
+  rustfs: { ports: !reset [] }
+  redis: { ports: !reset [] }
+  mosquitto: { ports: !reset [] }
+  keycloak: { ports: !reset [] }
+  token-service: { image: "floormesh-ci:latest", ports: !reset [] }
+  modbus-emulator: { image: "floormesh-ci:latest" }
+  aas-emulator: { image: "floormesh-ci:latest" }
+  opcua-emulator: { image: "floormesh-ci:latest" }
+  vda5050-emulator: { image: "floormesh-ci:latest" }
+  # The editor's agent plays the acceptance suite's script: no model, no credentials.
+  agent:
+    image: "floormesh-agent:ci"
+    environment: { FLOORMESH_AGENT_SCRIPT: /etc/floormesh-agent/e2e.yaml }
+
+  # The acceptance suite's browser (scripts/acceptance.sh), next to the stack: it reaches
+  # the web client at http://frontend:5173 and Keycloak at http://keycloak:8080.
+  playwright:
+    image: mcr.microsoft.com/playwright:v${FLOORMESH_PLAYWRIGHT_VERSION:-1.64.1}-noble
+    profiles: [e2e]
+    init: true
+    ipc: host # Chromium needs a large /dev/shm
+    security_opt: [seccomp=unconfined] # its sandbox, without a seccomp profile of its own
+    user: pwuser
+    working_dir: /home/pwuser
+    command:
+      - npx
+      - --yes
+      - playwright@${FLOORMESH_PLAYWRIGHT_VERSION:-1.64.1}
+      - run-server
+      - --port=4000
+      - --host=0.0.0.0
+    healthcheck: # listening once npx has fetched Playwright: the suite waits for it
+      test: [CMD, node, -e, "require('net').connect(4000, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  # The acceptance suite's intranet on FloorMesh's site (site.conf): the browser opens
+  # FloorMesh at http://site:5173 and the example intranet at http://site:8190.
+  site:
+    image: nginx:1.29-alpine
+    profiles: [e2e]
+    volumes: [./ci/site.conf:/etc/nginx/conf.d/default.conf:ro]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8191/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

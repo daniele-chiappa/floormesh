@@ -1,0 +1,133 @@
+# A workbench (ADR-0025): drawn on the map as a fixture, it is a live entity fed by its
+# devices by role. The counter says how many pieces were made and scrapped, the badge
+# reader who is logged in; the phase and the order are set from its window, by operators
+# (`entities:operate`), unless a terminal reports them.
+#
+#   fixture: { widget: workbench, sources: "counter:CNT-1, badge:BDG-1" }
+id: workbench
+version: 0.1.0
+name: Workbench
+match: { kind: workbench }
+attributes_schema:
+  phase: string
+  order: string
+  target: number
+  pieces: number
+  scrap: number
+  reason: string
+  cycle_time: number
+  operator: person # shown as the view shows people; never kept in the history
+parts: [body, screen, light]
+base:
+  view2d: { icon: icon.svg, size: [1.6, 0.8], rotate: true, trail: 0s }
+  view3d: { fallback: { generator: workbench, params: { size: [1.6, 0.8] } } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: offline
+    priority: 100
+    when: "status == 'offline'"
+    severity: warning
+    parts: { light: { color: "#5d6773" }, screen: { color: "#5d6773" } }
+  - id: alarm # an alarm about it nobody took in charge yet (ADR-0027)
+    priority: 80
+    when: "alarm.active and not alarm.acknowledged"
+    severity: critical
+    parts: { screen: { color: "#e24b4a", effect: blink } }
+  - id: stopped
+    priority: 60
+    when: "attributes.phase == 'stopped'"
+    severity: warning
+    parts: { light: { color: "#e24b4a", effect: blink } }
+  - id: slow
+    priority: 50
+    when: "attributes.phase == 'running' and metrics.vs_shift != null and metrics.vs_shift < 0.7"
+    severity: warning
+    parts: { light: { color: "#ef9f27" } }
+  - id: running
+    priority: 10
+    when: "attributes.phase == 'running'"
+    parts: { light: { color: "#2f9e6e" }, screen: { color: "#2f9e6e" } }
+  - id: setup
+    priority: 5
+    when: "attributes.phase == 'setup'"
+    parts: { light: { color: "#378add" } }
+
+aas: { export: true } # served by views as an Asset Administration Shell (ADR-0049)
+station:
+  kind: workbench
+  devices:
+    - role: counter
+      attributes: { pieces: attributes.count, scrap: attributes.scrap }
+      status: status
+    - role: terminal
+      attributes: { phase: attributes.phase, order: attributes.order, reason: attributes.reason, cycle_time: attributes.cycle_time }
+    - role: badge
+      attributes: { operator: attributes.badge }
+
+# Worked out by the server (ADR-0026), on productive time only: breaks do not count.
+metrics:
+  - { id: rate, kind: rate, of: attributes.pieces, window: 15m, productive: true }
+  - { id: shift_rate, kind: rate, of: attributes.pieces, window: shift, productive: true }
+  - { id: vs_shift, kind: ratio, ratio: [rate, shift_rate] }
+  - { id: made, kind: sum, of: attributes.pieces, window: shift }
+  - { id: scrapped, kind: sum, of: attributes.scrap, window: shift }
+  - { id: running, kind: time_in, when: "attributes.phase == 'running'", window: 1h, productive: true }
+  - { id: stops, kind: count, when: "attributes.phase == 'stopped'", window: shift }
+
+# Pieces by the hour, kept for years (ADR-0048): what energy is per.
+totals:
+  - { id: pieces, of: attributes.pieces, unit: pieces }
+  - { id: scrap, of: attributes.scrap, unit: pieces }
+
+# Its time in each state, by the hour, and its OEE (ADR-0055, docs/oee.md): a stop's
+# reason is the one its window asks for; the ideal cycle the order's, or a minute.
+oee:
+  running: "attributes.phase == 'running'"
+  setup: "attributes.phase == 'setup'"
+  stopped: "attributes.phase == 'stopped'"
+  reason: attributes.reason
+  pieces: pieces
+  scrap: scrap
+  cycle: 60s
+  cycle_of: attributes.cycle_time
+  reasons:
+    - { id: material, label: Material, category: material }
+    - { id: tooling, label: Tooling, category: tooling }
+    - { id: quality, label: Quality, category: quality }
+    - { id: breakdown, label: Breakdown, category: breakdown }
+    - { id: other, label: Other, category: other }
+
+actions:
+  - id: setup
+    label: Set up an order
+    when: "attributes.phase != 'running' and attributes.phase != 'setup'"
+    fields:
+      - { id: order, label: Order, type: string, required: true }
+      - { id: target, label: Pieces to make, type: integer, min: 1, max: 100000 }
+    set: { phase: setup, order: "{order}", target: "{target}", reason: null }
+  - id: start
+    label: Start
+    when: "attributes.phase == 'setup' or attributes.phase == 'stopped' or attributes.phase == 'paused'"
+    set: { phase: running }
+    style: primary
+  - id: pause
+    label: Pause
+    when: "attributes.phase == 'running'"
+    set: { phase: paused }
+  - id: stop
+    label: Stop (a problem)
+    when: "attributes.phase == 'running'"
+    fields:
+      - { id: why, label: Why, type: choice, options: [material, tooling, quality, breakdown, other], required: true }
+    set: { phase: stopped, reason: "{why}" }
+    style: danger
+  - id: finish
+    label: Finish the order
+    when: "attributes.phase == 'running' or attributes.phase == 'paused'"
+    confirm: Close this order?
+    set: { phase: done }
+  - id: reset
+    label: Reset the counter
+    when: "attributes.phase != 'running'"
+    command: { name: reset, role: counter }
+    confirm: Set the counter back to zero?

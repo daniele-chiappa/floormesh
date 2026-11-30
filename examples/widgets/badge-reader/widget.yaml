@@ -1,0 +1,17 @@
+# A badge reader (ADR-0025): the device of a time clock or of a workbench. The badge it
+# read names someone: shown as views show people, never kept in the history.
+id: badge-reader
+version: 0.1.0
+name: Badge reader
+match: { kind: badge_reader }
+attributes_schema:
+  badge: person
+  direction: string
+  result: string
+  reason: string
+  at: string
+parts: [body, screen, pad, light]
+base:
+  view2d: { icon: icon.svg, size: [0.3, 0.3], rotate: false, trail: 0s }
+  view3d: { fallback: { generator: terminal, params: { pedestal: false } } }
+  templates: { tooltip: tooltip.html }

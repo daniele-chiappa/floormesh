@@ -1,0 +1,64 @@
+# A release's image pushed again, for a tag whose release workflow made the release but
+# could not push the image (release.yml's last step). Run it by hand with the tag.
+#
+# It checks what release.yml checks (the tag is its code's version, the whole acceptance
+# suite passed on its commit), builds the tag's production image, and pushes it with this
+# commit's scripts/push-image.sh. On the runner that made the release, Docker's cache makes
+# the build the image the release's SBOM describes.
+name: image
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release's tag (vX.Y.Z)
+        required: true
+
+jobs:
+  image:
+    runs-on: floormesh
+    timeout-minutes: 30
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The forge's address and the image's name, from the server it runs on
+        env:
+          SERVER_URL: ${{ gitea.server_url }}
+          REPOSITORY: ${{ gitea.repository }}
+        run: |
+          url=${SERVER_URL%/}
+          echo "GITEA_URL=$url" >> "$GITHUB_ENV"
+          echo "IMAGE=${url#*://}/$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          path: release
+
+      - name: The tag is its code's version
+        working-directory: release
+        run: |
+          echo "$TAG" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+' || { echo "::error::Not a release's tag: $TAG"; exit 1; }
+          version=${TAG#v}
+          grep -q "^version = \"$version\"" backend/pyproject.toml
+          node -e "process.exit(require('./frontend/package.json').version === '$version' ? 0 : 1)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: The whole acceptance suite passed on its commit
+        env:
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_TOKEN: ${{ secrets.CI_READ_TOKEN || gitea.token }}
+        run: node scripts/full-suite-passed.mjs "$COMMIT"
+
+      - name: The production image
+        working-directory: release
+        run: docker build -f deploy/production/Dockerfile -t "$IMAGE:$VERSION" .
+
+      - name: The image in the registry
+        env:
+          REGISTRY_USER: ${{ secrets.REGISTRY_USER }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: scripts/push-image.sh "$IMAGE" "$VERSION"

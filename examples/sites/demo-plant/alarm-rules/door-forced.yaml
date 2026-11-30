@@ -1,0 +1,8 @@
+# A door or a gate opened without a command (ADR-0022): the building's.
+id: door-forced
+title: A door forced
+priority: medium
+scope: event
+on: door.forced
+clear_after: 2m
+message: "{id} was forced open"

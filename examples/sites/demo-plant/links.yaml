@@ -1,0 +1,12 @@
+# Cables of the demo (ADR-0021): created at the first start if missing, then they
+# live in the database (edit them in the `network` view as `netadmin`). Routed
+# automatically, in the trays first: the fibre between the cabinets, and a copper
+# cable from a switch port to each access point.
+links:
+  - { id: fibre-cab-a-cab-b, kind: fiber, name: Backbone A-B, attributes: { strands: 12, type: OM4 }, a: { entity: SW-A1, port: xe-0/0/1 }, b: { entity: SW-B1, port: xe-0/0/1 }, route: { mode: auto } }
+  - { id: sw-a1-ap-01, kind: ethernet, a: { entity: SW-A1, port: ge-0/0/1 }, b: { entity: AP-01 }, route: { mode: auto } }
+  - { id: sw-a1-ap-02, kind: ethernet, a: { entity: SW-A1, port: ge-0/0/2 }, b: { entity: AP-02 }, route: { mode: auto } }
+  - { id: sw-a1-ap-04, kind: ethernet, a: { entity: SW-A1, port: ge-0/0/3 }, b: { entity: AP-04 }, route: { mode: auto } }
+  - { id: sw-a1-ap-05, kind: ethernet, a: { entity: SW-A1, port: ge-0/0/4 }, b: { entity: AP-05 }, route: { mode: auto } }
+  - { id: sw-b1-ap-03, kind: ethernet, a: { entity: SW-B1, port: ge-0/0/1 }, b: { entity: AP-03 }, route: { mode: auto } }
+  - { id: sw-b1-ap-06, kind: ethernet, a: { entity: SW-B1, port: ge-0/0/2 }, b: { entity: AP-06 }, route: { mode: auto } }

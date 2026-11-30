@@ -1,0 +1,12 @@
+# Electricity used while a department does not work (ADR-0048, docs/energy.md): in a
+# planned stop or between shifts, more than its machines should draw idle. `energy` is
+# what the place's meters use now, by carrier (kW for electricity), branches counted once.
+id: electricity-off-work
+title: Electricity used while the department does not work
+priority: low
+scope: place
+levels: [department]
+when: "not working and energy.electricity > 25"
+delay: 5m
+clear_delay: 1m
+message: "{name} uses {energy.electricity:.1f} kW while it does not work"

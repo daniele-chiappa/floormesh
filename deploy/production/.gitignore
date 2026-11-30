@@ -1,0 +1,5 @@
+# Made by init-secrets.sh, and the site's own settings: never in git.
+/secrets/
+/.env
+/config/*
+!/config/README.md

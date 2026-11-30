@@ -1,0 +1,52 @@
+# A time clock (ADR-0025): drawn on the map at an entrance as a fixture, fed by its badge
+# reader. Each badge it reads is an attendance event (clock in, clock out, rejected) and
+# counts who is in, by place, as counts only. FloorMesh is not the attendance system:
+# who clocked in is shown only as views show people.
+#
+#   fixture: { widget: time-clock, sources: "reader:TC-1" }
+id: time-clock
+version: 0.1.0
+name: Time clock
+match: { kind: time_clock }
+attributes_schema:
+  last_person: person
+  last_direction: string
+  last_result: string
+  last_reason: string
+  last_at: string
+parts: [body, screen, pad, light]
+base:
+  view2d: { icon: icon.svg, size: [0.5, 0.4], rotate: true, trail: 0s }
+  view3d: { fallback: { generator: terminal } }
+  templates: { tooltip: tooltip.html, popup: popup.html }
+states:
+  - id: offline
+    priority: 100
+    when: "status == 'offline'"
+    severity: warning
+    parts: { light: { color: "#5d6773" }, screen: { color: "#5d6773" } }
+events:
+  - id: in
+    on: attendance.clock_in
+    duration: 3s
+    parts: { light: { color: "#2f9e6e", effect: pulse }, screen: { color: "#2f9e6e" } }
+  - id: out
+    on: attendance.clock_out
+    duration: 3s
+    parts: { light: { color: "#378add", effect: pulse }, screen: { color: "#378add" } }
+  - id: rejected
+    on: attendance.rejected
+    duration: 5s
+    parts: { light: { color: "#e24b4a", effect: blink }, screen: { color: "#e24b4a" } }
+
+station:
+  kind: time_clock
+  devices:
+    - role: reader
+      attributes:
+        last_person: attributes.badge
+        last_direction: attributes.direction
+        last_result: attributes.result
+        last_reason: attributes.reason
+        last_at: attributes.at
+      status: status

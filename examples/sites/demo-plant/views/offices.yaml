@@ -1,0 +1,13 @@
+# The office building (floors O0 and O1, iteration 20): its crews going up the stairs to the
+# canteen on their breaks and down to the muster point in an evacuation, the elevator going
+# from floor to floor, and the offices' AMRs taking it, the delivery robot from the dock on
+# the street below, floor OS, up the entrance ramp (iteration 21). People are shown under
+# pseudonyms.
+id: offices
+title: Offices – O0 and O1
+maps: [demo-offices]
+floors: [O0, O1, OS]
+mode: 3d
+privacy:
+  persons: anonymized
+visibility: workspace

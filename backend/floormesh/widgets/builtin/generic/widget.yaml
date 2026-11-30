@@ -1,0 +1,21 @@
+# Drawn for entities that no other widget matches: a neutral dot with a heading.
+id: generic
+version: 0.1.0
+name: Generic entity
+parts: [body]
+base:
+  view2d: { icon: icon.svg, size: [0.8, 0.8], rotate: true, trail: 0s }
+  view3d: { fallback: { generator: box, params: { size: [0.5, 0.5, 0.5] } } }
+  templates:
+    tooltip: tooltip.html
+    popup: popup.html
+states:
+  - id: error
+    priority: 100
+    when: "status == 'error'"
+    parts:
+      body: { color: "#e24b4a", effect: blink }
+events:
+  - on: connector.lost
+    duration: until_cleared
+    view2d: { opacity: 0.4 }

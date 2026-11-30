@@ -1,0 +1,11 @@
+# Nobody at a workbench for a while, during the shift.
+id: bench-unattended
+title: A workbench without its operator
+priority: medium
+scope: entity
+kinds: [workbench]
+when: "attributes.phase == 'paused'"
+delay: 4m
+clear_delay: 10s
+in_shift: true
+message: "{id} has been paused a while"

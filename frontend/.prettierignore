@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+src/generated/*.ts
+packages/contracts/src/contracts.ts
+src/generated/*.js
+e2e-report/
+e2e-results/

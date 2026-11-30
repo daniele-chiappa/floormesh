@@ -1,0 +1,78 @@
+# Connector instances the demo writes into the database, where the Connectors page
+# edits them (ADR-0032); those of connectors.yaml stay the file's, read-only there. They
+# are created when missing: one deleted comes back at the next start (disable it instead).
+connectors:
+  # Two forklifts of line 3, going round between the loading bay and the picking area
+  # (views logistics-agv and occupancy). Change their number or speed on the Connectors
+  # page: the instance starts again with it, without restarting the server.
+  - id: sim-yard
+    type: simulator
+    lost_after: 10s
+    config:
+      floor: A1
+      tick: 500ms
+      seed: 11
+      agvs:
+        id_prefix: yard-forklift
+        kind: forklift
+        count: 2
+        speed: 1.5
+        route: [[57, 22], [57, 12], [49, 12], [49, 22]]
+        battery_start: [80, 45]
+        battery_drain_per_minute: 0.5
+        tags: [line-3, yard]
+
+  # The production system, told of the plant's alarms and of who is assigned where
+  # (ADR-0042): at least once, each request signed, through the outbox. The dev token service plays it: what it took is at
+  # http://localhost:8190/webhooks/mes; a URL ending in /webhooks/flaky instead refuses
+  # each delivery the first time, and the Connectors page shows it tried again.
+  - id: mes-out
+    type: webhook-out
+    config:
+      events: [alarm.raised, alarm.closed, assignment.created, assignment.changed, assignment.ended]
+      source: mes # what mes wrote itself is not told back to it
+      secret: file:/workspace/examples/sites/demo-plant/mes-webhook.secret
+      requests:
+        - on: [assignment.created, assignment.changed, assignment.ended]
+          url: http://token-service:8000/webhooks/mes
+          body:
+            change: "{event.type}"
+            assignment: "{event.assignment}"
+            revision: "{event.revision}"
+            person: "{event.person_external_id}"
+            target: "{event.target}"
+            shift: "{event.shift}"
+            date: "{event.date}"
+            start: "{event.start}"
+            end: "{event.end}"
+            source: "{event.source}"
+            external_id: "{event.external_id}"
+        - on: [alarm.raised, alarm.closed]
+          url: http://token-service:8000/webhooks/mes
+          body:
+            alarm: "{event.occurrence}"
+            rule: "{event.rule}"
+            title: "{event.title}"
+            priority: "{event.priority}"
+            subject: "{event.subject}"
+            active: "{event.active}"
+
+  # The production system's own plans, pushed to FloorMesh (ADR-0042): make an API token
+  # named MES with the permission connectors:push (its account is token-mes), then
+  #   POST /api/connectors/mes/push/assignments  {"crew": [{"id": "A-77", "person":
+  #   "HR-0021", "bench": "wb-a1", "shift": "morning", "date": "2026-10-05"}]}
+  # What it writes is mes's: mes-out does not tell it back.
+  - id: mes
+    type: webhook-in
+    config:
+      accounts: [token-mes]
+      routes:
+        - path: assignments
+          each: "$.crew[*]"
+          assignment:
+            external_id: "$.id"
+            person: "$.person"
+            target: "$.bench"
+            shift: "$.shift"
+            date: "$.date"
+            ended: "$.cancelled"

@@ -1,0 +1,1149 @@
+{
+ "cases": [
+  {
+   "about": "four walls round, their axes on the lines: the floor out to their outer faces",
+   "features": [
+    {
+     "id": "s",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "s",
+      "thickness": 0.2,
+      "join": true
+     }
+    },
+    {
+     "id": "e",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "e",
+      "thickness": 0.2,
+      "join": true
+     }
+    },
+    {
+     "id": "n",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "n",
+      "thickness": 0.2,
+      "join": true
+     }
+    },
+    {
+     "id": "w",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "w",
+      "thickness": 0.2,
+      "join": true
+     }
+    }
+   ],
+   "walls": [
+    "s",
+    "e",
+    "n",
+    "w"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "building": {
+     "id": "building-3",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -0.1,
+         -0.1
+        ],
+        [
+         10.1,
+         -0.1
+        ],
+        [
+         10.1,
+         6.1
+        ],
+        [
+         -0.1,
+         6.1
+        ],
+        [
+         -0.1,
+         -0.1
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "buildings",
+      "generator": "building",
+      "id": "building-3",
+      "number": "3"
+     }
+    },
+    "walls": [
+     {
+      "id": "s",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "s",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "e",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         6
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "e",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "n",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "n",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "w",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "w",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "lines drawn either way, a face on the line: left of each, inside or out of the ring",
+   "features": [
+    {
+     "id": "s",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "s",
+      "thickness": 0.3,
+      "side": "left"
+     }
+    },
+    {
+     "id": "e",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "e",
+      "thickness": 0.3,
+      "side": "left"
+     }
+    },
+    {
+     "id": "n",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "n",
+      "thickness": 0.3,
+      "side": "left"
+     }
+    },
+    {
+     "id": "w",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "w",
+      "thickness": 0.3,
+      "side": "left"
+     }
+    }
+   ],
+   "walls": [
+    "s",
+    "w",
+    "n",
+    "e"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "building": {
+     "id": "building-3",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -0.3,
+         0.0
+        ],
+        [
+         10.3,
+         0.0
+        ],
+        [
+         10.3,
+         6.0
+        ],
+        [
+         -0.3,
+         6.0
+        ],
+        [
+         -0.3,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "buildings",
+      "generator": "building",
+      "id": "building-3",
+      "number": "3"
+     }
+    },
+    "walls": [
+     {
+      "id": "s",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "s",
+       "thickness": 0.3,
+       "side": "left",
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "w",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         6
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "w",
+       "thickness": 0.3,
+       "side": "left",
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "n",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         10,
+         6
+        ],
+        [
+         0,
+         6
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "n",
+       "thickness": 0.3,
+       "side": "left",
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "e",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         10,
+         6
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "e",
+       "thickness": 0.3,
+       "side": "left",
+       "building": "building-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "a closed wall inside its line",
+   "features": [
+    {
+     "id": "r",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         8,
+         5
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "r",
+      "thickness": 0.3,
+      "side": "inside"
+     }
+    }
+   ],
+   "walls": [
+    "r"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "building": {
+     "id": "building-3",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         8.0,
+         0.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         0.0,
+         5.0
+        ],
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "buildings",
+      "generator": "building",
+      "id": "building-3",
+      "number": "3"
+     }
+    },
+    "walls": [
+     {
+      "id": "r",
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          8,
+          0
+         ],
+         [
+          8,
+          5
+         ],
+         [
+          0,
+          5
+         ],
+         [
+          0,
+          0
+         ]
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "r",
+       "thickness": 0.3,
+       "side": "inside",
+       "building": "building-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "a ring drawn clockwise",
+   "features": [
+    {
+     "id": "w",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "w",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "n",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        6
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "n",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "e",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "e",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "s",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "s",
+      "thickness": 0.2
+     }
+    }
+   ],
+   "walls": [
+    "w",
+    "n",
+    "e",
+    "s"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "building": {
+     "id": "building-3",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -0.1,
+         -0.1
+        ],
+        [
+         -0.1,
+         6.1
+        ],
+        [
+         10.1,
+         6.1
+        ],
+        [
+         10.1,
+         -0.1
+        ],
+        [
+         -0.1,
+         -0.1
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "buildings",
+      "generator": "building",
+      "id": "building-3",
+      "number": "3"
+     }
+    },
+    "walls": [
+     {
+      "id": "w",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         6
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "w",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "n",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0,
+         6
+        ],
+        [
+         10,
+         6
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "n",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "e",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         10,
+         6
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "e",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     },
+     {
+      "id": "s",
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         10,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "properties": {
+       "layer": "walls",
+       "generator": "wall",
+       "id": "s",
+       "thickness": 0.2,
+       "building": "building-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "walls that close no ring",
+   "features": [
+    {
+     "id": "s",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "s",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "e",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "e",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "n",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "n",
+      "thickness": 0.2
+     }
+    }
+   ],
+   "walls": [
+    "s",
+    "e",
+    "n"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "problem": "These walls do not close one ring."
+   }
+  },
+  {
+   "about": "walls of a building already",
+   "features": [
+    {
+     "id": "s",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "s",
+      "thickness": 0.2,
+      "building": "b9"
+     }
+    },
+    {
+     "id": "e",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "e",
+      "thickness": 0.2,
+      "building": "b9"
+     }
+    },
+    {
+     "id": "n",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "n",
+      "thickness": 0.2,
+      "building": "b9"
+     }
+    },
+    {
+     "id": "w",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "w",
+      "thickness": 0.2,
+      "building": "b9"
+     }
+    }
+   ],
+   "walls": [
+    "s",
+    "e",
+    "n",
+    "w"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "problem": "Some of these walls are a building’s already."
+   }
+  },
+  {
+   "about": "not only walls",
+   "features": [
+    {
+     "id": "s",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "s",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "e",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "e",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "n",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        10,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "n",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "w",
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "properties": {
+      "layer": "walls",
+      "generator": "wall",
+      "id": "w",
+      "thickness": 0.2
+     }
+    },
+    {
+     "id": "z",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       1,
+       1
+      ]
+     },
+     "properties": {
+      "layer": "zones",
+      "generator": "zone",
+      "id": "z"
+     }
+    }
+   ],
+   "walls": [
+    "s",
+    "e",
+    "n",
+    "w",
+    "z"
+   ],
+   "building": "building-3",
+   "number": 3,
+   "result": {
+    "problem": "Select walls only."
+   }
+  }
+ ]
+}

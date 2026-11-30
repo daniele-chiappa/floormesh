@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <rect x="9" y="30" width="32" height="14" rx="3" fill="#3a4049" data-part="body"/>
+  <path d="M13 30 a12 12 0 0 1 24 0 z" fill="#5d6773" data-part="beacon"/>
+  <path d="M6 14 l5 4 M44 14 l-5 4 M25 4 v6" stroke="#5d6773" stroke-width="3" stroke-linecap="round" data-part="beacon"/>
+</svg>

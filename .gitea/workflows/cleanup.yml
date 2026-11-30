@@ -1,0 +1,71 @@
+# Each morning, what the project's jobs leave on the runner's machine, and nothing else of
+# it (the machine runs other projects' jobs too): the release images but the last two
+# (they stay in the registry), the stopped containers of the CI's Compose projects, and the
+# acceptance suite's volumes a cut-short run left. The `floormesh-ci` project's volumes are
+# its caches, and stay. Docker's build cache and dangling images are the machine's own
+# nightly cleanup's. By hand (Actions → cleanup → Run workflow) it only says what it would
+# remove, unless `dry_run` is off; its log is the run's.
+name: cleanup
+
+on:
+  schedule:
+    - cron: "0 5 * * *" # after the nightly suite and the machine's backup
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only say what it would remove
+        type: boolean
+        default: true
+
+env:
+  KEEP: "2"
+  DRY_RUN: ${{ inputs.dry_run || 'false' }}
+
+jobs:
+  cleanup:
+    runs-on: floormesh
+    timeout-minutes: 15
+    steps:
+      - name: The forge's address and the image's name, from the server it runs on
+        env:
+          SERVER_URL: ${{ gitea.server_url }}
+          REPOSITORY: ${{ gitea.repository }}
+        run: |
+          url=${SERVER_URL%/}
+          echo "GITEA_URL=$url" >> "$GITHUB_ENV"
+          echo "IMAGE=${url#*://}/$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - name: The machine's Docker, before
+        run: docker system df
+
+      - name: The release images but the last two
+        run: |
+          tags=$(docker image ls "$IMAGE" --format '{{.Tag}}' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V || true)
+          old=$(printf '%s\n' $tags | head -n -"$KEEP")
+          echo "release images: $(echo $tags); kept: $(printf '%s\n' $tags | tail -n "$KEEP" | xargs)"
+          for tag in $old; do
+            if [ "$DRY_RUN" = true ]; then echo "would remove $IMAGE:$tag"; continue; fi
+            docker image rm "$IMAGE:$tag" || echo "kept $IMAGE:$tag: in use"
+          done
+
+      - name: Stopped containers of the CI's projects
+        run: |
+          for project in floormesh-ci floormesh-e2e; do
+            label=com.docker.compose.project=$project
+            if [ -n "$(docker ps -q --filter "label=$label")" ]; then
+              echo "$project: running, left alone"
+              continue
+            fi
+            stopped=$(docker ps -aq --filter "label=$label")
+            echo "$project: $(echo $stopped | wc -w) stopped containers"
+            if [ -n "$stopped" ] && [ "$DRY_RUN" != true ]; then docker rm -f $stopped; fi
+          done
+
+      - name: The acceptance suite's volumes a cut-short run left
+        run: |
+          left=$(docker volume ls -q --filter dangling=true --filter label=com.docker.compose.project=floormesh-e2e)
+          echo "floormesh-e2e: $(echo $left | wc -w) unused volumes: $(echo $left)"
+          if [ -n "$left" ] && [ "$DRY_RUN" != true ]; then docker volume rm $left; fi
+
+      - name: The machine's Docker, after
+        run: docker system df

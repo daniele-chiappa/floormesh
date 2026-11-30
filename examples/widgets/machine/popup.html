@@ -1,0 +1,9 @@
+<h3>{{id}}</h3>
+<dl>
+  <dt>State</dt><dd>{{status}}{{#attributes.reason}} ({{attributes.reason}}){{/attributes.reason}}</dd>
+  {{#attributes.phase}}<dt>Mode</dt><dd>{{attributes.phase}}</dd>{{/attributes.phase}}
+  {{#attributes.model}}<dt>Model</dt><dd>{{attributes.manufacturer}} {{attributes.model}}</dd>{{/attributes.model}}
+  {{#attributes.serial_number}}<dt>Serial number</dt><dd>{{attributes.serial_number}}{{#attributes.year_of_construction}} ({{attributes.year_of_construction}}){{/attributes.year_of_construction}}</dd>{{/attributes.serial_number}}
+  {{#attributes.pieces}}<dt>Pieces</dt><dd>{{attributes.pieces}}{{#attributes.scrap}}, {{attributes.scrap}} scrap{{/attributes.scrap}}</dd>{{/attributes.pieces}}
+  {{#metrics.rate}}<dt>Last 15 min</dt><dd>{{metrics.rate}} an hour</dd>{{/metrics.rate}}
+</dl>

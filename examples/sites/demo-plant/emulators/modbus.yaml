@@ -1,0 +1,17 @@
+# The demo plant's utilities as Modbus TCP devices (ADR-0048, docs/energy.md), served by
+# `floormesh emulate modbus` (the development stack's `modbus-emulator`) and read by the
+# `utilities` connector. What they draw follows the plant's shifts: more in a shift, less
+# in a break, least at night between shifts. Rates are the unit an hour.
+port: 5020
+every: 5s
+shifts: ../shifts.yaml
+# The demo past's intervention (ADR-0051), as the simulators': the utilities draw these
+# shares of the loads below, as they have since (`floormesh energy backfill --emulator`).
+intervention: { base: 0.85, paused: 0.7, off: 0.3 }
+meters:
+  # The compressor room's electricity: a SunSpec meter (model 203).
+  - { id: M-COMP, unit: 1, sunspec: true, carrier: electricity, base: 4, running: 18, paused: 9, start: 182340 }
+  # The boiler's gas, Sm3, and the plant's water, m3: the emulator's own map
+  # (counter in hundredths at registers 0-1, rate as a float at 2-3).
+  - { id: M-GAS, unit: 2, sunspec: false, carrier: gas, base: 1.2, running: 6, paused: 5, start: 40211 }
+  - { id: M-WATER, unit: 3, sunspec: false, carrier: water, base: 0.1, running: 0.9, paused: 1.4, start: 8820 }

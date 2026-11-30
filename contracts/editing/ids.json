@@ -1,0 +1,38 @@
+{
+  "prefixes": [
+    { "layer": "racks", "prefix": "racks" },
+    { "layer": "zone:storage", "prefix": "zone-storage" },
+    { "layer": "A-WALL 2", "prefix": "a-wall-2" },
+    { "layer": "Zona Ü", "prefix": "zona" },
+    { "layer": ".hidden.", "prefix": "hidden" },
+    { "layer": "__", "prefix": "item" },
+    { "layer": "a__b..c", "prefix": "a__b..c" }
+  ],
+  "new_ids": [
+    { "prefix": "door", "sketch": [], "reserved": [], "taken": [], "id": "door-1" },
+    {
+      "about": "the sketch's, the floor's drawings' and those the same operation took",
+      "prefix": "racks",
+      "sketch": ["racks-1", "racks-2"],
+      "reserved": ["racks-3"],
+      "taken": ["racks-5"],
+      "id": "racks-4"
+    },
+    {
+      "about": "a gap is filled",
+      "prefix": "zone-storage",
+      "sketch": ["zone-storage-2"],
+      "reserved": [],
+      "taken": [],
+      "id": "zone-storage-1"
+    },
+    {
+      "about": "zone ids other published maps use, reserved as the drawings' are",
+      "prefix": "zone-storage",
+      "sketch": [],
+      "reserved": ["zone-storage-1", "zone-storage-3"],
+      "taken": [],
+      "id": "zone-storage-2"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# What the production image (deploy/production/Dockerfile) never needs.
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.import_linter_cache
+**/.hypothesis
+**/.venv
+frontend/dist
+frontend/e2e-report
+frontend/e2e-results
+backend/data
+.git
+.env
+.env.*
+!.env.example

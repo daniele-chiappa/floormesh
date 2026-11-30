@@ -1,0 +1,94 @@
+# A release on GitHub from its tag (vX.Y.Z), the snapshot of a release made on the project's
+# own forge, where the whole acceptance suite passed on it before the tag (ADR-0076): the
+# production image on GHCR as <version> and latest, with its SBOM; the licences of what it
+# ships checked; the release, with its notes from CHANGELOG.md.
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write # the release
+  packages: write # the image
+
+env:
+  # Docker Compose's own variables: the development stack as CI runs it.
+  COMPOSE_FILE: deploy/docker-compose.yml:deploy/ci/compose.yaml
+  COMPOSE_PROJECT_NAME: floormesh-ci
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The tag is the code's version
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          grep -q "^version = \"$version\"" backend/pyproject.toml
+          node -e "process.exit(require('./frontend/package.json').version === '$version' ? 0 : 1)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          mkdir -p dist
+
+      - name: The notes, the release's section of CHANGELOG.md
+        run: |
+          awk -v head="## $VERSION " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' \
+            CHANGELOG.md > dist/notes.md
+          test -s dist/notes.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+
+      - name: The production image
+        run: >-
+          docker build -f deploy/production/Dockerfile
+          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          --label "org.opencontainers.image.version=$VERSION"
+          -t "$IMAGE:$VERSION" -t "$IMAGE:latest" .
+
+      - name: Its SBOM
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/dist:/out"
+          anchore/syft:v1.33.0 "$IMAGE:$VERSION"
+          -o "syft-json=/out/floormesh-$VERSION.syft.json"
+          -o "spdx-json=/out/floormesh-$VERSION.spdx.json"
+
+      - name: The licences of what it ships
+        run: |
+          docker run --rm -v "$PWD/scripts:/scripts:ro" --entrypoint python "$IMAGE:$VERSION" \
+            /scripts/licences.py --dump > dist/python-licences.json
+          sudo chown -R 1000:1000 .
+          docker compose build tools
+          docker compose run --rm -T tools bash -c \
+            'cd frontend && npx --yes license-checker@25.0.1 --production --json > ../dist/npm-licences.json'
+          docker compose run --rm -T tools \
+            python3 scripts/licences.py --python dist/python-licences.json --npm dist/npm-licences.json
+
+      - name: The release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=("dist/floormesh-$VERSION.spdx.json" dist/python-licences.json dist/npm-licences.json)
+          # 0.x versions are pre-releases, as on the project's own forge.
+          pre=()
+          if [[ $VERSION == 0.* ]]; then pre=(--prerelease); fi
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "FloorMesh $VERSION" \
+              --notes-file dist/notes.md "${pre[@]}"
+          fi
+
+      - name: The image on GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$VERSION"
+          docker push "$IMAGE:latest"
+
+      - name: Stop the services
+        if: always()
+        run: |
+          docker compose down --remove-orphans
+          sudo chown -R "$(id -u):$(id -g)" .

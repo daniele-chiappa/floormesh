@@ -1,0 +1,80 @@
+# An elevator's car (ADR-0064). Its connector reports it on any floor its shaft joins, `z`
+# above that floor, with the shaft's id (`elevator`) and how open its doors are (`doors`,
+# 0 to 1); it may say where it goes (`direction`: up, down; `target`: a floor). The server
+# places it in its shaft, on the floor it is at, and says how big it is (`car`): the
+# landing door of the floor it is level with opens with its doors. Its controller may take
+# calls (a simulated car does): to a floor, or for a vehicle from a floor to another, as a
+# fleet books it (`vehicle`: the vehicle in it now).
+id: elevator
+version: 0.3.0
+name: Elevator car
+match: { kind: elevator }
+attributes_schema:
+  {
+    elevator: string,
+    doors: number,
+    direction: string,
+    target: string,
+    car: object,
+    riders: number,
+    vehicle: string,
+  }
+parts: [body, door_left, door_right]
+base:
+  view2d:
+    icon: icon.svg
+    size: [1.4, 1.1]
+    size_from: attributes.car.plan # its footprint on the map, unturned
+    rotate: false
+    trail: 0s
+  view3d:
+    fallback:
+      generator: elevator_car
+      params_from: { size: attributes.car.size, door: attributes.car.door }
+    bindings:
+      # glTF is y up: the car's left (+y) is -z.
+      "nodes.door_left.position.z": "-attributes.car.leaf"
+      "nodes.door_right.position.z": attributes.car.leaf
+  templates: { tooltip: tooltip.html, popup: popup.html }
+  parts: { door_left: { color: "#c9ccd1" }, door_right: { color: "#c9ccd1" } }
+states:
+  - id: offline
+    priority: 100
+    when: "status == 'offline'"
+    severity: warning
+    view2d: { opacity: 0.4 }
+    parts: { body: { color: "#5d6773" } }
+  - id: fault
+    priority: 90
+    when: "status == 'fault'"
+    severity: warning
+    parts: { body: { color: "#ef9f27", effect: blink } }
+  - id: going-up
+    priority: 20
+    when: "attributes.direction == 'up'"
+    view2d: { icon: up.svg }
+  - id: going-down
+    priority: 20
+    when: "attributes.direction == 'down'"
+    view2d: { icon: down.svg }
+  - id: doors-open
+    priority: 10
+    when: "attributes.doors > 0.02"
+    parts: { door_left: { color: "#2f9e6e" }, door_right: { color: "#2f9e6e" } }
+actions:
+  - id: call
+    label: Call
+    fields: [{ id: floor, label: To floor, type: string, required: true }]
+    command: { name: call, args: { floor: "{floor}" } }
+  - id: call-for-vehicle
+    label: Call for a vehicle
+    fields:
+      - { id: vehicle, label: Vehicle, type: string, required: true }
+      - { id: floor, label: From floor, type: string, required: true }
+      - { id: to, label: To floor, type: string, required: true }
+      # Its fleet says whether the vehicle is in the car: then the doors wait for it to be in
+      # and to be out (docs/connectors.md).
+      - { id: aboard, label: Aboard, type: choice, options: ["yes", "no"] }
+    command:
+      name: call
+      args: { floor: "{floor}", to: "{to}", vehicle: "{vehicle}", aboard: "{aboard}" }

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Node (the frontend keeps its own, more detailed .gitignore)
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime data
+/data/
+/backend/data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+
+# Acceptance suite output
+frontend/e2e-report/
+frontend/e2e-results/
+
+# The OPC UA emulator's certificate and key (ADR-0054), made at its first start
+.opcua-pki/
