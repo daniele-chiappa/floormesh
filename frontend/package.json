@@ -1,6 +1,6 @@
 {
   "name": "@floormesh/frontend",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "private": true,
   "description": "FloorMesh web client: pure TypeScript scene engine plus Vue UI.",
   "license": "Apache-2.0",
@@ -72,5 +72,20 @@
   },
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
+  },
+  "overrides": {
+    "glob": "^14.0.2",
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.1"
+    },
+    "@eslint/config-array": {
+      "minimatch": "^11.0.1"
+    },
+    "eslint": {
+      "minimatch": "^11.0.1"
+    },
+    "editorconfig": {
+      "minimatch": "^11.0.1"
+    }
   }
 }

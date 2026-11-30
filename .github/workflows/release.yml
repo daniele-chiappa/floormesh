@@ -38,6 +38,9 @@ jobs:
           awk -v head="## $VERSION " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' \
             CHANGELOG.md > dist/notes.md
           test -s dist/notes.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+          # Links to the repository's files, relative in CHANGELOG.md, lead to the tag's files.
+          sed -E -i "s|\]\(([^)#:/][^):]*)\)|](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/\1)|g" \
+            dist/notes.md
 
       - name: The production image
         run: >-

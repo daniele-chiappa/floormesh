@@ -32,11 +32,13 @@ tag, the same version number, signed.
   (`FLOORMESH_PERFORMANCE=skip`). The tag's `.github/workflows/release.yml` publishes the
   production image on GHCR (`<version>` and `latest`) with its SBOM, checks the licences
   of what it ships, and makes the release with the notes of `CHANGELOG.md`. CodeQL and
-  Dependabot watch the code and its dependencies.
+  Dependabot watch the code and its dependencies; CodeQL once the repository is public,
+  as GitHub's free plan has it.
 - **Contributions**: issues and pull requests are welcome on GitHub. A pull request is
   reviewed there, then applied in the source with its author as co-author
   (`Co-authored-by:`), and the release that brings it closes it. Dependabot's pull
-  requests are notices of the same kind.
+  requests are notices of the same kind; while the repository is private, they do not
+  start the CI.
 - **Security**: reports go through GitHub's private vulnerability reporting
   ([SECURITY.md](../../SECURITY.md)); secret scanning and push protection are on.
 

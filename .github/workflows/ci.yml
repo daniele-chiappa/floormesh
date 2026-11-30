@@ -26,6 +26,9 @@ env:
 jobs:
   gates:
     name: Gates
+    # Dependabot's pull requests are notices: their updates come back in a release
+    # (ADR-0076). While the repository is private, its minutes are not spent on them.
+    if: ${{ !(github.event.repository.private && github.actor == 'dependabot[bot]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:

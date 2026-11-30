@@ -1,6 +1,6 @@
 [project]
 name = "floormesh-agent"
-version = "0.18.1"
+version = "0.18.2"
 description = "The agent of FloorMesh's map editor: Claude Code through the Claude Agent SDK, with FloorMesh's MCP server as its only tool (ADR-0071)."
 readme = "README.md"
 license = "Apache-2.0"

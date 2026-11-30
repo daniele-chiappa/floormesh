@@ -5,20 +5,33 @@ warehouses and campuses as a live 2D map (3D-ready) with IoT devices, AGV/AMR
 fleets, forklifts, people and zones — one "single pane of glass" fed by
 heterogeneous sources through pluggable connectors.
 
-> **Status: pre-alpha.** Nine iterations are complete:
+> **Status: pre-alpha.** What FloorMesh does today:
 >
 > - a live site map in 2D and 3D, with connectors, widgets, views and share
 >   links;
-> - a map editor in 2D and 3D, entities moved by hand, and a widget studio;
+> - maps from a site's CAD plan, a DXF of tens of megabytes imported with layer
+>   rules, or drawn in a 2D and 3D editor: buildings by their walls, with their
+>   rooms, floors, stairs, ramps and elevators; entities moved by hand, and a
+>   widget studio;
+> - sources: a simulator, MQTT and webhooks, VDA 5050 2 and 3 fleets (vehicles
+>   that ride elevators between floors), omlox, Modbus, machines over OPC UA,
+>   Asset Administration Shells;
 > - links: cables routed along trays and walls, and relations from live data;
-> - procedural 3D models, and doors and windows that open with their devices;
-> - the history, with replays, heatmaps and analyses;
-> - the shop floor: windows and dock areas, places, workbenches and time
->   clocks, alarms that escalate and sound sirens, walking routes, simulated
->   crews, and evacuations with their roll call.
+> - the history, with replays, heatmaps and analyses; energy meters, and the OEE
+>   of machines and places, kept for years;
+> - the shop floor and the warehouse: places, workbenches and time clocks,
+>   storage locations, alarms that escalate and sound sirens, walking routes,
+>   simulated crews, and evacuations with their roll call;
+> - for production: an install with its own image, signing in with a company's
+>   identity provider or its intranet's tokens, views embedded in the intranet,
+>   metrics and backups;
+> - agents: an MCP server to read and make maps, and an agent in the map editor
+>   and in live views;
+> - a web client in English and Italian.
 >
 > Nothing is stable yet, and APIs may change. See
-> [docs/architecture.md](docs/architecture.md) for the design and the roadmap.
+> [docs/architecture.md](docs/architecture.md) for the design and the roadmap,
+> and [CHANGELOG.md](CHANGELOG.md) for each release.
 
 ## Why FloorMesh
 

@@ -6,6 +6,27 @@ sections below are made from the [Conventional Commits](https://www.conventional
 by `scripts/changelog.py`: breaking changes, features, fixes and performance
 work.
 
+## 0.18.2 — 2026-11-30
+
+The dependencies with known vulnerabilities, updated, before the first release made public
+on GitHub; nothing else changes in what FloorMesh does.
+
+- **The server**: Pillow 13.0.0, which draws a map as a PNG for agents, certifi
+  2026.10.23, aiohttp 3.14.5, joserfc 1.7.6 and opentelemetry-api 1.45.2.
+- **The web client's tools**: undici, shell-quote, ip-address, vitest, glob and minimatch;
+  none of them is in the image.
+- **On GitHub**: CodeQL runs once the repository is public; while it is private,
+  Dependabot's pull requests do not start the CI; the release's notes link to the tag's
+  files. The [README](README.md) says what FloorMesh does today.
+- **The acceptance suite**: two of its checks read the server a moment too early, once in a
+  run each; they read what is already written.
+- **Upgrading**: pull the new image; no migration, and the backup the next release
+  restores is still at 0.17.0's schema.
+
+### Fixes
+
+- **deps**: the dependencies with known vulnerabilities, updated (a32e39f)
+
 ## 0.18.1 — 2026-11-30
 
 Ready to be published on GitHub: from this release on, each release also goes to GitHub
