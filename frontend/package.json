@@ -28,7 +28,7 @@
     "@floormesh/contracts": "*",
     "@floormesh/engine": "*",
     "ajv": "^8.20.0",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "js-yaml": "^5.4.2",
     "marked": "^18.2.1",
     "mustache": "^4.2.0",
