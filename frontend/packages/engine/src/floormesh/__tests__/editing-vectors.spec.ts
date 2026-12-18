@@ -86,6 +86,12 @@ describe('ids of new features', () => {
     expect(idPrefix(layer)).toBe(prefix)
   })
 
+  it('takes a long run of dashes in its stride', () => {
+    const dashes = '-'.repeat(200_000)
+    expect(idPrefix(`${dashes}a${dashes}b${dashes}`)).toBe(`a${dashes}b`)
+    expect(idPrefix(dashes)).toBe('item')
+  })
+
   it.each(ids.new_ids)('$prefix: the first free is $id', (vector) => {
     const sketch = sketchOf(vector.sketch)
     sketch.reserve(vector.reserved)

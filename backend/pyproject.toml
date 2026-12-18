@@ -1,6 +1,6 @@
 [project]
 name = "floormesh"
-version = "0.18.2"
+version = "0.18.3"
 description = "Hardware-agnostic real-time site map for IoT devices, AGV/AMR fleets, people and zones."
 readme = "README.md"
 license = "Apache-2.0"

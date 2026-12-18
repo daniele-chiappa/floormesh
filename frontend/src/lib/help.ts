@@ -20,18 +20,9 @@ export interface GuideHeading {
 /** The folder of the decisions, as the instance serves them (`adr/0074-…`). */
 const DECISIONS = 'adr'
 
-const ENTITIES: Readonly<Record<string, string>> = {
-  '&amp;': '&',
-  '&lt;': '<',
-  '&gt;': '>',
-  '&quot;': '"',
-  '&#39;': "'",
-  '&#x27;': "'",
-}
-
-/** The text of a heading's HTML, as a reader sees it. */
+/** The text of a heading's HTML, as a reader sees it (parsed apart: nothing runs or loads). */
 function plain(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/&(?:amp|lt|gt|quot|#39|#x27);/g, (e) => ENTITIES[e]!)
+  return new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 }
 
 /** A heading's anchor, as GitHub makes it: lower case, punctuation gone, spaces as `-`. */

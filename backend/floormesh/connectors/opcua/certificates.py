@@ -110,8 +110,10 @@ def certificate_host(public_url: str | None) -> str:
 
 
 def thumbprint(der: bytes, algorithm: Literal["sha256", "sha1"] = "sha256") -> str:
-    """A certificate's thumbprint, as `AB:CD:…`."""
-    digest = hashlib.new(algorithm, der).hexdigest().upper()
+    """A certificate's thumbprint, as `AB:CD:…`. Trust compares SHA-256 only; SHA-1 is for
+    a person to read beside what most servers show."""
+    security = algorithm != "sha1"
+    digest = hashlib.new(algorithm, der, usedforsecurity=security).hexdigest().upper()
     return ":".join(digest[i : i + 2] for i in range(0, len(digest), 2))
 
 

@@ -6,6 +6,34 @@ sections below are made from the [Conventional Commits](https://www.conventional
 by `scripts/changelog.py`: breaking changes, features, fixes and performance
 work.
 
+## 0.18.3 — 2026-12-17
+
+Security: dependencies past their advisories, and what the first code scanning on GitHub
+found. Nothing changes in how FloorMesh is used.
+
+- **The web client**: vue-i18n 11.4.25 and DOMPurify 3.5.1. FloorMesh uses none of the
+  options their advisories concern.
+- **The development server**: Vite 8.3.7, past CVE-2026-140097, which lets a request run
+  code on a Vite server started with `--host`, as the development stack's is. It is being
+  exploited: whoever runs that stack from an older checkout should update it and restart
+  the frontend. The image is not affected: it holds the built pages, not Vite.
+- **The client's other tools**: cross-spawn, minimatch, ws and semver; none of them is in
+  the image.
+- **The map editor**: a layer's name with a very long run of dashes no longer holds the
+  editor for seconds when an element is added to it.
+- **The guides** («?»): a heading's text comes from the parsed page, not from a pattern
+  that strips its tags.
+- **OPC UA**: SHA-1 thumbprints, shown beside SHA-256 for a person to compare, are declared
+  as not for security. Trust compares SHA-256, as before.
+- **Upgrading**: pull the new image; no migration, and the backup the next release
+  restores is still at 0.17.0's schema.
+
+### Fixes
+
+- **deps**: Vite 8.3.7, past CVE-2026-140097 (3b1596c)
+- **deps**: vue-i18n, DOMPurify and the client's tools, past their advisories (d750361)
+- what code scanning found in the product (297e8d3)
+
 ## 0.18.2 — 2026-11-30
 
 The dependencies with known vulnerabilities, updated, before the first release made public

@@ -48,12 +48,10 @@ export interface EditorDocument {
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/
 
 export function idPrefix(layer: string): string {
-  return (
-    layer
-      .toLowerCase()
-      .replace(/[^a-z0-9._-]+/g, '-')
-      .replace(/^[-._]+|[-._]+$/g, '') || 'item'
-  )
+  // From its first letter or digit to its last one: a pattern that trims the end with
+  // `[-._]+$` takes quadratic time on a long run of dashes inside the name.
+  const kept = layer.toLowerCase().replace(/[^a-z0-9._-]+/g, '-')
+  return kept.match(/[a-z0-9](?:.*[a-z0-9])?/)?.[0] ?? 'item'
 }
 
 /** A floor's sketch: GeoJSON features, each with an id (given on load if missing). */

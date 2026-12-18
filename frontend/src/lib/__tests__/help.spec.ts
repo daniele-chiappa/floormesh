@@ -28,6 +28,19 @@ describe("the guides' anchors", () => {
     expect(html).toContain('<h2 id="links-1">Links</h2>')
   })
 
+  it('come from what a reader sees of a heading, entities and markup resolved', () => {
+    const { html, headings } = renderGuide(
+      '## **Maps** & `views`: what’s &copy; new\n\n## <scr<script>ipt>alert(1)</script>\n',
+      'views',
+    )
+    expect(headings[0]).toEqual({
+      depth: 2,
+      text: 'Maps & views: what’s © new',
+      id: 'maps--views-whats--new',
+    })
+    expect(html).not.toContain('<script')
+  })
+
   it('lets code and tables, which scroll sideways, take the focus', () => {
     const { html } = renderGuide(
       '```yaml\nid: a\n```\n\n| a | b |\n| - | - |\n| 1 | 2 |\n',
